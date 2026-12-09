@@ -65,3 +65,13 @@ test('문항 품질: 수준별 문장 길이가 점점 길어지고, 실제로 �
   const longest = all.filter((q) => q.choices.every((c, i) => i === q.answer || c.length < q.choices[q.answer].length)).length;
   assert.ok(longest / all.length <= 0.35, `정답 최장 비율 ${Math.round((longest / all.length) * 100)}%`);
 });
+
+test('오늘의 문법: 실제 Part 5 출제 비중대로 (자주 나오는 유형 위주)', () => {
+  const st = { attempts: [], qprog: {}, reports: [], studyDays: [] };
+  const bank = JSON.parse(readFileSync('data/grammar-questions.json', 'utf8'));
+  const items = Vocab.buildDaily(st, bank, { startLevel: 'mid' }, srs.today(), 10, 'grammar');
+  const n = (types) => items.filter((q) => types.includes(q.type)).length;
+  assert.equal(items.length, 10);
+  assert.ok(n(['tense', 'conj', 'voice', 'agree', 'pronoun']) >= 6, '시제·접속사·태·수일치·대명사가 절반 넘게');
+  assert.equal(n(['compare', 'cond']), 0, '비교·가정법은 처음 10문제에 안 나옴');
+});

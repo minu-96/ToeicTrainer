@@ -11,11 +11,11 @@ const part2 = allP2.filter((q) => !q.test);
 const testP2 = allP2.filter((q) => q.test);
 const T = srs.today();
 
-test('듣기 데이터: Part 2 90문제(수준별 30), Part 3 16세트·Part 4 15세트, 세트마다 3문제', () => {
-  assert.equal(part2.length, 90);
-  for (const lv of ['basic', 'mid', 'adv']) assert.equal(part2.filter((q) => q.level === lv).length, 30);
-  assert.equal(new Set(part2.map((q) => q.id)).size, 90);
-  assert.equal(new Set(part2.map((q) => q.q)).size, 90, '같은 질문 없음');
+test('듣기 데이터: Part 2 135문제(수준별 45), Part 3 16세트·Part 4 15세트, 세트마다 3문제', () => {
+  assert.equal(part2.length, 135);
+  for (const lv of ['basic', 'mid', 'adv']) assert.equal(part2.filter((q) => q.level === lv).length, 45);
+  assert.equal(new Set(part2.map((q) => q.id)).size, 135);
+  assert.equal(new Set(part2.map((q) => q.q)).size, 135, '같은 질문 없음');
   for (const q of part2) {
     assert.equal(q.choices.length, 3);
     assert.equal(new Set(q.choices).size, 3);

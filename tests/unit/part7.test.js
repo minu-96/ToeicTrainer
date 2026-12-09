@@ -8,16 +8,17 @@ import * as srs from '../../js/srs.js';
 const { sets, questions } = JSON.parse(readFileSync('data/part7.json', 'utf8'));
 const T = srs.today();
 
-test('독해 데이터: 13지문 44문제, 수준별 지문, 이중 지문 3개, 8가지 유형 모두', () => {
-  assert.equal(sets.length, 13);
-  assert.equal(questions.length, 44);
+test('독해 데이터: 17지문 60문제, 수준별 지문, 이중 지문 3개·삼중 지문 1개, 8가지 유형 모두', () => {
+  assert.equal(sets.length, 17);
+  assert.equal(questions.length, 60);
   for (const lv of ['basic', 'mid', 'adv']) assert.ok(sets.filter((s) => s.level === lv).length >= 3, lv);
-  assert.equal(sets.filter((s) => s.double).length, 3);
+  assert.equal(sets.filter((s) => s.docs.length === 2).length, 3);
+  assert.equal(sets.filter((s) => s.docs.length === 3).length, 1);
   for (const type of Object.keys(Vocab.PART7_TYPES)) assert.ok(questions.some((q) => q.type === type), type);
   const byId = new Map(questions.map((q) => [q.id, q]));
   for (const s of sets) {
     for (const id of s.questions) assert.ok(byId.has(id), id);
-    assert.equal(s.double, s.docs.length === 2);
+    assert.equal(s.double, s.docs.length > 1);
   }
 });
 
@@ -34,7 +35,7 @@ test('독해 문항: 보기 4개 중복 없음, 근거 문장이 실제로 있�
       const sent = set.docs[d]?.sents[i];
       assert.ok(sent && !/^\[\d\]$/.test(sent), q.id + ' 근거 ' + e);
     }
-    if (q.qtype === 'link') assert.equal(new Set(q.ev.map((e) => e.split('-')[0])).size, 2, q.id + ' 연계');
+    if (q.qtype === 'link') assert.ok(new Set(q.ev.map((e) => e.split('-')[0])).size >= 2, q.id + ' 연계');
     if (q.qtype === 'syn') {
       const [d, i] = q.ev[0].split('-').map(Number);
       assert.ok(new RegExp(`\\b${q.word}\\b`, 'i').test(set.docs[d].sents[i]), q.id + ' 동의어 단어가 근거 문장에');

@@ -4,8 +4,26 @@ import * as Plan from '../../js/plan.js';
 
 const base = { newWords: 10, lc: 10, vocab: 10, grammar: 10 };
 
-test('하루 학습 시간을 안 정하면 기존 숫자 그대로', () => {
-  assert.deepEqual(Plan.quotas({ minutes: null, base }), base);
+test('하루 학습 시간을 안 정하면 기존 숫자 그대로 + 세트·지문 1개씩', () => {
+  assert.deepEqual(Plan.quotas({ minutes: null, base }), { ...base, lcSet: 1, passage: 1 });
+});
+
+test('25분 이상이면 Part 3·4 세트와 지문을 매일 1개, 15분은 빼고', () => {
+  for (const m of [25, 40, 60]) {
+    const q = Plan.quotas({ minutes: m, group: 'mid', maxNew: 20, base });
+    assert.equal(q.lcSet, 1);
+    assert.equal(q.passage, 1);
+    assert.ok(Plan.totalSeconds(q) <= m * 60 * 1.1, `${m}분 안에`);
+  }
+  const light = Plan.quotas({ minutes: 15, group: 'mid', maxNew: 20, base });
+  assert.equal(light.lcSet + light.passage, 0);
+});
+
+test('세트 종류 돌아가기: Part 3·4 번갈아, Part 7 두 번에 Part 6 한 번', () => {
+  const days = Array.from({ length: 6 }, (_, i) => Plan.rotation(`2026-12-0${i + 1}`));
+  assert.deepEqual(new Set(days.map((d) => d.lcPart)), new Set([3, 4]));
+  assert.equal(days.filter((d) => d.readPart === 7).length, 4);
+  assert.equal(days.filter((d) => d.readPart === 6).length, 2);
 });
 
 test('정한 시간 안에 들어오도록 나눔 (복습 없음)', () => {

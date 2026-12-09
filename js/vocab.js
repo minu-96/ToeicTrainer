@@ -259,7 +259,8 @@ export function buildDaily(state, allBank, settings, t, n, area = 'vocab') {
   const rank = levelRank(settings);
   const unseen = shuffle(bank.filter((q) => !state.qprog[q.id])).sort((a, b) => rank(a) - rank(b));
   const weak = weakestType(state, area);
-  const keys = Object.keys(typesOf(area));
+  // 문법은 실제 Part 5 출제 비중대로: 시제·태·접속사·수일치·대명사가 자주, 비교·가정법은 가끔
+  const keys = area === 'grammar' ? GRAMMAR_ROTATION : Object.keys(typesOf(area));
   const rotation = weak ? [weak, ...keys, weak] : keys;
   const picked = [];
   let guard = 0;
@@ -318,6 +319,8 @@ export function buildP6(state, sets, allBank, settings, t, nSets = 1) {
   return [...due, ...fresh, ...old].slice(0, nSets).flatMap((x) => x.qs);
 }
 // 독해: 세트 단위로 고르는 방식은 장문 빈칸과 같음
+export const GRAMMAR_ROTATION = ['tense', 'conj', 'voice', 'agree', 'pronoun', 'verbal', 'relative', 'tense', 'conj', 'participle', 'voice', 'agree', 'pronoun', 'compare', 'cond'];
+
 export const buildP7 = (state, sets, allBank, settings, t, nSets = 1) => buildP6(state, sets, allBank, settings, t, nSets);
 const lastOf = (state, qs) => qs.map((q) => state.qprog[q.id]?.last || '').sort().pop();
 

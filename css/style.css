@@ -837,3 +837,6 @@ mark.p7-ins { background: rgba(52, 199, 89, 0.22); color: inherit; border-radius
 .book-acts { padding: 0 16px 12px; }
 .book-acts > * { flex: 0 0 auto; width: auto; margin: 0; }
 .book-list .row { cursor: default; }
+.qcard.compact { min-height: 0; padding: 44px 16px 16px; }
+.fresh-note { margin: 4px 0 10px; font-size: 13px; color: var(--muted); }
+.fresh-note.done { padding: 8px 10px; border-radius: 10px; background: var(--bg); color: var(--text); }
