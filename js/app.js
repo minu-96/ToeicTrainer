@@ -9,6 +9,7 @@ import * as Charts from './charts.js';
 import * as Engine from './engine.js';
 import * as LC from './listening.js';
 import * as Plan from './plan.js';
+import * as Ana from './analysis.js';
 
 let state = store.emptyState(); // init()에서 저장된 기록을 불러옴
 let view = 'home';
@@ -273,6 +274,7 @@ function renderHome() {
   $view.innerHTML = `
     ${scoreCard(ddayText)}
     ${todayCard(t, { todo, reviews, fresh, streak, learnedToday, goal, cutNote })}
+    ${focusLink(t)}
 
     ${measureCard()}
     ${backupCard(t)}
@@ -292,6 +294,68 @@ function renderHome() {
   bindVqButtons();
   bindConceptButtons();
   $view.querySelector('#backup-now')?.addEventListener('click', exportBackup);
+}
+
+// ---------- 약점 분석 ----------
+const actionAttr = (a) => (a.lc ? `data-lc="${a.lc}"` : `data-vq="${a.vq}"${a.type ? ` data-type="${a.type}"` : ''}`);
+
+// 홈: 약점이 뚜렷할 때만 한 줄
+function focusLink(t) {
+  const f = Ana.focus(state, t);
+  if (!f || f.kind !== 'weak') return '';
+  return `<button class="card link focus-link" ${actionAttr(f.action)}><b>약점 집중: ${esc(f.name)} →</b><small>${Ana.AREA_NAMES[f.area]} · ${esc(f.why)} · 최근 30일</small></button>`;
+}
+
+function weaknessCard(t) {
+  const f = Ana.focus(state, t);
+  const table = Ana.typeTable(state, t);
+  const weak = Ana.weakTypes(state, t).slice(0, 5);
+  const few = table.filter((r) => !r.enough).length;
+  const reasons = Ana.reasonTop(state, t);
+  const parts = Ana.partTable(state, t).filter((r) => r.n || r.book);
+  const pct = (v) => Math.round(v * 100);
+  const sec = (ms) => Math.round(ms / 1000);
+  return `
+    <section class="card weak-card">
+      <h2>약점 분석 <small>최근 30일</small></h2>
+      ${
+        f
+          ? `<div class="focus-box">
+              <p class="sec-label">${f.kind === 'untried' ? '아직 안 해 본 영역' : f.kind === 'good' ? '고르게 잘하고 있어요' : '오늘 집중할 유형'}</p>
+              <p class="focus-name">${esc(f.name)}${f.area && f.kind !== 'untried' ? ` <small>${Ana.AREA_NAMES[f.area]}</small>` : ''}</p>
+              <p class="hint">${esc(f.why)}</p>
+              <button class="btn primary wide" ${actionAttr(f.action)}>${f.kind === 'untried' ? '시작하기' : '이 유형 연습하기'}</button>
+            </div>`
+          : '<p class="hint">유형마다 5문제 이상 풀면 약점을 찾아 줘요.</p>'
+      }
+      ${
+        weak.length
+          ? `<p class="sec-label">약한 유형 순서</p>
+             <ul class="weak-list">${weak
+               .map(
+                 (r) => `<li><div><b>${esc(r.name)}</b><small>${Ana.AREA_NAMES[r.area]} · ${r.n}문제 · 평균 ${sec(r.avgMs)}초${r.slowRate >= 0.3 ? ` · <em>목표 ${sec(r.target)}초 넘음 ${pct(r.slowRate)}%</em>` : ''}</small></div>
+                   <div class="pbar ${r.acc < 0.6 ? 'low' : r.acc < 0.8 ? 'mid' : 'high'}"><i style="width:${pct(r.acc)}%"></i></div><b class="rate">${pct(r.acc)}%</b></li>`,
+               )
+               .join('')}</ul>`
+          : ''
+      }
+      ${few ? `<p class="hint">5문제 미만으로 푼 유형 ${few}개는 아직 판단하지 않아요.</p>` : ''}
+      ${
+        reasons.top.length
+          ? `<p class="sec-label">틀린 이유 TOP ${reasons.top.length} <small>앱 기록 + 교재 오답</small></p>
+             <ol class="reason-top">${reasons.top.map((r) => `<li><b>${r.name}</b> <small>${r.n}번 · ${pct(r.share)}%</small><span>${r.tip}</span></li>`).join('')}</ol>
+             ${reasons.untagged >= 5 ? `<p class="hint">이유를 안 고른 오답이 ${reasons.untagged}개예요. 틀렸을 때 이유를 고르면 분석이 정확해져요.</p>` : ''}`
+          : ''
+      }
+      ${
+        parts.length
+          ? `<p class="sec-label">파트별 정답률</p>
+             <ul class="part-acc">${parts
+               .map((r) => `<li><span>Part ${r.part}</span><b>${r.acc === null ? '—' : pct(r.acc) + '%'}</b><small>${r.n ? r.n + '문제' : ''}${r.book ? `${r.n ? ' · ' : ''}교재 오답 ${r.book}` : ''}</small></li>`)
+               .join('')}</ul>`
+          : ''
+      }
+    </section>`;
 }
 
 // ---------- 예상 점수 ----------
@@ -531,6 +595,8 @@ function renderStats() {
       </div>
     </section>
 
+    ${weaknessCard(t)}
+
     <section class="card">
       <h2>예상 점수 추이</h2>
       ${hasScore ? Charts.line({ points: scorePts, series: [{ key: 's', name: '예상 점수', cls: 'c1' }], ...scoreAxis(data, target), fmt: (v) => Math.round(v), ref: { value: target, label: `목표 ${target}` }, aria: '기간별 예상 점수' }) : `<p class="hint">기록이 쌓이면 그래프가 그려져요.</p>`}
@@ -595,6 +661,7 @@ function renderStats() {
   );
   Charts.bind($view);
   bindGoButtons();
+  bindVqButtons();
   $view.querySelectorAll('.cal i[data-d]').forEach((c) =>
     c.addEventListener('click', () => {
       $view.querySelectorAll('.cal i.sel').forEach((x) => x.classList.remove('sel'));
@@ -1310,7 +1377,7 @@ function renderSettings() {
       <button class="btn ghost danger-text" id="reset">모든 학습 기록 지우기</button>
     </section>
 
-    <p class="version">토익 트레이너 v5 · 단어 · 어휘 · 문법 · 장문 빈칸 · 독해 · 듣기</p>
+    <p class="version">토익 트레이너 v6 · 단어 · 어휘 · 문법 · 장문 빈칸 · 독해 · 듣기 · 약점 분석</p>
   `;
 
   const num = (id, min, max) => {
@@ -2912,6 +2979,7 @@ function renderNotes() {
   const totalR = Object.values(reasons).reduce((a, b) => a + b, 0);
   const topReason = Object.entries(reasons).filter(([k]) => k !== 'none').sort((a, b) => b[1] - a[1])[0];
   const tab = ui.notesTab || 'questions';
+  const bk = Ana.bookSummary(state);
 
   const qItem = (x) => {
     const q = x.q;
@@ -2927,11 +2995,12 @@ function renderNotes() {
 
   $view.innerHTML = `
     <section class="hero">
-      <p class="hero-title">${open.length + lcOpen.length + words.length ? `해결 안 된 오답 ${open.length + lcOpen.length + words.length}개` : '해결 안 된 오답이 없어요'}</p>
-      <div class="today-grid">
+      <p class="hero-title">${open.length + lcOpen.length + words.length + bk.open ? `해결 안 된 오답 ${open.length + lcOpen.length + words.length + bk.open}개` : '해결 안 된 오답이 없어요'}</p>
+      <div class="today-grid four">
         <div><strong>${open.length}</strong><span>문제</span></div>
         <div><strong>${lcOpen.length}</strong><span>듣기</span></div>
         <div><strong>${words.length}</strong><span>단어</span></div>
+        <div><strong>${bk.open}</strong><span>교재</span></div>
       </div>
       <button class="btn primary big" data-vq="wrong" ${open.length ? '' : 'disabled'}>오답만 다시 풀기${open.length ? ` (${Math.min(10, open.length)}문제)` : ''}</button>
       ${words.length ? `<button class="btn ghost wide home-btn" data-start="practice">자주 틀린 단어 연습</button>` : ''}
@@ -2952,14 +3021,17 @@ function renderNotes() {
         : ''
     }
 
-    <div class="seg notes-seg" role="tablist">
+    <div class="seg notes-seg five" role="tablist">
       <button class="${tab === 'questions' ? 'on' : ''}" data-ntab="questions">문제 ${open.length}</button>
       <button class="${tab === 'lc' ? 'on' : ''}" data-ntab="lc">듣기 ${lcOpen.length}</button>
       <button class="${tab === 'words' ? 'on' : ''}" data-ntab="words">단어 ${words.length}</button>
+      <button class="${tab === 'book' ? 'on' : ''}" data-ntab="book">교재 ${bk.open}</button>
       <button class="${tab === 'done' ? 'on' : ''}" data-ntab="done">해결 ${done.length + lcList.length - lcOpen.length}</button>
     </div>
     ${
-      tab === 'lc'
+      tab === 'book'
+        ? bookTab(bk)
+        : tab === 'lc'
         ? lcOpen.length
           ? `${lcOpen.some((x) => x.q.type === 'lc2') ? `<button class="btn primary wide" data-lc="lcwrong">틀린 Part 2 다시 듣기 (${Math.min(10, lcOpen.filter((x) => x.q.type === 'lc2').length)}문제)</button>` : ''}
              <ul class="note-list lc-notes">${lcOpen
@@ -2982,8 +3054,7 @@ function renderNotes() {
         : (tab === 'done' ? done : open).length
           ? `<ul class="note-list">${(tab === 'done' ? done : open).map(qItem).join('')}</ul>`
           : `<section class="card soon"><p>${tab === 'done' ? '아직 해결한 오답이 없어요.' : '틀린 문제가 없어요.'}</p></section>`
-    }
-    <p class="hint center">교재 오답 기록은 v6에서 추가돼요.</p>`;
+    }`;
 
   bindVqButtons();
   bindStartButtons();
@@ -3001,6 +3072,84 @@ function renderNotes() {
     }),
   );
   bindReportBox($view, renderNotes);
+  if (tab === 'book') bindBookTab();
+}
+
+// ---------- 교재 오답 (6단계) ----------
+function bookTab(bk) {
+  const all = state.books || [];
+  const open = all.filter((b) => !b.resolved).slice().reverse();
+  const done = all.filter((b) => b.resolved).slice().reverse();
+  const names = Ana.bookNames(state);
+  const part = ui.bookPart || 5;
+  const item = (b) => `<li class="book-item">
+      <div class="row"><div class="main"><p class="stem">${esc(b.book)} · Part ${b.part}${b.no ? ` · ${esc(b.no)}번` : ''}</p>
+        <small>${b.reason ? Ana.REASON_NAMES[b.reason] + ' · ' : ''}${b.date.slice(5).replace('-', '/')}</small>
+        ${b.memo ? `<p class="memo">${esc(b.memo)}</p>` : ''}</div></div>
+      <div class="book-acts">${b.resolved ? `<button class="link-btn small" data-bundo="${b.id}">다시 오답으로</button>` : `<button class="btn ghost small" data-bdone="${b.id}">해결</button>`}<button class="link-btn small danger" data-bdel="${b.id}">삭제</button></div>
+    </li>`;
+  return `
+    <section class="card book-form">
+      <h2>교재 오답 기록 <small>문제는 옮겨 적지 않아요</small></h2>
+      <label class="field">교재·회차<input id="bk-book" list="bk-names" maxlength="40" placeholder="예: 기출 1000제 3회" value="${esc(ui.lastBook || names[0] || '')}"></label>
+      <datalist id="bk-names">${names.map((n) => `<option value="${esc(n)}">`).join('')}</datalist>
+      <div class="field-grid">
+        <label class="field">파트<select id="bk-part">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<option value="${n}" ${n === part ? 'selected' : ''}>Part ${n}</option>`).join('')}</select></label>
+        <label class="field">문제 번호<input id="bk-no" inputmode="numeric" maxlength="20" placeholder="예: 135"></label>
+      </div>
+      <p class="sec-label">틀린 이유</p>
+      <div class="reason-chips">${Ana.BOOK_REASONS.map((r) => `<button class="chip-btn ${ui.bookReason === r ? 'on' : ''}" data-breason="${r}">${Ana.REASON_NAMES[r]}</button>`).join('')}</div>
+      <label class="field">메모<textarea id="bk-memo" rows="2" maxlength="300" placeholder="선택: 정답, 헷갈린 표현, 다음에 볼 점"></textarea></label>
+      <button class="btn primary wide" id="bk-add">기록하기</button>
+      <p class="hint">틀린 이유는 성장 기록의 약점 분석에 함께 반영돼요.${bk.topPart ? ` 해결 안 된 교재 오답은 Part ${bk.topPart.part}가 가장 많아요(${bk.topPart.n}개).` : ''}</p>
+    </section>
+    ${open.length ? `<ul class="note-list book-list">${open.map(item).join('')}</ul>` : '<section class="card soon"><p>해결 안 된 교재 오답이 없어요.</p></section>'}
+    ${done.length ? `<details class="more-charts"><summary>해결한 교재 오답 ${done.length}개</summary><ul class="note-list book-list">${done.map(item).join('')}</ul></details>` : ''}`;
+}
+
+function bindBookTab() {
+  $view.querySelectorAll('[data-breason]').forEach((b) =>
+    b.addEventListener('click', () => {
+      ui.bookReason = ui.bookReason === b.dataset.breason ? null : b.dataset.breason;
+      $view.querySelectorAll('[data-breason]').forEach((x) => x.classList.toggle('on', x.dataset.breason === ui.bookReason));
+    }),
+  );
+  $view.querySelector('#bk-add')?.addEventListener('click', () => {
+    const book = $view.querySelector('#bk-book').value.trim();
+    const no = $view.querySelector('#bk-no').value.trim();
+    if (!book && !no) return toast('교재 이름이나 문제 번호를 적어 주세요');
+    const part = Number($view.querySelector('#bk-part').value);
+    Ana.addBookNote(state, { book, part, no, reason: ui.bookReason, memo: $view.querySelector('#bk-memo').value });
+    ui.lastBook = book;
+    ui.bookPart = part;
+    ui.bookReason = null;
+    persist();
+    toast('교재 오답을 기록했어요');
+    renderNotes();
+    $view.querySelector('#bk-no')?.focus();
+  });
+  const find = (id) => (state.books || []).find((b) => b.id === id);
+  $view.querySelectorAll('[data-bdone],[data-bundo]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const n = find(b.dataset.bdone || b.dataset.bundo);
+      if (!n) return;
+      n.resolved = !!b.dataset.bdone;
+      persist();
+      renderNotes();
+    }),
+  );
+  $view.querySelectorAll('[data-bdel]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (b.dataset.confirm !== '1') {
+        b.dataset.confirm = '1';
+        b.textContent = '한 번 더 누르면 삭제';
+        return;
+      }
+      state.books = (state.books || []).filter((x) => x.id !== b.dataset.bdel);
+      persist();
+      renderNotes();
+    }),
+  );
 }
 
 function renderSoon(key) {

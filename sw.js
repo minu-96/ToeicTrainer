@@ -1,5 +1,5 @@
 // 앱 파일을 바꾸면 이 버전을 올려야 휴대폰에서 새 버전으로 바뀐다.
-const CACHE = 'toeic-trainer-v18';
+const CACHE = 'toeic-trainer-v19';
 
 const ASSETS = [
   './',
@@ -26,6 +26,7 @@ const ASSETS = [
   './data/listening.json',
   './js/listening.js',
   './js/plan.js',
+  './js/analysis.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

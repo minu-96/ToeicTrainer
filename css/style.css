@@ -798,3 +798,42 @@ mark.p7-ins { background: rgba(52, 199, 89, 0.22); color: inherit; border-radius
 .lc-graphic th, .lc-graphic td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
 .lc-graphic th { color: var(--muted); font-weight: 600; font-size: 12px; }
 @media (max-height: 700px) { .p7-passage { max-height: 34vh; } }
+
+/* ---------- v6: 약점 분석 · 교재 오답 ---------- */
+.focus-box { padding: 12px 14px; border-radius: 14px; background: var(--bg); margin: 8px 0 4px; }
+.focus-box .sec-label { margin: 0; }
+.focus-name { font-size: 20px; font-weight: 800; margin: 2px 0; }
+.focus-name small { font-size: 13px; color: var(--muted); font-weight: 600; }
+.focus-box .btn { margin-top: 8px; }
+.weak-list, .part-acc, .reason-top { list-style: none; padding: 0; margin: 6px 0 0; }
+.weak-list li { display: grid; grid-template-columns: 1fr 64px 40px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.weak-list li:last-child { border-bottom: 0; }
+.weak-list b { font-size: 15px; }
+.weak-list small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.weak-list em { font-style: normal; color: var(--danger); }
+.weak-list .rate { text-align: right; font-size: 14px; }
+.weak-list .pbar.low i { background: var(--danger); }
+.reason-top { padding-left: 0; counter-reset: r; }
+.reason-top li { counter-increment: r; padding: 8px 0 8px 28px; position: relative; border-bottom: 1px solid var(--line); }
+.reason-top li:last-child { border-bottom: 0; }
+.reason-top li::before { content: counter(r); position: absolute; left: 0; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.reason-top small { color: var(--muted); }
+.reason-top span { display: block; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.part-acc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.part-acc li { padding: 8px 10px; border-radius: 12px; background: var(--bg); display: grid; }
+.part-acc span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.part-acc b { font-size: 18px; }
+.part-acc small { font-size: 11px; color: var(--muted); }
+.focus-link b { color: var(--primary); }
+.book-form textarea { width: 100%; min-height: 64px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; font-weight: 400; resize: vertical; }
+.reason-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 6px 0 4px; }
+.book-item .memo { margin: 6px 0 0; font-size: 13px; white-space: pre-wrap; color: var(--text); }
+.book-acts { display: flex; gap: 12px; align-items: center; justify-content: flex-end; margin-top: 6px; }
+.book-acts .link-btn { margin-top: 0; }
+.link-btn.danger { color: var(--danger); }
+.today-grid.four { grid-template-columns: repeat(4, 1fr); }
+.notes-seg.five { grid-template-columns: repeat(5, 1fr); }
+.notes-seg.five button { font-size: 13px; padding-left: 2px; padding-right: 2px; white-space: nowrap; }
+.book-acts { padding: 0 16px 12px; }
+.book-acts > * { flex: 0 0 auto; width: auto; margin: 0; }
+.book-list .row { cursor: default; }
