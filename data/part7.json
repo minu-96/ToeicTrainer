@@ -361,6 +361,136 @@
     "p7-d03-4",
     "p7-d03-5"
    ]
+  },
+  {
+   "id": "p7-r11",
+   "level": "basic",
+   "double": false,
+   "docs": [
+    {
+     "kind": "공지",
+     "title": "Library Hours Change",
+     "sents": [
+      "Starting March 1, the Greenville Public Library will change its weekend hours.",
+      "On Saturdays, the library will open at 10 A.M. instead of 9 A.M.",
+      "On Sundays, it will close at 4 P.M. instead of 6 P.M.",
+      "Weekday hours will stay the same.",
+      "Books can still be returned at any time using the drop box by the front door."
+     ]
+    }
+   ],
+   "questions": [
+    "p7-r11-1",
+    "p7-r11-2",
+    "p7-r11-3"
+   ]
+  },
+  {
+   "id": "p7-r12",
+   "level": "mid",
+   "double": false,
+   "docs": [
+    {
+     "kind": "온라인 채팅",
+     "title": "Group chat",
+     "sents": [
+      "Rachel Kim (10:02 A.M.): The caterer just called. They can't deliver lunch for Friday's workshop until 1 P.M.",
+      "Tom Baker (10:03 A.M.): That's an hour later than planned. The afternoon session starts at 1.",
+      "Rachel Kim (10:04 A.M.): Exactly. Should we push the session back?",
+      "Linda Park (10:05 A.M.): The guest speaker has to leave by 3, so that won't work.",
+      "Tom Baker (10:06 A.M.): What about ordering from the café downstairs instead?",
+      "Linda Park (10:07 A.M.): They do group orders. I used them last month.",
+      "Rachel Kim (10:08 A.M.): Great. Linda, can you place the order for 25 people?",
+      "Linda Park (10:09 A.M.): Leave it to me."
+     ]
+    }
+   ],
+   "questions": [
+    "p7-r12-1",
+    "p7-r12-2",
+    "p7-r12-3",
+    "p7-r12-4"
+   ]
+  },
+  {
+   "id": "p7-r13",
+   "level": "adv",
+   "double": false,
+   "docs": [
+    {
+     "kind": "기사",
+     "title": "Office space trends",
+     "sents": [
+      "As more companies adopt hybrid work schedules, demand for traditional office space in Westbridge has fallen by nearly 20 percent over the past two years.",
+      "[1]",
+      "Property owners are responding by converting large floors into smaller, flexible units that can be rented by the month.",
+      "[2]",
+      "According to analyst Mark Chen, these units appeal to start-ups that cannot commit to long-term leases.",
+      "[3]",
+      "Some owners have also added shared kitchens and meeting rooms to attract tenants.",
+      "However, Mr. Chen warns that the conversions are costly and may take years to pay off.",
+      "[4]"
+     ]
+    }
+   ],
+   "questions": [
+    "p7-r13-1",
+    "p7-r13-2",
+    "p7-r13-3",
+    "p7-r13-4"
+   ]
+  },
+  {
+   "id": "p7-t01",
+   "level": "adv",
+   "double": true,
+   "docs": [
+    {
+     "kind": "광고",
+     "title": "Bayside Conference Center",
+     "sents": [
+      "Bayside Conference Center — Rooms for Every Event",
+      "Harbor Room: up to 30 guests, $400 per day.",
+      "Garden Room: up to 60 guests, $650 per day, includes outdoor patio.",
+      "Grand Hall: up to 150 guests, $1,200 per day.",
+      "All rooms include a projector and free Wi-Fi.",
+      "Book 30 days in advance and receive 10 percent off."
+     ]
+    },
+    {
+     "kind": "이메일",
+     "title": "Booking request",
+     "sents": [
+      "To: events@baysidecc.com",
+      "From: Joan Lee",
+      "Date: April 2",
+      "I would like to reserve a room for our company's sales training on May 15.",
+      "We expect about 45 participants.",
+      "If possible, we would also like a space where attendees can take breaks outdoors.",
+      "Please let me know the total cost."
+     ]
+    },
+    {
+     "kind": "이메일",
+     "title": "Booking confirmation",
+     "sents": [
+      "To: Joan Lee",
+      "From: Bayside Conference Center",
+      "Date: April 3",
+      "Thank you for your request.",
+      "We have reserved the room that best fits your needs for May 15.",
+      "Because you booked more than 30 days ahead, your discount has been applied.",
+      "Please note that lunch service must be arranged separately through our catering partner."
+     ]
+    }
+   ],
+   "questions": [
+    "p7-t01-1",
+    "p7-t01-2",
+    "p7-t01-3",
+    "p7-t01-4",
+    "p7-t01-5"
+   ]
   }
  ],
  "questions": [
@@ -1391,6 +1521,382 @@
    ],
    "explanation": "I appreciate your environmental efforts = 친환경 노력을 지지한다.",
    "targetMs": 60000
+  },
+  {
+   "id": "p7-r11-1",
+   "part": 7,
+   "module": "part7",
+   "type": "p7main",
+   "qtype": "main",
+   "level": "basic",
+   "set": "p7-r11",
+   "n": 1,
+   "stem": "What is the notice mainly about?",
+   "choices": [
+    "A new library building",
+    "A change in opening hours",
+    "A book sale",
+    "A library card fee"
+   ],
+   "answer": 1,
+   "ev": [
+    "0-0"
+   ],
+   "explanation": "주말 운영 시간 변경 안내예요.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-r11-2",
+   "part": 7,
+   "module": "part7",
+   "type": "p7not",
+   "qtype": "not",
+   "level": "basic",
+   "set": "p7-r11",
+   "n": 2,
+   "stem": "What will NOT change?",
+   "choices": [
+    "Sunday closing time",
+    "Weekday hours",
+    "Weekend hours",
+    "Saturday opening time"
+   ],
+   "answer": 1,
+   "ev": [
+    "0-3"
+   ],
+   "explanation": "Weekday hours will stay the same.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-r11-3",
+   "part": 7,
+   "module": "part7",
+   "type": "p7detail",
+   "qtype": "detail",
+   "level": "basic",
+   "set": "p7-r11",
+   "n": 3,
+   "stem": "How can people return books when the library is closed?",
+   "choices": [
+    "At the front desk",
+    "Using the drop box",
+    "At another branch",
+    "By mail"
+   ],
+   "answer": 1,
+   "ev": [
+    "0-4"
+   ],
+   "explanation": "정문 옆 반납함을 언제든 쓸 수 있어요.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-r12-1",
+   "part": 7,
+   "module": "part7",
+   "type": "p7detail",
+   "qtype": "detail",
+   "level": "mid",
+   "set": "p7-r12",
+   "n": 1,
+   "stem": "What problem does Ms. Kim mention?",
+   "choices": [
+    "A workshop was postponed.",
+    "A speaker canceled.",
+    "A lunch delivery will be late.",
+    "A room is too small."
+   ],
+   "answer": 2,
+   "ev": [
+    "0-0"
+   ],
+   "explanation": "출장 뷔페가 1시 전에는 배달을 못 한다고 했어요.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-r12-2",
+   "part": 7,
+   "module": "part7",
+   "type": "p7detail",
+   "qtype": "detail",
+   "level": "mid",
+   "set": "p7-r12",
+   "n": 2,
+   "stem": "Why is changing the session time not possible?",
+   "choices": [
+    "The room is booked.",
+    "The caterer is busy.",
+    "The speaker must leave early.",
+    "The staff are unavailable."
+   ],
+   "answer": 2,
+   "ev": [
+    "0-3"
+   ],
+   "explanation": "강연자가 3시까지 떠나야 해요.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-r12-3",
+   "part": 7,
+   "module": "part7",
+   "type": "p7intent",
+   "qtype": "intent",
+   "level": "mid",
+   "set": "p7-r12",
+   "n": 3,
+   "stem": "At 10:09 A.M., what does Ms. Park mean when she writes, \"Leave it to me\"?",
+   "choices": [
+    "She disagrees with the plan.",
+    "She will call the speaker.",
+    "She will order lunch.",
+    "She wants to leave early."
+   ],
+   "answer": 2,
+   "ev": [
+    "0-6",
+    "0-7"
+   ],
+   "explanation": "25인분 주문을 맡아 달라는 말에 '제가 할게요'라고 답한 거예요.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-r12-4",
+   "part": 7,
+   "module": "part7",
+   "type": "p7infer",
+   "qtype": "infer",
+   "level": "mid",
+   "set": "p7-r12",
+   "n": 4,
+   "stem": "What is suggested about the café downstairs?",
+   "choices": [
+    "It does not deliver.",
+    "It is closed on Fridays.",
+    "Ms. Park has used it before.",
+    "It is more expensive."
+   ],
+   "answer": 2,
+   "ev": [
+    "0-5"
+   ],
+   "explanation": "지난달 이용해 봤다 = 써 본 적이 있다.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-r13-1",
+   "part": 7,
+   "module": "part7",
+   "type": "p7main",
+   "qtype": "main",
+   "level": "adv",
+   "set": "p7-r13",
+   "n": 1,
+   "stem": "What is the article mainly about?",
+   "choices": [
+    "A new law on office leases",
+    "A company's move to hybrid work",
+    "How property owners are adapting to lower demand",
+    "Why start-ups are moving to Westbridge"
+   ],
+   "answer": 2,
+   "ev": [
+    "0-0",
+    "0-2"
+   ],
+   "explanation": "수요 감소에 건물주들이 어떻게 대응하는지가 중심 내용이에요.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-r13-2",
+   "part": 7,
+   "module": "part7",
+   "type": "p7syn",
+   "qtype": "syn",
+   "level": "adv",
+   "set": "p7-r13",
+   "n": 2,
+   "stem": "The word \"commit\" in the highlighted sentence is closest in meaning to",
+   "choices": [
+    "send",
+    "deliver",
+    "agree",
+    "perform"
+   ],
+   "answer": 2,
+   "ev": [
+    "0-4"
+   ],
+   "explanation": "commit to long-term leases = 장기 임대에 '약속하다·동의하다' → agree. perform은 '수행하다'라 문맥에 안 맞아요.",
+   "targetMs": 60000,
+   "word": "commit"
+  },
+  {
+   "id": "p7-r13-3",
+   "part": 7,
+   "module": "part7",
+   "type": "p7detail",
+   "qtype": "detail",
+   "level": "adv",
+   "set": "p7-r13",
+   "n": 3,
+   "stem": "What concern does Mr. Chen mention?",
+   "choices": [
+    "Tenants dislike shared spaces.",
+    "Rents are rising too fast.",
+    "Conversions are expensive.",
+    "Start-ups often fail."
+   ],
+   "answer": 2,
+   "ev": [
+    "0-7"
+   ],
+   "explanation": "the conversions are costly.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-r13-4",
+   "part": 7,
+   "module": "part7",
+   "type": "p7insert",
+   "qtype": "insert",
+   "level": "adv",
+   "set": "p7-r13",
+   "n": 4,
+   "stem": "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"Many of these units come fully furnished, so tenants can move in immediately.\"",
+   "choices": [
+    "[1]",
+    "[2]",
+    "[3]",
+    "[4]"
+   ],
+   "answer": 1,
+   "ev": [
+    "0-2"
+   ],
+   "explanation": "these units가 바로 앞 문장의 작은 유연형 공간을 가리켜요. 그래서 [2]예요.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-t01-1",
+   "part": 7,
+   "module": "part7",
+   "type": "p7detail",
+   "qtype": "detail",
+   "level": "adv",
+   "set": "p7-t01",
+   "n": 1,
+   "stem": "What is indicated about all the rooms?",
+   "choices": [
+    "They include lunch.",
+    "They have outdoor space.",
+    "They include a projector.",
+    "They hold 60 guests."
+   ],
+   "answer": 2,
+   "ev": [
+    "0-4"
+   ],
+   "explanation": "All rooms include a projector and free Wi-Fi.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-t01-2",
+   "part": 7,
+   "module": "part7",
+   "type": "p7link",
+   "qtype": "link",
+   "level": "adv",
+   "set": "p7-t01",
+   "n": 2,
+   "stem": "Which room was most likely reserved for Ms. Lee?",
+   "choices": [
+    "A room at another center",
+    "Harbor Room",
+    "Garden Room",
+    "Grand Hall"
+   ],
+   "answer": 2,
+   "ev": [
+    "1-4",
+    "1-5",
+    "0-2"
+   ],
+   "explanation": "45명 + 야외 휴식 공간 → 60명까지·야외 테라스가 있는 Garden Room. 두 지문을 연결해요.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-t01-3",
+   "part": 7,
+   "module": "part7",
+   "type": "p7link",
+   "qtype": "link",
+   "level": "adv",
+   "set": "p7-t01",
+   "n": 3,
+   "stem": "How much will Ms. Lee most likely pay for the room?",
+   "choices": [
+    "$1,080",
+    "$400",
+    "$585",
+    "$650"
+   ],
+   "answer": 2,
+   "ev": [
+    "0-2",
+    "0-5",
+    "2-5"
+   ],
+   "explanation": "Garden Room $650에서 30일 전 예약 10% 할인 → $585. 세 지문(광고 가격·할인 조건, 확인 메일의 할인 적용)을 이어서 풀어요.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-t01-4",
+   "part": 7,
+   "module": "part7",
+   "type": "p7detail",
+   "qtype": "detail",
+   "level": "adv",
+   "set": "p7-t01",
+   "n": 4,
+   "stem": "What does the conference center tell Ms. Lee about lunch?",
+   "choices": [
+    "It is not allowed.",
+    "It is included in the price.",
+    "It must be booked separately.",
+    "It will be served outdoors."
+   ],
+   "answer": 2,
+   "ev": [
+    "2-6"
+   ],
+   "explanation": "점심은 협력 업체를 통해 따로 준비해야 해요.",
+   "targetMs": 60000
+  },
+  {
+   "id": "p7-t01-5",
+   "part": 7,
+   "module": "part7",
+   "type": "p7syn",
+   "qtype": "syn",
+   "level": "adv",
+   "set": "p7-t01",
+   "n": 5,
+   "stem": "In the second e-mail, the word \"fits\" in the highlighted sentence is closest in meaning to",
+   "choices": [
+    "repairs",
+    "tries",
+    "suits",
+    "holds"
+   ],
+   "answer": 2,
+   "ev": [
+    "2-4"
+   ],
+   "explanation": "your needs에 '맞다' → suits. holds(수용하다)는 인원에는 쓰지만 needs와는 어울리지 않아요.",
+   "targetMs": 60000,
+   "word": "fits"
   }
  ]
 }

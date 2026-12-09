@@ -333,7 +333,7 @@ function weaknessCard(t) {
           ? `<p class="sec-label">약한 유형 순서</p>
              <ul class="weak-list">${weak
                .map(
-                 (r) => `<li><div><b>${esc(r.name)}</b><small>${Ana.AREA_NAMES[r.area]} · ${r.n}문제 · 평균 ${sec(r.avgMs)}초${r.slowRate >= 0.3 ? ` · <em>목표 ${sec(r.target)}초 넘음 ${pct(r.slowRate)}%</em>` : ''}</small></div>
+                 (r) => `<li><div><b>${esc(r.name)}</b><small>${Ana.AREA_NAMES[r.area]} · ${r.n}문제 · 평균 ${sec(r.avgMs)}초${r.slowRate >= 0.3 ? ` · <em>느림 ${pct(r.slowRate)}%</em>` : ''}</small></div>
                    <div class="pbar ${r.acc < 0.6 ? 'low' : r.acc < 0.8 ? 'mid' : 'high'}"><i style="width:${pct(r.acc)}%"></i></div><b class="rate">${pct(r.acc)}%</b></li>`,
                )
                .join('')}</ul>`
@@ -348,7 +348,7 @@ function weaknessCard(t) {
           : ''
       }
       ${
-        parts.length
+        parts.length && (state.books || []).length
           ? `<p class="sec-label">파트별 정답률</p>
              <ul class="part-acc">${parts
                .map((r) => `<li><span>Part ${r.part}</span><b>${r.acc === null ? '—' : pct(r.acc) + '%'}</b><small>${r.n ? r.n + '문제' : ''}${r.book ? `${r.n ? ' · ' : ''}교재 오답 ${r.book}` : ''}</small></li>`)
@@ -411,7 +411,10 @@ function measureCard() {
   if (!est.lc.measured) missing.push('LC');
   if (readW < 10) missing.push('Part 7 독해');
   if (!missing.length) return '';
-  return `<button class="card link notice" data-go="scores"><b>아직 측정 전: ${missing.join(' · ')}</b><small>이 부분은 시작 수준으로 추정 중 · 교재 모의고사 점수를 넣으면 정확해져요 →</small></button>`;
+  // 앱에서 바로 채울 수 있는 것부터 안내 (독해 → 지문 풀기, LC → Part 2)
+  const attr = readW < 10 && p7sets.length ? 'data-vq="p7"' : !est.lc.measured && lcP2.length ? 'data-lc="lc2"' : 'data-go="scores"';
+  const how = readW < 10 && p7sets.length ? '독해 지문 3~4개를 풀면 측정돼요' : !est.lc.measured ? '듣기 문제를 풀면 측정돼요' : '교재 모의고사 점수를 넣으면 정확해져요';
+  return `<button class="card link notice" ${attr}><b>아직 측정 전: ${missing.join(' · ')}</b><small>이 부분은 시작 수준으로 추정 중 · ${how} →</small></button>`;
 }
 
 // 마지막 백업이 7일 넘었으면 알림
@@ -584,6 +587,8 @@ function renderStats() {
   const hasMastered = data.some((p) => p.mastered !== null);
 
   $view.innerHTML = `
+    ${weaknessCard(t)}
+
     <div class="seg" role="tablist">
       ${Object.entries(Stats.MODES).map(([k, v]) => `<button role="tab" class="${k === mode ? 'on' : ''}" data-mode="${k}">${v.name}</button>`).join('')}
     </div>
@@ -594,8 +599,6 @@ function renderStats() {
         ${tiles.map(([l, v, u, d]) => `<div class="tile"><span>${l}</span><b>${v}<small>${u}</small></b>${d}</div>`).join('')}
       </div>
     </section>
-
-    ${weaknessCard(t)}
 
     <section class="card">
       <h2>예상 점수 추이</h2>
@@ -991,9 +994,20 @@ function renderSummary() {
 }
 
 // ---------- 오늘 할 일 (단어 → 어휘 → 문법) ----------
+// 오늘 끝까지 푼 세트 수 (Part 3·4 / Part 6·7) — 세트의 모든 문제를 오늘 답했으면 1
+function setsDoneToday(t, kind) {
+  const today = new Set(state.attempts.filter((a) => a.kind === 'question' && a.date === t && a.mode !== 'test').map((a) => a.targetId));
+  const sets = kind === 'lc' ? lcSets.map((x) => x.questions.map((q) => q.id)) : [...p6sets, ...p7sets].map((x) => x.questions);
+  return sets.filter((ids) => ids.length && ids.every((id) => today.has(id))).length;
+}
+
 function todayTasks(t = srs.today()) {
   const { reviews, fresh } = dailyPlan(t);
   const G = goals(t);
+  const rot = Plan.rotation(t);
+  const lcSetDone = !G.lcSet || setsDoneToday(t, 'lc') >= G.lcSet;
+  const readDone = setsDoneToday(t, 'read') >= (G.passage || 0);
+  const readSets = rot.readPart === 6 ? p6sets : p7sets;
   const goal = G.vocab;
   const ggoal = G.grammar;
   const lgoal = G.lc;
@@ -1004,15 +1018,35 @@ function todayTasks(t = srs.today()) {
   const lcDone = LC.todayCount(state, t);
   return [
     { key: 'words', name: '단어', done: !wordTodo, min: wordTodo ? estimateMinutes(reviews.length, fresh.length) : 0, sub: wordTodo ? `복습 ${reviews.length} · 새 단어 ${fresh.length}` : '완료', attr: 'data-start="daily"', label: '단어 학습 시작' },
-    { key: 'listening', name: '듣기', done: lcDone >= lgoal, min: lcDone >= lgoal ? 0 : Math.max(1, Math.round(((lgoal - lcDone) * COST.lc) / 60)), sub: `Part 2 응답 ${Math.min(lcDone, lgoal)}/${lgoal}`, attr: 'data-lc="lc2"', label: '듣기 시작', hidden: !lcP2.length },
+    {
+      key: 'listening',
+      name: '듣기',
+      done: lcDone >= lgoal && lcSetDone,
+      min: Math.max(lcDone >= lgoal ? 0 : 1, Math.round(((Math.max(0, lgoal - lcDone)) * COST.lc + (lcSetDone ? 0 : COST.set)) / 60)),
+      sub: `Part 2 응답 ${Math.min(lcDone, lgoal)}/${lgoal}${G.lcSet ? ` · Part ${rot.lcPart} 세트 ${lcSetDone ? '1/1' : '0/1'}` : ''}`,
+      attr: lcDone < lgoal ? 'data-lc="lc2"' : `data-lc="lc${rot.lcPart}"`,
+      label: lcDone < lgoal ? '듣기 시작' : `Part ${rot.lcPart} ${rot.lcPart === 3 ? '대화' : '담화'} 듣기`,
+      hidden: !lcP2.length,
+    },
     { key: 'vocab', name: '어휘 문제', done: vDone >= goal, min: vDone >= goal ? 0 : Math.max(1, Math.round(((goal - vDone) * 30) / 60)), sub: `${Math.min(vDone, goal)}/${goal}`, attr: 'data-vq="daily"', label: '어휘 문제 풀기' },
     { key: 'grammar', name: '문법 문제', done: gDone >= ggoal, min: gDone >= ggoal ? 0 : Math.max(1, Math.round(((ggoal - gDone) * 30) / 60)) + (gFresh ? 2 : 0), sub: gFresh && !gDone ? '처음이면 기초 3장부터' : `${Math.min(gDone, ggoal)}/${ggoal}`, attr: gFresh ? 'data-concept="basic-structure"' : 'data-vq="gdaily"', label: gFresh ? '문법 기초부터 시작' : '문법 문제 풀기' },
+    {
+      key: 'reading',
+      name: rot.readPart === 6 ? '장문 빈칸' : '독해',
+      done: readDone,
+      min: readDone ? 0 : Math.round(COST.passage / 60),
+      sub: readDone ? '완료' : `Part ${rot.readPart} 지문 1개`,
+      attr: `data-vq="p${rot.readPart}"`,
+      label: rot.readPart === 6 ? '장문 빈칸 풀기' : '독해 지문 풀기',
+      hidden: !G.passage || !readSets.length,
+    },
   ].filter((x) => !x.hidden);
 }
 
 function nextTask(t, after) {
   const list = todayTasks(t);
-  const from = after ? list.findIndex((x) => x.key === after) + 1 : 0;
+  // 방금 한 일이 아직 안 끝났으면(예: Part 2 뒤 대화 세트) 그것부터 이어서
+  const from = after ? Math.max(0, list.findIndex((x) => x.key === after)) : 0;
   return [...list.slice(from), ...list.slice(0, from)].find((x) => !x.done) || null;
 }
 
@@ -1377,7 +1411,7 @@ function renderSettings() {
       <button class="btn ghost danger-text" id="reset">모든 학습 기록 지우기</button>
     </section>
 
-    <p class="version">토익 트레이너 v6 · 단어 · 어휘 · 문법 · 장문 빈칸 · 독해 · 듣기 · 약점 분석</p>
+    <p class="version">토익 트레이너 v6.1 · 단어 · 어휘 · 문법 · 장문 빈칸 · 독해 · 듣기 · 약점 분석</p>
   `;
 
   const num = (id, min, max) => {
@@ -1544,6 +1578,17 @@ function questionsToday(t = srs.today(), area = 'vocab') {
   return state.attempts.filter((a) => a.kind === 'question' && a.mode !== 'test' && a.date === t && (a.module || 'vocab') === area).length;
 }
 
+// 아직 안 푼 문제 수 (진단 전용·신고한 문제 제외)
+function freshLeft(list) {
+  const rep = new Set((state.reports || []).map((r) => r.targetId));
+  return list.filter((q) => !q.test && !rep.has(q.id) && !state.qprog[q.id]).length;
+}
+function freshNote(n, total) {
+  if (n === 0) return `<p class="fresh-note done">새 문제 ${total}개를 모두 풀었어요. 지금은 오래전에 푼 문제부터 다시 나와요. 다시 푼 기록은 예상 점수에 적게 반영돼요.</p>`;
+  if (n <= 20) return `<p class="fresh-note">새 문제 ${n}개 남았어요 (전체 ${total}개).</p>`;
+  return '';
+}
+
 function vocabTodayCard() {
   if (!bank.length) return '';
   const goal = goals().vocab;
@@ -1560,6 +1605,10 @@ function vocabTodayCard() {
       <p class="hint">${
         done >= goal ? '오늘 목표를 채웠어요. 더 풀고 싶으면 이어서 풀 수 있어요.' : due ? `틀렸던 문제 ${due}개가 다시 나와요.` : '품사 자리 · 어울리는 단어 · 헷갈리는 단어 · 바꿔 쓰는 표현을 섞어서 내요.'
       }</p>
+      ${(() => {
+        const pool = bank.filter((q) => Vocab.areaOf(q) === 'vocab');
+        return freshNote(freshLeft(pool), pool.filter((q) => !q.test).length);
+      })()}
       <button class="btn ${done >= goal ? 'ghost' : 'primary'} wide" data-vq="daily">${done >= goal ? `${goal}문제 더 풀기` : `풀기 · 약 ${Math.max(1, Math.round(((goal - done) * 30) / 60))}분`}</button>
     </section>`;
 }
@@ -1599,7 +1648,7 @@ function p7Card() {
   const singles = p7sets.filter((x) => !x.double).length;
   return `<section class="card">
       <h2>독해 <small>Part 7 · 지문 ${doneSets}/${p7sets.length}</small></h2>
-      <p class="hint">단일 지문 ${singles}개 · 이중 지문 ${p7sets.length - singles}개 · 문제당 1분. 답을 고르면 근거 문장을 지문에 표시해 줘요.</p>
+      <p class="hint">단일 지문 ${singles}개 · 여러 지문 ${p7sets.length - singles}개 · 문제당 1분. 답을 고르면 근거 문장을 지문에 표시해 줘요.</p>
       <ul class="p6-rates">${tiles}</ul>
       <button class="btn primary wide" data-vq="p7">지문 1개 풀기 · 2~5문제</button>
       <p class="hint">문제를 먼저 읽고, 지문에서 핵심어를 찾아가는 순서로 풀어 보세요. 틀린 문제가 있는 지문은 다음 날 다시 나와요.</p>
@@ -1622,6 +1671,7 @@ function lcCard() {
       <div class="vcard-top"><h2>오늘의 듣기 <small>Part 2 응답</small></h2><span class="count">${Math.min(done, goal)}/${goal}</span></div>
       <div class="progress"><i style="width:${Math.min(1, done / goal) * 100}%"></i></div>
       <p class="hint">질문을 듣고 응답 A·B·C 중 고르기. 비슷한 발음·같은 단어 반복 함정을 알려 줘요.</p>
+      ${freshNote(freshLeft(lcP2), lcP2.length)}
       <button class="btn ${done >= goal ? 'ghost' : 'primary'} wide" data-lc="lc2">${done >= goal ? '10문제 더 듣기' : `듣기 시작 · 약 ${Math.max(1, Math.round(((goal - done) * COST.lc) / 60))}분`}</button>
     </section>
     <section class="card">
@@ -1655,6 +1705,10 @@ function grammarTodayCard() {
         fresh ? '처음이면 문법 기초 3장을 먼저 읽어 보세요. 2분이면 돼요.' : done >= goal ? '오늘 목표를 채웠어요.' : due ? `틀렸던 문제 ${due}개가 다시 나와요.` : '시제 · 수일치 · 능동·수동 등 10개 유형을 섞어서 내요.'
       }</p>
       ${fresh ? `<button class="btn ghost wide home-btn" data-concept="basic-structure">문법 기초 보기</button>` : ''}
+      ${(() => {
+        const pool = bank.filter((q) => Vocab.areaOf(q) === 'grammar');
+        return freshNote(freshLeft(pool), pool.filter((q) => !q.test).length);
+      })()}
       <button class="btn ${done >= goal ? 'ghost' : 'primary'} wide" data-vq="gdaily">${done >= goal ? `${goal}문제 더 풀기` : `풀기 · 약 ${Math.max(1, Math.round(((goal - done) * 30) / 60))}분`}</button>
     </section>`;
 }
@@ -1939,7 +1993,7 @@ function renderLCSet() {
   const review = phase === 'review';
   $view.innerHTML = `
     ${lcTop(review ? 1 : phase === 'listen' ? 0.5 : 0.1, label)}
-    <article class="qcard lc">
+    <article class="qcard lc compact">
       <div class="flash-tags"><span class="tag">${label}</span><span class="tag">${srs.LEVEL_NAMES[set.level]}</span></div>
       ${
         phase === 'preview'
@@ -2431,7 +2485,7 @@ function p7Passage(q, a) {
     .join('');
   const tabs = set.docs.length > 1 ? `<div class="p7-tabs">${set.docs.map((d, i) => `<button class="${i === di ? 'on' : ''}" data-p7doc="${i}">${i + 1}. ${esc(d.kind)}</button>`).join('')}</div>` : '';
   const evOther = a && ev.some((e) => Number(e.split('-')[0]) !== di);
-  return `<p class="q-label">${esc(doc.kind)}${set.docs.length > 1 ? ' · 두 지문' : ''} · ${set.questions.indexOf(q.id) + 1}/${set.questions.length}번</p>
+  return `<p class="q-label">${esc(doc.kind)}${set.docs.length > 1 ? ` · ${set.docs.length === 3 ? '세' : '두'} 지문` : ''} · ${set.questions.indexOf(q.id) + 1}/${set.questions.length}번</p>
     ${tabs}
     <div class="p7-passage"><p class="p7-title">${esc(doc.title)}</p>${html}</div>
     ${evOther ? `<p class="hint">다른 지문에도 근거가 있어요. 위 탭을 눌러 보세요.</p>` : ''}
@@ -2644,7 +2698,7 @@ function renderVQSummary() {
       </div>
       ${speed ? `<p class="hint">실전 Part 5는 문제당 20초 안팎이에요. ${avg <= 20 ? '시간 안에 풀고 있어요.' : '단서부터 찾고 바로 고르는 연습을 해 보세요.'}${speed.prev ? ` 최고 기록: ${speed.prev}` : ''}</p>` : ''}
       ${lv ? levelNotice(lv) : ''}
-      ${mode === 'daily' || mode === 'gdaily' ? `${nextTaskButton(srs.today(), mode === 'daily' ? 'vocab' : 'grammar')}<p class="hint">${todayLeftText(srs.today())}</p>` : ''}
+      ${['daily', 'gdaily', 'p6', 'p7'].includes(mode) ? `${nextTaskButton(srs.today(), mode === 'daily' ? 'vocab' : mode === 'gdaily' ? 'grammar' : 'reading')}<p class="hint">${todayLeftText(srs.today())}</p>` : ''}
       <ul class="moves">
         ${byType
           .map(([k, l]) => {
@@ -2654,7 +2708,7 @@ function renderVQSummary() {
           .join('')}
       </ul>
       ${added ? `<p class="hint">틀린 문제의 정답 단어 ${added}개를 단어장에 추가했어요.</p>` : ''}
-      <button class="btn ${(mode === 'daily' || mode === 'gdaily') && nextTask(srs.today(), mode === 'daily' ? 'vocab' : 'grammar') ? 'ghost wide' : 'primary big'}" data-vq="${mode}" ${type ? `data-type="${type}"` : ''}>${mode === 'daily' || mode === 'gdaily' ? '10문제 더 풀기' : mode === 'p6' || mode === 'p7' ? '다음 지문 풀기' : mode === 'wrong' ? '남은 오답 다시 풀기' : mode === 'speed' ? '한 번 더 도전' : '이 유형 더 풀기'}</button>
+      <button class="btn ${['daily', 'gdaily', 'p6', 'p7'].includes(mode) && nextTask(srs.today(), mode === 'daily' ? 'vocab' : mode === 'gdaily' ? 'grammar' : 'reading') ? 'ghost wide' : 'primary big'}" data-vq="${mode}" ${type ? `data-type="${type}"` : ''}>${mode === 'daily' || mode === 'gdaily' ? '10문제 더 풀기' : mode === 'p6' || mode === 'p7' ? '다음 지문 풀기' : mode === 'wrong' ? '남은 오답 다시 풀기' : mode === 'speed' ? '한 번 더 도전' : '이 유형 더 풀기'}</button>
       <button class="btn ghost wide home-btn" data-go="${mode === 'wrong' ? 'notes' : 'quiz'}">${mode === 'wrong' ? '오답노트로' : '문제 홈으로'}</button>
     </section>
     ${
@@ -3008,16 +3062,8 @@ function renderNotes() {
     </section>
 
     ${
-      totalR
-        ? `<section class="card">
-            <h2>틀린 이유 <small>최근 30일 · ${totalR}문제</small></h2>
-            <ul class="reason-bars">${Object.entries(reasons)
-              .filter(([, n]) => n)
-              .sort((a, b) => b[1] - a[1])
-              .map(([k, n]) => `<li><span>${REASON_TIP[k][0]}</span><div class="pbar"><i style="width:${(n / totalR) * 100}%"></i></div><b>${n}</b></li>`)
-              .join('')}</ul>
-            ${topReason && topReason[1] ? `<p class="hint">가장 많은 이유는 '${REASON_TIP[topReason[0]][0]}'예요. ${REASON_TIP[topReason[0]][1]}.</p>` : ''}
-          </section>`
+      topReason && topReason[1]
+        ? `<button class="card link" data-go="stats"><b>가장 많이 틀린 이유: ${REASON_TIP[topReason[0]][0]} →</b><small>최근 30일 ${totalR}문제 · ${REASON_TIP[topReason[0]][1]} · 분석 탭에서 약점 자세히 보기</small></button>`
         : ''
     }
 
@@ -3052,7 +3098,11 @@ function renderNotes() {
               .join('')}</ul><p class="hint">'익숙함'까지 올라가면 오답에서 빠져요.</p>`
           : '<section class="card soon"><p>자주 틀린 단어가 없어요.</p></section>'
         : (tab === 'done' ? done : open).length
-          ? `<ul class="note-list">${(tab === 'done' ? done : open).map(qItem).join('')}</ul>`
+          ? `<ul class="note-list">${(tab === 'done' ? done : open).slice(0, ui.noteLimit || 10).map(qItem).join('')}</ul>${
+              (tab === 'done' ? done : open).length > (ui.noteLimit || 10)
+                ? `<button class="btn ghost wide" id="note-more">더 보기 (${(tab === 'done' ? done : open).length - (ui.noteLimit || 10)}개 남음)</button>`
+                : ''
+            }`
           : `<section class="card soon"><p>${tab === 'done' ? '아직 해결한 오답이 없어요.' : '틀린 문제가 없어요.'}</p></section>`
     }`;
 
@@ -3061,6 +3111,7 @@ function renderNotes() {
   $view.querySelectorAll('[data-ntab]').forEach((b) =>
     b.addEventListener('click', () => {
       ui.notesTab = b.dataset.ntab;
+      ui.noteLimit = 10;
       renderNotes();
     }),
   );
@@ -3073,6 +3124,11 @@ function renderNotes() {
   );
   bindReportBox($view, renderNotes);
   if (tab === 'book') bindBookTab();
+  bindGoButtons();
+  $view.querySelector('#note-more')?.addEventListener('click', () => {
+    ui.noteLimit = (ui.noteLimit || 10) + 20;
+    renderNotes();
+  });
 }
 
 // ---------- 교재 오답 (6단계) ----------

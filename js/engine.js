@@ -58,6 +58,8 @@ const TTS_WEIGHT = 0.6;
 const LC_TYPES = new Set(['lc2', 'lc3', 'lc4']);
 const WORD_ADJ = { meaning: -0.5, cloze: 0, word: 0.3, recall: 0.5 };
 const WORD_WEIGHT = 0.3; // 같은 단어를 반복하는 학습이라 증거 무게를 낮춤
+// 같은 문제를 다시 푼 기록: 해설을 본 뒤라 답을 기억해서 맞히는 경우가 많음 → 처음 푼 기록만 온전히 셈
+const REPEAT_WEIGHT = 0.2;
 const HALF_LIFE = 30; // 일
 const PRIOR_MU = { low: -1.0, mid: 0.0, high: 1.0 };
 const LEVEL_ALIAS = { 200: 'low', 400: 'low', 600: 'mid', 800: 'high' };
@@ -121,6 +123,7 @@ export function evidence(state, upto = null) {
   const ev = [];
   const recency = (d) => 0.5 ** (Math.max(0, srs.diffDays(d, today)) / HALF_LIFE);
   const seenWordDay = new Set();
+  const seenQ = new Set();
   // '이 문제 이상해요'로 신고한 문제·단어는 점수 계산에서 뺀다
   const reported = new Set((state.reports || []).map((r) => r.targetId));
 
@@ -133,7 +136,9 @@ export function evidence(state, upto = null) {
       const target = a.targetMs || 20000;
       const s = a.correct ? (a.timeMs > 2 * target ? 0.8 : 1) : 0;
       const lc = LC_TYPES.has(a.type);
-      ev.push({ skills, b: a.b ?? LEVEL_B[a.level] ?? 0, c: a.c ?? (a.type === 'lc2' ? 1 / 3 : 0.25), s, w: recency(a.date) * (lc ? TTS_WEIGHT : 1), date: a.date });
+      const repeat = a.targetId && seenQ.has(a.targetId);
+      if (a.targetId) seenQ.add(a.targetId);
+      ev.push({ skills, b: a.b ?? LEVEL_B[a.level] ?? 0, c: a.c ?? (a.type === 'lc2' ? 1 / 3 : 0.25), s, w: recency(a.date) * (lc ? TTS_WEIGHT : 1) * (repeat ? REPEAT_WEIGHT : 1), date: a.date });
     } else if (a.kind === 'word') {
       const key = a.targetId + '|' + a.date; // 하루 첫 답만 인정
       if (seenWordDay.has(key)) continue;
@@ -214,7 +219,16 @@ export function abilities(state, upto = null) {
   out.reading = posterior(ev, 'reading', readEv < 3 ? 0.5 * mu0 + 0.5 * rcMean : mu0);
   // LC: 시작 수준에서 출발하고 RC 실력을 조금 반영
   const lcMu = mu0 + 0.3 * (rcMean - mu0);
-  for (const k of ['lc_photo', 'lc_qr', 'lc_conv', 'lc_talk']) out[k] = posterior(ev, k, lcMu);
+  const LCK = ['lc_photo', 'lc_qr', 'lc_conv', 'lc_talk'];
+  for (const k of LCK) out[k] = posterior(ev, k, lcMu);
+  // 증거가 적은 듣기 기술(특히 앱에 없는 Part 1)은 측정된 다른 듣기 기술에서 출발
+  // (안 하면 RC가 강하고 LC가 약한 사람의 LC를 크게 높게 봄)
+  const measured = LCK.filter((k) => out[k].weight >= 5);
+  if (measured.length) {
+    const tw = measured.reduce((a, k) => a + out[k].weight, 0);
+    const lcMean = measured.reduce((a, k) => a + out[k].mean * out[k].weight, 0) / tw;
+    for (const k of LCK) if (out[k].weight < 5) out[k] = posterior(ev, k, (k === 'lc_photo' ? 0.4 : 0) + lcMean);
+  }
   return { skills: out, evCount: ev.length, mu0 };
 }
 
@@ -236,7 +250,7 @@ export function timeRatios(state) {
   const out = {};
   for (const part of PARTS.filter((x) => x.sec === 'rc')) {
     const xs = state.attempts
-      .filter((a) => a.kind === 'question' && (a.part || 5) === part.p && a.timeMs)
+      .filter((a) => a.kind === 'question' && (a.type === 'para' ? 5 : a.part || 5) === part.p && a.timeMs && a.mode !== 'speed')
       .slice(-30)
       .map((a) => a.timeMs / (a.targetMs || part.targetMs));
     out[part.p] = median(xs);

@@ -55,3 +55,29 @@ test('범위는 점수를 감싸고, 문제를 많이 풀수록 좁아진다', (
   assert.ok(small.low <= small.total && small.total <= small.high);
   assert.ok(big.high - big.low < small.high - small.low);
 });
+
+test('같은 문제를 다시 맞힌 기록은 조금만 반영 (해설을 본 뒤 기억으로 맞히는 효과)', () => {
+  const T = day(0);
+  const mk = (id, ok, mode = 'daily') => ({ kind: 'question', date: T, type: 'colloc', level: 'mid', correct: ok, timeMs: 10000, targetMs: 20000, targetId: id, mode });
+  // 40문제 처음엔 다 틀림, 다음 날 오답 다시 풀기에서 다 맞힘
+  const first = Array.from({ length: 40 }, (_, i) => mk('q' + i, false));
+  const again = Array.from({ length: 40 }, (_, i) => mk('q' + i, true, 'wrong'));
+  const fresh = Array.from({ length: 40 }, (_, i) => mk('n' + i, true));
+  const st = (atts) => ({ attempts: atts, mocks: [], settings: { level: 'mid' } });
+  const vRepeat = E.abilities(st([...first, ...again])).skills.vocab.mean;
+  const vFresh = E.abilities(st([...first, ...fresh])).skills.vocab.mean;
+  assert.ok(vRepeat < vFresh - 0.5, `다시 맞힌 것(${vRepeat.toFixed(2)})이 새 문제를 맞힌 것(${vFresh.toFixed(2)})보다 훨씬 덜 오름`);
+});
+
+test('앱에 없는 Part 1, 적게 푼 듣기 기술은 측정된 듣기 실력에서 출발', () => {
+  const T = day(0);
+  // RC는 잘하고(어휘 맞힘) Part 2는 못함
+  const atts = [
+    ...Array.from({ length: 60 }, (_, i) => ({ kind: 'question', date: T, type: 'colloc', level: 'adv', correct: true, timeMs: 9000, targetMs: 20000, targetId: 'v' + i })),
+    ...Array.from({ length: 80 }, (_, i) => ({ kind: 'question', date: T, type: 'lc2', level: 'basic', correct: i % 4 === 0, timeMs: 9000, targetMs: 60000, targetId: 'l' + i })),
+  ];
+  const ab = E.abilities({ attempts: atts, mocks: [], settings: { level: 'mid' } }).skills;
+  assert.ok(ab.lc_qr.mean < -0.5);
+  assert.ok(ab.lc_talk.mean < 0, `Part 4(${ab.lc_talk.mean.toFixed(2)})도 Part 2 실력을 따라 낮게`);
+  assert.ok(ab.lc_photo.mean < ab.vocab.mean, 'Part 1도 RC 쪽으로 끌려가지 않음');
+});

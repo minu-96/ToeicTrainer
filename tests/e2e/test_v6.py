@@ -38,7 +38,7 @@ async def main():
         c(names[:2] == ["분사", "어울리는 단어"], f"약한 유형 순서 {names}")
         c("5문제 미만으로 푼 유형 1개" in wv, "5문제 미만 유형은 판단 보류 안내")
         c("품사·문법이 헷갈려서" in wv, "틀린 이유 TOP")
-        c("Part 5" in wv, "파트별 정답률")
+        c("Part 5" not in wv, "교재 오답이 없으면 파트별 칸은 숨김(아래 파트별 예상 정답과 중복)")
         await pg.click(".focus-box [data-vq=type]")
         await pg.wait_for_selector("[data-choice], .concept-card, .concept")
         txt = await pg.inner_text("#view")
