@@ -35,6 +35,7 @@ export function emptyState() {
     snapshots: {}, // 날짜별 단어 상태 { 날짜: { mastered, learned } }
     reports: [], // '이 문제 이상해요' 신고 { id, kind, targetId, reason, memo, date }
     mocks: [], // 성적 기록: 교재 모의고사(파트별 맞힌 개수) · 공식 시험(LC·RC)
+    books: [], // 교재 오답 { id, date, book, part, no, reason, memo, resolved }
     studyDays: [],
     newIntroduced: { date: '', count: 0 },
     settings: { ...DEFAULT_SETTINGS },
@@ -56,6 +57,7 @@ export function normalize(s) {
     snapshots: s.snapshots && typeof s.snapshots === 'object' ? s.snapshots : {},
     reports: Array.isArray(s.reports) ? s.reports.filter((r) => r && r.targetId) : [],
     mocks: Array.isArray(s.mocks) ? s.mocks.filter((m) => m && typeof m.date === 'string') : [],
+    books: Array.isArray(s.books) ? s.books.filter((b) => b && typeof b.id === 'string' && typeof b.date === 'string') : [],
     studyDays: Array.isArray(s.studyDays) ? s.studyDays.filter((d) => typeof d === 'string') : [],
     newIntroduced:
       s.newIntroduced && typeof s.newIntroduced.date === 'string'
