@@ -10,6 +10,7 @@ import * as Engine from './engine.js';
 import * as LC from './listening.js';
 import * as Plan from './plan.js';
 import * as Ana from './analysis.js';
+import * as Report from './report.js';
 
 let state = store.emptyState(); // init()에서 저장된 기록을 불러옴
 let view = 'home';
@@ -167,11 +168,11 @@ function startSession(kind) {
 function render() {
   document.querySelectorAll('.tabbar button').forEach((b) => {
     const tab = b.dataset.tab;
-    b.classList.toggle('active', tab === view || (tab === 'words' && view === 'study') || (tab === 'quiz' && ((view === 'vq' && vqs?.mode !== 'wrong') || view === 'concept' || view === 'lc')) || (tab === 'notes' && view === 'vq' && vqs?.mode === 'wrong') || (tab === 'stats' && view === 'scores'));
+    b.classList.toggle('active', tab === view || (tab === 'words' && view === 'study') || (tab === 'quiz' && ((view === 'vq' && vqs?.mode !== 'wrong') || view === 'concept' || view === 'lc')) || (tab === 'notes' && view === 'vq' && vqs?.mode === 'wrong') || (tab === 'stats' && (view === 'scores' || view === 'me')));
   });
   document.body.classList.toggle('studying', ['study', 'filter', 'welcome', 'vq', 'lc'].includes(view));
 
-  const titles = { home: '토익 트레이너', words: '단어', settings: '설정', filter: '아는 단어 거르기', welcome: '토익 트레이너', quiz: '문제', stats: '성장 기록', scores: '성적 기록', notes: '오답노트', vq: vqs?.mode === 'test' ? '수준 진단' : vqs?.mode === 'wrong' ? '오답 다시 풀기' : vqs?.mode === 'speed' ? '스피드 모드' : vqs?.mode === 'gdaily' || Vocab.GRAMMAR_TYPES[vqs?.type] ? '문법 문제' : vqs?.mode === 'p6' || vqs?.items?.[vqs.i]?.part === 6 ? '장문 빈칸' : vqs?.mode === 'p7' || vqs?.items?.[vqs.i]?.module === 'part7' ? '독해' : '어휘 문제', concept: '문법 개념', lc: '듣기' };
+  const titles = { home: '토익 트레이너', words: '단어', settings: '설정', filter: '아는 단어 거르기', welcome: '토익 트레이너', quiz: '문제', stats: '성장 기록', scores: '성적 기록', me: '내 목표·리포트', notes: '오답노트', vq: vqs?.mode === 'test' ? '수준 진단' : vqs?.mode === 'wrong' ? '오답 다시 풀기' : vqs?.mode === 'speed' ? '스피드 모드' : vqs?.mode === 'gdaily' || Vocab.GRAMMAR_TYPES[vqs?.type] ? '문법 문제' : vqs?.mode === 'p6' || vqs?.items?.[vqs.i]?.part === 6 ? '장문 빈칸' : vqs?.mode === 'p7' || vqs?.items?.[vqs.i]?.module === 'part7' ? '독해' : '어휘 문제', concept: '문법 개념', lc: '듣기' };
   $title.textContent = view === 'study' ? SESSION_TITLE[session?.kind] || '학습' : titles[view] || SOON[view]?.title || '토익 트레이너';
 
   if (view === 'home') renderHome();
@@ -183,6 +184,7 @@ function render() {
   else if (view === 'quiz') renderQuizHome();
   else if (view === 'stats') renderStats();
   else if (view === 'scores') renderScores();
+  else if (view === 'me') renderMe();
   else if (view === 'vq') renderVQ();
   else if (view === 'notes') renderNotes();
   else if (view === 'concept') renderConcept();
@@ -275,6 +277,7 @@ function renderHome() {
     ${scoreCard(ddayText)}
     ${todayCard(t, { todo, reviews, fresh, streak, learnedToday, goal, cutNote })}
     ${focusLink(t)}
+    ${reportLink(t)}
 
     ${measureCard()}
     ${backupCard(t)}
@@ -294,6 +297,96 @@ function renderHome() {
   bindVqButtons();
   bindConceptButtons();
   $view.querySelector('#backup-now')?.addEventListener('click', exportBackup);
+}
+
+// ---------- 내 목표 · 주간 리포트 · 배지 ----------
+const scoreAt = (d) => Engine.estimate(state, d, { range: false }).total;
+
+// 새 주의 첫 사흘(월~수)에 지난주 리포트가 있으면 한 번 알림
+function reportLink(t) {
+  const last = Report.weekRange(t, -1);
+  if (state.settings.reportSeen === last.start) return '';
+  if (srs.diffDays(Report.weekRange(t, 0).start, t) > 2) return '';
+  if (!state.attempts.some((a) => a.date >= last.start && a.date <= last.end)) return '';
+  return `<button class="card link" data-go="me" data-report="last"><b>지난주 리포트가 나왔어요 →</b><small>공부한 날·푼 문제·예상 점수 변화와 이번 주 집중할 유형</small></button>`;
+}
+
+function renderMe() {
+  const t = srs.today();
+  const est = Engine.estimate(state, null, { range: false });
+  const g = Report.goalPlan(state, t, est.total);
+  const four = scoreAt(srs.addDays(t, -28));
+  const rate = state.attempts.some((a) => a.date <= srs.addDays(t, -28)) ? Math.round((est.total - four) / 4) : null;
+  const wk = ui.reportWeek ?? -1;
+  const r = Report.weekReport(state, t, wk, scoreAt);
+  if (wk === -1) {
+    state.settings.reportSeen = Report.weekRange(t, -1).start;
+    persist();
+  }
+  const pct = (v) => Math.round(v * 100);
+  const md = (d) => d.slice(5).replace('-', '/');
+  const sign = (n) => (n > 0 ? '+' + n : String(n));
+  const bs = Report.badges(state);
+  const got = bs.filter((b) => b.got).length;
+  let pace = '';
+  if (g.gap != null && g.gap <= 0) pace = '목표 점수에 도달했어요. 설정에서 목표를 올려 보세요.';
+  else if (g.perWeek != null && rate != null) pace = rate >= g.perWeek ? `최근 4주 속도(주당 ${sign(rate)}점)면 시험일까지 목표에 닿아요.` : `시험일까지 주당 ${g.perWeek}점씩 올려야 하는데 최근 4주는 주당 ${sign(rate)}점이에요. 하루 학습 시간을 늘리거나 약점 유형을 집중해 보세요.`;
+  else if (g.perWeek != null) pace = `시험일까지 주당 약 ${g.perWeek}점씩 올려야 해요.`;
+  const weekBtn = (o, label) => `<button class="${wk === o ? 'on' : ''}" data-week="${o}">${label}</button>`;
+  $view.innerHTML = `
+    <section class="card goal-card">
+      <h2>내 목표</h2>
+      <div class="goal-row">
+        <div><span>예상 점수</span><b>${est.total}</b></div>
+        <div><span>목표</span><b>${g.target ?? '—'}</b></div>
+        <div><span>남은 점수</span><b>${g.gap != null ? Math.max(0, g.gap) : '—'}</b></div>
+        <div><span>시험일</span><b>${g.daysLeft != null ? (g.daysLeft >= 0 ? 'D-' + g.daysLeft : '지남') : '—'}</b></div>
+      </div>
+      <p class="hint">${pace || (g.exam ? '' : '설정에서 시험 날짜를 넣으면 주마다 얼마나 올려야 하는지 알려 줘요.')}</p>
+      <p class="hint">수준 ${srs.LEVEL_NAMES[state.settings.startLevel] || '-'} · 하루 ${state.settings.dailyMinutes ? state.settings.dailyMinutes + '분' : '직접 정한 분량'}</p>
+      <button class="link-btn" data-go="settings">목표·시험일·학습 시간 바꾸기 →</button>
+    </section>
+
+    <section class="card report-card">
+      <h2>주간 리포트 <small>${md(r.start)}~${md(r.end)}</small></h2>
+      <div class="seg mini">${weekBtn(-1, '지난주')}${weekBtn(0, '이번 주')}</div>
+      ${
+        r.empty
+          ? '<p class="hint">이 주에는 기록이 없어요.</p>'
+          : `<div class="goal-row">
+              <div><span>공부한 날</span><b>${r.days}<small>/7</small></b></div>
+              <div><span>푼 문제</span><b>${r.questions}</b></div>
+              <div><span>단어 학습</span><b>${r.words}</b></div>
+              <div><span>약</span><b>${r.minutes}<small>분</small></b></div>
+            </div>
+            <ul class="report-list">
+              ${r.acc != null ? `<li><span>문제 정답률</span><b>${pct(r.acc)}%</b>${r.prevAcc != null ? `<small>전 주 ${pct(r.prevAcc)}%</small>` : ''}</li>` : ''}
+              ${r.scoreDelta != null ? `<li><span>예상 점수</span><b>${r.score}</b><small>${r.scoreDelta === 0 ? '변화 없음' : sign(r.scoreDelta) + '점'}</small></li>` : ''}
+              ${r.up ? `<li><span>많이 오른 유형</span><b>${esc(r.up.name)}</b><small>+${pct(r.up.delta)}%p</small></li>` : ''}
+              ${r.weak ? `<li><span>아직 약한 유형</span><b>${esc(r.weak.name)}</b><small>${pct(r.weak.acc)}%</small></li>` : ''}
+            </ul>
+            ${r.weak ? `<button class="btn primary wide" ${actionAttr(Ana.actionFor(r.weak))}>${esc(r.weak.name)} 집중 연습</button>` : ''}`
+      }
+    </section>
+
+    <section class="card">
+      <h2>배지 <small>${got}/${bs.length}</small></h2>
+      <ul class="badge-grid">${bs
+        .map(
+          (b) => `<li class="${b.got ? 'got' : ''}"><b>${esc(b.name)}</b><small>${esc(b.desc)}</small>${
+            b.got ? '<span class="badge-ok">달성</span>' : `<div class="pbar"><i style="width:${Math.round(b.prog * 100)}%"></i></div><small>${b.n}/${b.goal}</small>`
+          }</li>`,
+        )
+        .join('')}</ul>
+    </section>`;
+  $view.querySelectorAll('[data-week]').forEach((b) =>
+    b.addEventListener('click', () => {
+      ui.reportWeek = Number(b.dataset.week);
+      renderMe();
+    }),
+  );
+  bindGoButtons();
+  bindVqButtons();
 }
 
 // ---------- 약점 분석 ----------
@@ -587,6 +680,7 @@ function renderStats() {
   const hasMastered = data.some((p) => p.mastered !== null);
 
   $view.innerHTML = `
+    <button class="card link" data-go="me"><b>내 목표 · 주간 리포트 · 배지 →</b><small>목표까지 남은 점수, 지난주 공부 요약, 모은 배지</small></button>
     ${weaknessCard(t)}
 
     <div class="seg" role="tablist">
@@ -1418,7 +1512,7 @@ function renderSettings() {
       <button class="btn ghost danger-text" id="reset">모든 학습 기록 지우기</button>
     </section>
 
-    <p class="version">토익 트레이너 v6.1 · 단어 · 어휘 · 문법 · 장문 빈칸 · 독해 · 듣기 · 약점 분석</p>
+    <p class="version">토익 트레이너 v7 · 단어 · 어휘 · 문법 · 장문 빈칸 · 독해 · 듣기 · 약점 분석</p>
   `;
 
   const num = (id, min, max) => {

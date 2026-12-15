@@ -843,3 +843,23 @@ mark.p7-ins { background: rgba(52, 199, 89, 0.22); color: inherit; border-radius
 .p7-ko p { text-align: left; font-size: 14px; line-height: 1.65; white-space: pre-line; }
 .example.alt { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .example.alt span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+
+/* ---------- v7: 내 목표 · 주간 리포트 · 배지 ---------- */
+.goal-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
+.goal-row div { background: var(--bg); border-radius: 12px; padding: 8px 6px; text-align: center; display: grid; }
+.goal-row span { font-size: 11px; color: var(--muted); font-weight: 600; }
+.goal-row b { font-size: 18px; }
+.goal-row small { font-size: 11px; color: var(--muted); font-weight: 500; }
+.seg.mini { margin: 4px 0 8px; }
+.report-list { list-style: none; padding: 0; margin: 4px 0 10px; }
+.report-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.report-list li:last-child { border-bottom: 0; }
+.report-list span { color: var(--muted); font-size: 14px; }
+.report-list small { color: var(--muted); font-size: 12px; min-width: 56px; text-align: right; }
+.badge-grid { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.badge-grid li { padding: 10px; border-radius: 12px; background: var(--bg); display: grid; gap: 3px; opacity: 0.75; }
+.badge-grid li.got { opacity: 1; background: var(--surface); border: 1.5px solid var(--primary); }
+.badge-grid b { font-size: 14px; }
+.badge-grid small { font-size: 11px; color: var(--muted); }
+.badge-ok { font-size: 11px; font-weight: 700; color: var(--primary); }
+.seg.mini { grid-template-columns: repeat(2, 1fr); }
