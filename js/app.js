@@ -788,8 +788,14 @@ function synLine(w) {
 }
 
 function exampleBlock(w) {
+  const alt = quiz.examplesFor(w, 1)[0];
+  const mark = (en) => {
+    const p = quiz.strictFind(w.word, en);
+    return p ? `${esc(en.slice(0, p.start))}<mark>${esc(en.slice(p.start, p.end))}</mark>${esc(en.slice(p.end))}` : esc(en);
+  };
   return `${w.example ? `<p class="example">${quiz.highlight(w.example, w.word, esc)}</p>` : ''}
-          ${w.exampleKo ? `<p class="example-ko">${esc(w.exampleKo)}</p>` : ''}`;
+          ${w.exampleKo ? `<p class="example-ko">${esc(w.exampleKo)}</p>` : ''}
+          ${alt ? `<p class="example alt"><span>다른 예문</span>${mark(alt.en)}</p>${alt.ko ? `<p class="example-ko">${esc(alt.ko)}</p>` : ''}` : ''}`;
 }
 
 function cardBody(task, w, q, a) {
@@ -819,12 +825,13 @@ function cardBody(task, w, q, a) {
       return `
         <p class="q-label">빈칸에 들어갈 단어 <small>(보기는 기본형)</small></p>
         <p class="cloze">${
-          a ? quiz.highlight(w.example, w.word, esc) : `${esc(q.before)}<span class="blank">&nbsp;</span>${esc(q.after)}`
+          a ? `${esc(q.before)}<mark>${esc((q.sentence || w.example).slice(q.before.length, (q.sentence || w.example).length - q.after.length))}</mark>${esc(q.after)}` : `${esc(q.before)}<span class="blank">&nbsp;</span>${esc(q.after)}`
         }</p>
+        ${q.alt ? '<p class="hint">다른 문장에서 나온 예문이에요. 같은 단어를 다른 문맥에서 떠올려 보세요.</p>' : ''}
         ${
-          w.exampleKo
+          (q.sentence ? q.sentenceKo : w.exampleKo)
             ? a || state.settings.clozeHint || session.hint
-              ? `<p class="example-ko">${esc(w.exampleKo)}</p>`
+              ? `<p class="example-ko">${esc(q.sentence ? q.sentenceKo : w.exampleKo)}</p>`
               : `<button class="link-btn small" data-act="hint">해석 보기</button>`
             : ''
         }
@@ -3222,6 +3229,21 @@ function renderSoon(key) {
     </section>`;
 }
 
+// 단어의 다른 예문을 찾을 문장 모음: Part 5 문제(정답을 채운 문장), 장문·독해 지문, 듣기 대본
+function buildCorpus() {
+  const out = [];
+  for (const q of bank) {
+    if (q.test || q.part !== 5 || !q.stem.includes('____')) continue;
+    out.push({ en: q.stem.replace('____', q.choices[q.answer]), ko: q.ko || '' });
+  }
+  const split = (t) => t.replace(/(A\.M|P\.M|Mr|Ms|Dr)\./g, '$1§').split(/(?<=[.!?])\s+/).map((x) => x.replace(/§/g, '.').trim());
+  for (const set of p6sets) for (const x of split((set.passage || '').replace(/\{\d\}/g, '____').replace(/\n/g, ' '))) if (!x.includes('____')) out.push({ en: x });
+  // 채팅 문장은 '이름 (시각):' 부분을 떼고
+  for (const set of p7sets) for (const d of set.docs) for (const x of d.sents) if (!/^\[\d\]$/.test(x)) out.push({ en: x.replace(/^[^:]*\(\d[^)]*\):\s*/, '') });
+  for (const set of lcSets) for (const l of set.lines) for (const x of split(l.text)) out.push({ en: x });
+  return out;
+}
+
 // ---------- 시작 ----------
 async function loadBuiltin() {
   try {
@@ -3263,6 +3285,7 @@ async function loadBuiltin() {
       p7sets = p7.sets;
       bank = bank.concat(p7.questions);
     }
+    quiz.setCorpus(buildCorpus());
   } catch (e) {
     console.warn('내장 단어를 불러오지 못했어요', e);
   }

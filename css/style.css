@@ -841,3 +841,5 @@ mark.p7-ins { background: rgba(52, 199, 89, 0.22); color: inherit; border-radius
 .fresh-note { margin: 4px 0 10px; font-size: 13px; color: var(--muted); }
 .fresh-note.done { padding: 8px 10px; border-radius: 10px; background: var(--bg); color: var(--text); }
 .p7-ko p { text-align: left; font-size: 14px; line-height: 1.65; white-space: pre-line; }
+.example.alt { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.example.alt span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
