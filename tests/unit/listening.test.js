@@ -11,7 +11,7 @@ const part2 = allP2.filter((q) => !q.test);
 const testP2 = allP2.filter((q) => q.test);
 const T = srs.today();
 
-test('듣기 데이터: Part 2 135문제(수준별 45), Part 3 16세트·Part 4 15세트, 세트마다 3문제', () => {
+test('듣기 데이터: Part 2 135문제(수준별 45), Part 3 21세트·Part 4 20세트, 세트마다 3문제', () => {
   assert.equal(part2.length, 135);
   for (const lv of ['basic', 'mid', 'adv']) assert.equal(part2.filter((q) => q.level === lv).length, 45);
   assert.equal(new Set(part2.map((q) => q.id)).size, 135);
@@ -21,8 +21,8 @@ test('듣기 데이터: Part 2 135문제(수준별 45), Part 3 16세트·Part 4 
     assert.equal(new Set(q.choices).size, 3);
     for (const k of Object.keys(q.traps)) assert.notEqual(Number(k), q.answer, q.id + ' 정답에 함정 표시');
   }
-  assert.equal(sets.filter((s) => s.part === 3).length, 16);
-  assert.equal(sets.filter((s) => s.part === 4).length, 15);
+  assert.equal(sets.filter((s) => s.part === 3).length, 21);
+  assert.equal(sets.filter((s) => s.part === 4).length, 20);
   assert.ok(sets.filter((s) => s.lines.some((l) => l.who === 'M2')).length >= 2, '3인 대화 2세트 이상');
   for (const s of sets) {
     assert.equal(s.questions.length, 3);

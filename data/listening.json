@@ -5717,6 +5717,842 @@
      "explanation": "월요일에서 이틀 미룸 → 수요일."
     }
    ]
+  },
+  {
+   "id": "l3-c17",
+   "part": 3,
+   "level": "basic",
+   "title": "Lunch order",
+   "lines": [
+    {
+     "who": "W",
+     "text": "Hi, Sam. I'm ordering sandwiches for the team lunch. Do you want one?"
+    },
+    {
+     "who": "M",
+     "text": "Sure. Do they have anything without meat?"
+    },
+    {
+     "who": "W",
+     "text": "Yes, there's a grilled vegetable sandwich. It comes with a salad."
+    },
+    {
+     "who": "M",
+     "text": "That sounds good. How much is it?"
+    },
+    {
+     "who": "W",
+     "text": "Eight dollars. You can pay me back later."
+    }
+   ],
+   "ko": "여: 샘, 팀 점심으로 샌드위치를 주문하려고요. 하나 드실래요? / 남: 좋아요. 고기 없는 것도 있어요? / 여: 네, 구운 채소 샌드위치가 있어요. 샐러드도 같이 나와요. / 남: 좋네요. 얼마예요? / 여: 8달러요. 나중에 주세요.",
+   "questions": [
+    {
+     "id": "l3-c17-1",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "basic",
+     "set": "l3-c17",
+     "n": 1,
+     "stem": "What is the woman doing?",
+     "choices": [
+      "Buying groceries",
+      "Cooking lunch",
+      "Ordering food for the team",
+      "Booking a restaurant"
+     ],
+     "answer": 2,
+     "explanation": "I'm ordering sandwiches for the team lunch."
+    },
+    {
+     "id": "l3-c17-2",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "basic",
+     "set": "l3-c17",
+     "n": 2,
+     "stem": "What kind of sandwich does the man choose?",
+     "choices": [
+      "Tuna",
+      "Chicken",
+      "Beef",
+      "Grilled vegetable"
+     ],
+     "answer": 3,
+     "explanation": "anything without meat → grilled vegetable sandwich."
+    },
+    {
+     "id": "l3-c17-3",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "basic",
+     "set": "l3-c17",
+     "n": 3,
+     "stem": "What does the woman say about payment?",
+     "choices": [
+      "He can pay her later.",
+      "He must pay by card.",
+      "The company will pay.",
+      "It is free."
+     ],
+     "answer": 0,
+     "explanation": "You can pay me back later."
+    }
+   ]
+  },
+  {
+   "id": "l3-c18",
+   "part": 3,
+   "level": "mid",
+   "title": "Moving offices (3 speakers)",
+   "lines": [
+    {
+     "who": "M",
+     "text": "Have you both heard? Our team is moving to the sixth floor next month."
+    },
+    {
+     "who": "W",
+     "text": "Really? Is that because the fourth floor is being renovated?"
+    },
+    {
+     "who": "M2",
+     "text": "Partly. But mainly it's because the sixth floor has more meeting rooms."
+    },
+    {
+     "who": "W",
+     "text": "That will help. We're always fighting over the one room we have now."
+    },
+    {
+     "who": "M",
+     "text": "I'm just worried about packing everything. We have so many files."
+    },
+    {
+     "who": "M2",
+     "text": "Facilities is sending boxes on Friday, and they'll move the heavy items for us."
+    }
+   ],
+   "ko": "남1: 둘 다 들었어요? 우리 팀이 다음 달 6층으로 옮겨요. / 여: 정말요? 4층을 공사해서요? / 남2: 그것도 있지만 주로 6층에 회의실이 더 많아서예요. / 여: 도움이 되겠네요. 지금 하나뿐인 회의실 때문에 늘 다투잖아요. / 남1: 짐 싸는 게 걱정이에요. 서류가 너무 많아요. / 남2: 시설팀이 금요일에 상자를 보내고 무거운 건 옮겨 준대요.",
+   "questions": [
+    {
+     "id": "l3-c18-1",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "mid",
+     "set": "l3-c18",
+     "n": 1,
+     "stem": "Why is the team moving?",
+     "choices": [
+      "The rent is cheaper.",
+      "There are more meeting rooms.",
+      "The team is growing.",
+      "The elevator is broken."
+     ],
+     "answer": 1,
+     "explanation": "mainly it's because the sixth floor has more meeting rooms."
+    },
+    {
+     "id": "l3-c18-2",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "mid",
+     "set": "l3-c18",
+     "n": 2,
+     "stem": "What is the man worried about?",
+     "choices": [
+      "The cost",
+      "The schedule",
+      "Packing files",
+      "The new desk layout"
+     ],
+     "answer": 2,
+     "explanation": "worried about packing everything. We have so many files."
+    },
+    {
+     "id": "l3-c18-3",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "mid",
+     "set": "l3-c18",
+     "n": 3,
+     "stem": "What will happen on Friday?",
+     "choices": [
+      "A meeting will be held.",
+      "The renovation will end.",
+      "The team will move.",
+      "Boxes will be delivered."
+     ],
+     "answer": 3,
+     "explanation": "Facilities is sending boxes on Friday."
+    }
+   ]
+  },
+  {
+   "id": "l3-c19",
+   "part": 3,
+   "level": "mid",
+   "title": "Event tickets (graphic)",
+   "lines": [
+    {
+     "who": "M",
+     "text": "Hi, I'd like to buy tickets for Saturday's jazz concert."
+    },
+    {
+     "who": "W",
+     "text": "Sure. How many people?"
+    },
+    {
+     "who": "M",
+     "text": "Four. We'd like to sit together, and we don't want to be too far from the stage."
+    },
+    {
+     "who": "W",
+     "text": "The front section is sold out, but we still have seats together in the section right behind it."
+    },
+    {
+     "who": "M",
+     "text": "OK, we'll take those. Can I pick them up at the door?"
+    },
+    {
+     "who": "W",
+     "text": "Yes, just show the confirmation e-mail."
+    }
+   ],
+   "ko": "남: 토요일 재즈 콘서트 표를 사고 싶어요. / 여: 네, 몇 분이세요? / 남: 네 명이요. 같이 앉고 싶고 무대에서 너무 멀지 않았으면 해요. / 여: 맨 앞 구역은 매진이지만 바로 뒤 구역에 같이 앉을 자리가 아직 있어요. / 남: 그걸로 할게요. 입구에서 받을 수 있나요? / 여: 네, 확인 이메일만 보여 주세요.",
+   "questions": [
+    {
+     "id": "l3-c19-1",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "mid",
+     "set": "l3-c19",
+     "n": 1,
+     "stem": "What event is the man interested in?",
+     "choices": [
+      "A jazz concert",
+      "A sports game",
+      "A film festival",
+      "A play"
+     ],
+     "answer": 0,
+     "explanation": "Saturday's jazz concert."
+    },
+    {
+     "id": "l3-c19-2",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "mid",
+     "set": "l3-c19",
+     "n": 2,
+     "stem": "Look at the graphic. How much will the man pay per ticket?",
+     "choices": [
+      "$80",
+      "$60",
+      "$45",
+      "$30"
+     ],
+     "answer": 1,
+     "explanation": "맨 앞(Front) 바로 뒤 구역 → 표에서 Middle, $60."
+    },
+    {
+     "id": "l3-c19-3",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "mid",
+     "set": "l3-c19",
+     "n": 3,
+     "stem": "How will the man get the tickets?",
+     "choices": [
+      "By e-mail only",
+      "By mail",
+      "At the door",
+      "At a store"
+     ],
+     "answer": 2,
+     "explanation": "Can I pick them up at the door? — Yes."
+    }
+   ],
+   "graphic": {
+    "title": "Ticket Prices",
+    "head": [
+     "Section",
+     "Price"
+    ],
+    "rows": [
+     [
+      "Front",
+      "$80"
+     ],
+     [
+      "Middle",
+      "$60"
+     ],
+     [
+      "Back",
+      "$45"
+     ],
+     [
+      "Balcony",
+      "$30"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l3-c20",
+   "part": 3,
+   "level": "adv",
+   "title": "Supplier problem (intent)",
+   "lines": [
+    {
+     "who": "W",
+     "text": "Jason, the supplier just told me the fabric for our spring line won't arrive until the end of next month."
+    },
+    {
+     "who": "M",
+     "text": "The end of next month? The stores are expecting the new collection in three weeks."
+    },
+    {
+     "who": "W",
+     "text": "I know. They said a factory fire delayed production."
+    },
+    {
+     "who": "M",
+     "text": "Well, we've worked with Hanmi Textiles before. They're a bit more expensive, though."
+    },
+    {
+     "who": "W",
+     "text": "At this point, that's not really an issue."
+    },
+    {
+     "who": "M",
+     "text": "OK. I'll call them this afternoon and ask how fast they can deliver."
+    }
+   ],
+   "ko": "여: 제이슨, 공급업체가 봄 상품용 원단이 다음 달 말에야 온대요. / 남: 다음 달 말이요? 매장들은 3주 뒤에 새 컬렉션을 기다리고 있는데요. / 여: 알아요. 공장 화재로 생산이 늦어졌대요. / 남: 전에 한미 텍스타일과 거래한 적 있어요. 좀 더 비싸긴 해요. / 여: 지금은 그게 별로 문제가 안 돼요. / 남: 알겠어요. 오후에 전화해서 얼마나 빨리 보낼 수 있는지 물어볼게요.",
+   "questions": [
+    {
+     "id": "l3-c20-1",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "adv",
+     "set": "l3-c20",
+     "n": 1,
+     "stem": "What problem does the woman mention?",
+     "choices": [
+      "A store closed.",
+      "Prices increased.",
+      "A design was rejected.",
+      "A delivery will be late."
+     ],
+     "answer": 3,
+     "explanation": "the fabric ... won't arrive until the end of next month."
+    },
+    {
+     "id": "l3-c20-2",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "adv",
+     "set": "l3-c20",
+     "n": 2,
+     "stem": "What does the woman imply when she says, \"At this point, that's not really an issue\"?",
+     "choices": [
+      "Speed is more important than cost.",
+      "The new supplier is cheaper.",
+      "The fire was not serious.",
+      "The budget was increased."
+     ],
+     "answer": 0,
+     "explanation": "비싸다는 말에 '지금은 문제가 안 된다' = 비용보다 제때 받는 게 중요하다는 뜻이에요."
+    },
+    {
+     "id": "l3-c20-3",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "adv",
+     "set": "l3-c20",
+     "n": 3,
+     "stem": "What will the man do this afternoon?",
+     "choices": [
+      "Visit a factory",
+      "Contact another supplier",
+      "Cancel an order",
+      "Meet store managers"
+     ],
+     "answer": 1,
+     "explanation": "I'll call them this afternoon = 다른 공급업체(한미)에 연락."
+    }
+   ]
+  },
+  {
+   "id": "l3-c21",
+   "part": 3,
+   "level": "adv",
+   "title": "Hiring an assistant",
+   "lines": [
+    {
+     "who": "M",
+     "text": "Ms. Reyes, we've finished the first round of interviews for the research assistant position."
+    },
+    {
+     "who": "W",
+     "text": "Great. How many candidates do you want to invite back?"
+    },
+    {
+     "who": "M",
+     "text": "Two. Both have strong lab experience, but one also speaks Spanish, which would help with our project in Mexico."
+    },
+    {
+     "who": "W",
+     "text": "That's a real advantage. Let's make sure the second interview includes a short presentation."
+    },
+    {
+     "who": "M",
+     "text": "Good idea. I'll ask them to present a past project for about ten minutes."
+    },
+    {
+     "who": "W",
+     "text": "And please send me their résumés before the interviews."
+    }
+   ],
+   "ko": "남: 레예스 씨, 연구 보조원 1차 면접을 마쳤어요. / 여: 좋아요. 몇 명을 다시 부를 거예요? / 남: 두 명이요. 둘 다 실험 경험이 많은데 한 명은 스페인어도 해서 멕시코 프로젝트에 도움이 될 거예요. / 여: 큰 장점이네요. 2차 면접에 짧은 발표를 넣읍시다. / 남: 좋아요. 지난 프로젝트를 10분쯤 발표해 달라고 할게요. / 여: 그리고 면접 전에 이력서를 보내 주세요.",
+   "questions": [
+    {
+     "id": "l3-c21-1",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "adv",
+     "set": "l3-c21",
+     "n": 1,
+     "stem": "What position are the speakers hiring for?",
+     "choices": [
+      "Lab director",
+      "Sales manager",
+      "Research assistant",
+      "Translator"
+     ],
+     "answer": 2,
+     "explanation": "the research assistant position."
+    },
+    {
+     "id": "l3-c21-2",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "adv",
+     "set": "l3-c21",
+     "n": 2,
+     "stem": "Why is one candidate's language skill useful?",
+     "choices": [
+      "For writing reports",
+      "For teaching classes",
+      "For a client in Spain",
+      "For a project in Mexico"
+     ],
+     "answer": 3,
+     "explanation": "would help with our project in Mexico."
+    },
+    {
+     "id": "l3-c21-3",
+     "part": 3,
+     "module": "listening",
+     "type": "lc3",
+     "level": "adv",
+     "set": "l3-c21",
+     "n": 3,
+     "stem": "What will candidates be asked to do?",
+     "choices": [
+      "Give a short presentation",
+      "Work for a day",
+      "Provide references",
+      "Take a written test"
+     ],
+     "answer": 0,
+     "explanation": "present a past project for about ten minutes."
+    }
+   ]
+  },
+  {
+   "id": "l4-t16",
+   "part": 4,
+   "level": "basic",
+   "title": "Store announcement",
+   "lines": [
+    {
+     "who": "N",
+     "text": "Attention, shoppers. Our store will close in fifteen minutes. Please bring your items to the checkout counters at the front of the store. Tomorrow, we open at nine A.M. with special discounts on all winter clothing. Thank you for shopping with us."
+    }
+   ],
+   "ko": "쇼핑객 여러분께 알립니다. 저희 매장은 15분 뒤에 문을 닫습니다. 매장 앞쪽 계산대로 물건을 가져와 주세요. 내일은 오전 9시에 문을 열며 모든 겨울 의류를 특별 할인합니다. 이용해 주셔서 감사합니다.",
+   "questions": [
+    {
+     "id": "l4-t16-1",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "basic",
+     "set": "l4-t16",
+     "n": 1,
+     "stem": "When will the store close?",
+     "choices": [
+      "In five minutes",
+      "In fifteen minutes",
+      "In thirty minutes",
+      "In an hour"
+     ],
+     "answer": 1,
+     "explanation": "Our store will close in fifteen minutes."
+    },
+    {
+     "id": "l4-t16-2",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "basic",
+     "set": "l4-t16",
+     "n": 2,
+     "stem": "What are listeners asked to do?",
+     "choices": [
+      "Return carts",
+      "Leave by the back door",
+      "Go to the checkout counters",
+      "Sign up for a card"
+     ],
+     "answer": 2,
+     "explanation": "bring your items to the checkout counters."
+    },
+    {
+     "id": "l4-t16-3",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "basic",
+     "set": "l4-t16",
+     "n": 3,
+     "stem": "What will be on sale tomorrow?",
+     "choices": [
+      "Electronics",
+      "Groceries",
+      "Shoes",
+      "Winter clothing"
+     ],
+     "answer": 3,
+     "explanation": "special discounts on all winter clothing."
+    }
+   ]
+  },
+  {
+   "id": "l4-t17",
+   "part": 4,
+   "level": "mid",
+   "title": "Voicemail from a dentist",
+   "lines": [
+    {
+     "who": "N",
+     "text": "Hello, this message is for Ms. Laura Kim. This is Brightsmile Dental calling to remind you of your appointment on Thursday at two P.M. Please arrive ten minutes early to fill out a short health form. If you need to change your appointment, call us at least twenty-four hours in advance to avoid a cancellation fee. Thank you."
+    }
+   ],
+   "ko": "로라 김 씨께 남기는 메시지입니다. 브라이트스마일 치과입니다. 목요일 오후 2시 예약을 알려 드립니다. 간단한 건강 서류를 작성하도록 10분 일찍 와 주세요. 예약을 바꾸시려면 취소 수수료가 없도록 최소 24시간 전에 전화해 주세요. 감사합니다.",
+   "questions": [
+    {
+     "id": "l4-t17-1",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "mid",
+     "set": "l4-t17",
+     "n": 1,
+     "stem": "What is the purpose of the message?",
+     "choices": [
+      "To remind a patient of an appointment",
+      "To introduce a new dentist",
+      "To announce new hours",
+      "To confirm a payment"
+     ],
+     "answer": 0,
+     "explanation": "to remind you of your appointment."
+    },
+    {
+     "id": "l4-t17-2",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "mid",
+     "set": "l4-t17",
+     "n": 2,
+     "stem": "Why should Ms. Kim arrive early?",
+     "choices": [
+      "To park her car",
+      "To complete a form",
+      "To meet the dentist",
+      "To pay a fee"
+     ],
+     "answer": 1,
+     "explanation": "to fill out a short health form."
+    },
+    {
+     "id": "l4-t17-3",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "mid",
+     "set": "l4-t17",
+     "n": 3,
+     "stem": "What happens if she cancels late?",
+     "choices": [
+      "She cannot book again.",
+      "Nothing happens.",
+      "She must pay a fee.",
+      "She loses her insurance."
+     ],
+     "answer": 2,
+     "explanation": "call ... at least twenty-four hours in advance to avoid a cancellation fee."
+    }
+   ]
+  },
+  {
+   "id": "l4-t18",
+   "part": 4,
+   "level": "mid",
+   "title": "Factory tour (graphic)",
+   "lines": [
+    {
+     "who": "N",
+     "text": "Welcome to the Sunfield Juice factory tour. We'll start in the room where the fruit is washed and sorted. After that, we'll skip the next stop on your map today, because the machines there are being repaired. Instead, we'll go directly to the bottling area. At the end of the tour, you'll get to try our newest flavor."
+    }
+   ],
+   "ko": "선필드 주스 공장 견학에 오신 걸 환영합니다. 과일을 씻고 고르는 방부터 시작하겠습니다. 그다음 지도의 다음 장소는 기계 수리 중이라 오늘은 건너뜁니다. 대신 바로 병입 구역으로 가겠습니다. 견학이 끝나면 저희 최신 맛을 드셔 보실 수 있습니다.",
+   "questions": [
+    {
+     "id": "l4-t18-1",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "mid",
+     "set": "l4-t18",
+     "n": 1,
+     "stem": "Where most likely are the listeners?",
+     "choices": [
+      "At a restaurant",
+      "At a supermarket",
+      "At a farm",
+      "At a juice factory"
+     ],
+     "answer": 3,
+     "explanation": "Welcome to the Sunfield Juice factory tour."
+    },
+    {
+     "id": "l4-t18-2",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "mid",
+     "set": "l4-t18",
+     "n": 2,
+     "stem": "Look at the graphic. Which stop will be skipped?",
+     "choices": [
+      "Pressing Room",
+      "Bottling Area",
+      "Tasting Room",
+      "Washing Room"
+     ],
+     "answer": 0,
+     "explanation": "씻는 방 다음 장소를 건너뜀 → 지도에서 2번째인 Pressing Room."
+    },
+    {
+     "id": "l4-t18-3",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "mid",
+     "set": "l4-t18",
+     "n": 3,
+     "stem": "What will listeners do at the end of the tour?",
+     "choices": [
+      "Buy souvenirs",
+      "Try a new flavor",
+      "Watch a video",
+      "Meet the owner"
+     ],
+     "answer": 1,
+     "explanation": "you'll get to try our newest flavor."
+    }
+   ],
+   "graphic": {
+    "title": "Tour Map",
+    "head": [
+     "Stop",
+     "Area"
+    ],
+    "rows": [
+     [
+      "1",
+      "Washing Room"
+     ],
+     [
+      "2",
+      "Pressing Room"
+     ],
+     [
+      "3",
+      "Bottling Area"
+     ],
+     [
+      "4",
+      "Tasting Room"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "l4-t19",
+   "part": 4,
+   "level": "adv",
+   "title": "Business news",
+   "lines": [
+    {
+     "who": "N",
+     "text": "In business news, the electronics maker Nexa announced yesterday that it will build a new research center in Daegu. The center is expected to create about four hundred jobs. Company officials said Daegu was chosen because of its strong universities, which will make it easier to hire engineers. Construction begins in the spring, and the center should open in two years. Local leaders welcomed the news, saying it will bring more young people to the region."
+    }
+   ],
+   "ko": "경제 소식입니다. 전자제품 제조사 넥사가 어제 대구에 새 연구 센터를 짓겠다고 발표했습니다. 센터는 약 400개의 일자리를 만들 것으로 예상됩니다. 회사 측은 대구를 고른 이유로 엔지니어 채용이 쉬워질 우수한 대학들을 들었습니다. 공사는 봄에 시작해 2년 뒤 문을 열 예정입니다. 지역 지도자들은 젊은 사람들이 지역에 더 오게 될 것이라며 환영했습니다.",
+   "questions": [
+    {
+     "id": "l4-t19-1",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "adv",
+     "set": "l4-t19",
+     "n": 1,
+     "stem": "What did Nexa announce?",
+     "choices": [
+      "A price cut",
+      "A new product",
+      "A research center",
+      "A merger"
+     ],
+     "answer": 2,
+     "explanation": "it will build a new research center in Daegu."
+    },
+    {
+     "id": "l4-t19-2",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "adv",
+     "set": "l4-t19",
+     "n": 2,
+     "stem": "Why was Daegu chosen?",
+     "choices": [
+      "Its airport",
+      "Cheap land",
+      "Low taxes",
+      "Its universities"
+     ],
+     "answer": 3,
+     "explanation": "because of its strong universities, which will make it easier to hire engineers."
+    },
+    {
+     "id": "l4-t19-3",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "adv",
+     "set": "l4-t19",
+     "n": 3,
+     "stem": "According to the speaker, how did local leaders react?",
+     "choices": [
+      "They welcomed the news.",
+      "They asked for more jobs.",
+      "They delayed approval.",
+      "They were concerned."
+     ],
+     "answer": 0,
+     "explanation": "Local leaders welcomed the news."
+    }
+   ]
+  },
+  {
+   "id": "l4-t20",
+   "part": 4,
+   "level": "adv",
+   "title": "Staff meeting (intent)",
+   "lines": [
+    {
+     "who": "N",
+     "text": "Before we finish, a quick note about the new expense system. Starting Monday, all receipts must be uploaded through the app instead of being handed in on paper. I know some of you have been doing it the old way for over ten years. Believe me, I was skeptical too. But after testing it for a month, our team in Busan cut its processing time in half. There's a short training video on the intranet, and I'll be available tomorrow afternoon if you have questions."
+    }
+   ],
+   "ko": "마치기 전에 새 경비 시스템에 대해 간단히 말씀드리겠습니다. 월요일부터 모든 영수증은 종이로 내는 대신 앱으로 올려야 합니다. 10년 넘게 예전 방식으로 해 오신 분들도 있다는 걸 압니다. 저도 처음엔 의심했습니다. 하지만 한 달 시험해 보니 부산 팀은 처리 시간을 절반으로 줄였습니다. 인트라넷에 짧은 교육 영상이 있고, 질문이 있으면 내일 오후에 제가 시간을 내겠습니다.",
+   "questions": [
+    {
+     "id": "l4-t20-1",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "adv",
+     "set": "l4-t20",
+     "n": 1,
+     "stem": "What change is the speaker discussing?",
+     "choices": [
+      "A new payment schedule",
+      "A new way to submit receipts",
+      "A new office in Busan",
+      "A new travel policy"
+     ],
+     "answer": 1,
+     "explanation": "all receipts must be uploaded through the app."
+    },
+    {
+     "id": "l4-t20-2",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "adv",
+     "set": "l4-t20",
+     "n": 2,
+     "stem": "Why does the speaker say, \"Believe me, I was skeptical too\"?",
+     "choices": [
+      "To cancel the change",
+      "To ask for volunteers",
+      "To show she understands listeners' doubts",
+      "To criticize the Busan team"
+     ],
+     "answer": 2,
+     "explanation": "예전 방식에 익숙한 사람들의 의심을 이해한다는 뜻이에요. 바로 뒤에 시험 결과로 설득해요."
+    },
+    {
+     "id": "l4-t20-3",
+     "part": 4,
+     "module": "listening",
+     "type": "lc4",
+     "level": "adv",
+     "set": "l4-t20",
+     "n": 3,
+     "stem": "What does the speaker offer to do?",
+     "choices": [
+      "Visit Busan",
+      "Collect paper receipts",
+      "Extend the deadline",
+      "Answer questions tomorrow"
+     ],
+     "answer": 3,
+     "explanation": "I'll be available tomorrow afternoon if you have questions."
+    }
+   ]
   }
  ]
 }

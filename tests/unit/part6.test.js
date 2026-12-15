@@ -8,10 +8,10 @@ import * as srs from '../../js/srs.js';
 const { sets, questions } = JSON.parse(readFileSync('data/part6.json', 'utf8'));
 const T = srs.today();
 
-test('장문 빈칸: 지문 12개 × 빈칸 4개, 수준별 4지문, 유형 4가지 모두', () => {
-  assert.equal(sets.length, 12);
-  assert.equal(questions.length, 48);
-  for (const level of ['basic', 'mid', 'adv']) assert.equal(sets.filter((s) => s.level === level).length, 4);
+test('장문 빈칸: 지문 18개 × 빈칸 4개, 수준별 6지문, 유형 4가지 모두', () => {
+  assert.equal(sets.length, 18);
+  assert.equal(questions.length, 72);
+  for (const level of ['basic', 'mid', 'adv']) assert.equal(sets.filter((s) => s.level === level).length, 6);
   for (const set of sets) {
     assert.equal(set.questions.length, 4);
     for (let n = 1; n <= 4; n++) assert.ok(set.passage.includes(`{${n}}`), set.id);

@@ -2485,10 +2485,14 @@ function p7Passage(q, a) {
     .join('');
   const tabs = set.docs.length > 1 ? `<div class="p7-tabs">${set.docs.map((d, i) => `<button class="${i === di ? 'on' : ''}" data-p7doc="${i}">${i + 1}. ${esc(d.kind)}</button>`).join('')}</div>` : '';
   const evOther = a && ev.some((e) => Number(e.split('-')[0]) !== di);
+  // 해석은 이 지문의 문제를 다 푼 뒤에만 (먼저 보면 다음 문제 답이 드러남)
+  const setDone = a && set.questions.every((id) => vqs.results.some((x) => x.q.id === id));
+  const ko = setDone && doc.ko ? `<details class="more p7-ko"><summary>지문 해석 보기</summary><p>${esc(doc.ko)}</p></details>` : a ? '<p class="hint">지문 해석은 이 지문의 마지막 문제를 푼 뒤에 볼 수 있어요.</p>' : '';
   return `<p class="q-label">${esc(doc.kind)}${set.docs.length > 1 ? ` · ${set.docs.length === 3 ? '세' : '두'} 지문` : ''} · ${set.questions.indexOf(q.id) + 1}/${set.questions.length}번</p>
     ${tabs}
     <div class="p7-passage"><p class="p7-title">${esc(doc.title)}</p>${html}</div>
     ${evOther ? `<p class="hint">다른 지문에도 근거가 있어요. 위 탭을 눌러 보세요.</p>` : ''}
+    ${ko}
     <p class="p7-q">${esc(q.stem)}</p>`;
 }
 
