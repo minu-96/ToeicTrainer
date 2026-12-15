@@ -3244,5 +3244,1855 @@
    "despite": "~에도 불구하고(전치사)"
   },
   "module": "grammar"
+ },
+ {
+  "id": "g-t21",
+  "part": 5,
+  "module": "grammar",
+  "type": "tense",
+  "level": "basic",
+  "stem": "The new manager ____ the team every Monday morning at nine.",
+  "choices": [
+   "meet",
+   "meets",
+   "meeting",
+   "to meet"
+  ],
+  "answer": 1,
+  "clue": "every Monday → 반복되는 현재 습관",
+  "explanation": "매주 반복되는 일은 현재 시제예요. 주어가 3인칭 단수(The new manager)라 meets예요.",
+  "ko": "새 관리자는 매주 월요일 아침 9시에 팀을 만난다.",
+  "meanings": {
+   "meet": "동사원형",
+   "meets": "현재(3인칭 단수)",
+   "meeting": "-ing형",
+   "to meet": "to부정사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-t22",
+  "part": 5,
+  "module": "grammar",
+  "type": "tense",
+  "level": "basic",
+  "stem": "We ____ the final report to the client tomorrow afternoon.",
+  "choices": [
+   "sent",
+   "have sent",
+   "will send",
+   "sending"
+  ],
+  "answer": 2,
+  "clue": "tomorrow → 미래",
+  "explanation": "tomorrow afternoon(내일 오후)은 미래 시점이라 will send예요.",
+  "ko": "우리는 내일 오후 고객에게 최종 보고서를 보낼 것이다.",
+  "meanings": {
+   "sent": "과거",
+   "have sent": "현재완료",
+   "will send": "미래",
+   "sending": "-ing형"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-t23",
+  "part": 5,
+  "module": "grammar",
+  "type": "tense",
+  "level": "basic",
+  "stem": "Mr. Park ____ in the marketing department since 2019.",
+  "choices": [
+   "works",
+   "worked",
+   "has worked",
+   "will work"
+  ],
+  "answer": 2,
+  "clue": "since 2019 → 현재완료",
+  "explanation": "since + 과거 시점은 과거부터 지금까지 이어지는 일이라 현재완료예요.",
+  "ko": "박 씨는 2019년부터 마케팅부에서 일해 왔다.",
+  "meanings": {
+   "works": "현재",
+   "worked": "과거",
+   "has worked": "현재완료",
+   "will work": "미래"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-t24",
+  "part": 5,
+  "module": "grammar",
+  "type": "tense",
+  "level": "mid",
+  "stem": "By the time the guests arrived, the staff ____ setting up the conference hall.",
+  "choices": [
+   "finish",
+   "have finished",
+   "had finished",
+   "will finish"
+  ],
+  "answer": 2,
+  "clue": "By the time + 과거 → 과거완료",
+  "explanation": "손님이 도착한(과거) 것보다 먼저 끝난 일이라 과거완료(had finished)예요.",
+  "ko": "손님들이 도착했을 때쯤 직원들은 회의장 준비를 끝낸 상태였다.",
+  "meanings": {
+   "finish": "현재",
+   "have finished": "현재완료",
+   "had finished": "과거완료",
+   "will finish": "미래"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-t25",
+  "part": 5,
+  "module": "grammar",
+  "type": "tense",
+  "level": "mid",
+  "stem": "The company ____ a new branch in Busan when the economy slowed down last year.",
+  "choices": [
+   "opens",
+   "was opening",
+   "will open",
+   "has opened"
+  ],
+  "answer": 1,
+  "clue": "작년 어떤 일이 일어났을 때 진행 중 → 과거진행",
+  "explanation": "경기가 둔화된 그때(과거) 지점을 여는 중이었다는 뜻이라 과거진행이에요.",
+  "ko": "작년 경기가 둔화됐을 때 회사는 부산에 새 지점을 여는 중이었다.",
+  "meanings": {
+   "opens": "현재",
+   "was opening": "과거진행",
+   "will open": "미래",
+   "has opened": "현재완료"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-t26",
+  "part": 5,
+  "module": "grammar",
+  "type": "tense",
+  "level": "mid",
+  "stem": "Please call the front desk as soon as the shipment ____ at the warehouse.",
+  "choices": [
+   "arrives",
+   "will arrive",
+   "arrived",
+   "has been arriving"
+  ],
+  "answer": 0,
+  "clue": "시간 부사절(as soon as) → 현재가 미래 대신",
+  "explanation": "시간·조건 부사절에서는 미래 일이라도 현재 시제를 써요.",
+  "ko": "물건이 창고에 도착하자마자 프런트에 전화해 주세요.",
+  "meanings": {
+   "arrives": "현재",
+   "will arrive": "미래",
+   "arrived": "과거",
+   "has been arriving": "현재완료진행"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-t27",
+  "part": 5,
+  "module": "grammar",
+  "type": "tense",
+  "level": "adv",
+  "stem": "Since the merger was announced in March, the share price of both firms ____ steadily, according to analysts.",
+  "choices": [
+   "rose",
+   "has risen",
+   "will rise",
+   "rises"
+  ],
+  "answer": 1,
+  "clue": "Since + 과거 시점 → 현재완료",
+  "explanation": "3월 발표 이후 지금까지 계속 오른 것이라 현재완료예요.",
+  "ko": "3월에 합병이 발표된 이후 분석가들에 따르면 두 회사의 주가는 꾸준히 올랐다.",
+  "meanings": {
+   "rose": "과거",
+   "has risen": "현재완료",
+   "will rise": "미래",
+   "rises": "현재"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-t28",
+  "part": 5,
+  "module": "grammar",
+  "type": "tense",
+  "level": "adv",
+  "stem": "By the end of next quarter, the design team ____ all of the product packaging for the overseas market.",
+  "choices": [
+   "revises",
+   "revised",
+   "will have revised",
+   "has revised"
+  ],
+  "answer": 2,
+  "clue": "By the end of next quarter → 미래완료",
+  "explanation": "미래의 어느 시점까지 완료될 일은 미래완료(will have p.p.)예요.",
+  "ko": "다음 분기 말까지 디자인팀은 해외 시장용 제품 포장을 모두 수정해 놓을 것이다.",
+  "meanings": {
+   "revises": "현재",
+   "revised": "과거",
+   "will have revised": "미래완료",
+   "has revised": "현재완료"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-a21",
+  "part": 5,
+  "module": "grammar",
+  "type": "agree",
+  "level": "basic",
+  "stem": "Each of the employees ____ a parking pass for the new building.",
+  "choices": [
+   "receive",
+   "receives",
+   "receiving",
+   "have received"
+  ],
+  "answer": 1,
+  "clue": "Each of + 복수명사 → 단수 취급",
+  "explanation": "Each of the employees의 주어는 Each라 단수 동사가 와요.",
+  "ko": "직원 각자가 새 건물 주차권을 받는다.",
+  "meanings": {
+   "receive": "복수 동사",
+   "receives": "단수 동사",
+   "receiving": "-ing형",
+   "have received": "복수 현재완료"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-a22",
+  "part": 5,
+  "module": "grammar",
+  "type": "agree",
+  "level": "basic",
+  "stem": "The boxes on the top shelf ____ too heavy for one person to lift.",
+  "choices": [
+   "is",
+   "are",
+   "was",
+   "has been"
+  ],
+  "answer": 1,
+  "clue": "주어는 The boxes(복수)",
+  "explanation": "on the top shelf는 꾸며 주는 말이라 주어는 The boxes, 복수 동사 are예요.",
+  "ko": "맨 위 선반의 상자들은 한 사람이 들기에 너무 무겁다.",
+  "meanings": {
+   "is": "단수 현재",
+   "are": "복수 현재",
+   "was": "단수 과거",
+   "has been": "단수 현재완료"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-a23",
+  "part": 5,
+  "module": "grammar",
+  "type": "agree",
+  "level": "basic",
+  "stem": "There ____ several questions about the new vacation policy at the meeting.",
+  "choices": [
+   "was",
+   "were",
+   "is",
+   "has been"
+  ],
+  "answer": 1,
+  "clue": "There + be + 뒤의 명사에 맞춤",
+  "explanation": "There 구문은 뒤에 오는 several questions(복수)에 맞춰 were예요.",
+  "ko": "회의에서 새 휴가 정책에 대한 질문이 여러 개 있었다.",
+  "meanings": {
+   "was": "단수 과거",
+   "were": "복수 과거",
+   "is": "단수 현재",
+   "has been": "단수 현재완료"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-a24",
+  "part": 5,
+  "module": "grammar",
+  "type": "agree",
+  "level": "mid",
+  "stem": "The number of applicants for the internship program ____ increased sharply this year.",
+  "choices": [
+   "have",
+   "has",
+   "are",
+   "were"
+  ],
+  "answer": 1,
+  "clue": "The number of ~ → 단수",
+  "explanation": "The number of(~의 수)는 수 자체가 주어라 단수 동사예요. A number of(많은)는 복수예요.",
+  "ko": "인턴십 프로그램 지원자 수가 올해 크게 늘었다.",
+  "meanings": {
+   "have": "복수",
+   "has": "단수",
+   "are": "복수 be",
+   "were": "복수 과거 be"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-a25",
+  "part": 5,
+  "module": "grammar",
+  "type": "agree",
+  "level": "mid",
+  "stem": "Neither the manager nor the assistants ____ aware of the change in the schedule.",
+  "choices": [
+   "was",
+   "were",
+   "is",
+   "has been"
+  ],
+  "answer": 1,
+  "clue": "Neither A nor B → B에 맞춤",
+  "explanation": "Neither A nor B는 가까운 B(the assistants, 복수)에 동사를 맞춰요.",
+  "ko": "관리자도 보조 직원들도 일정 변경을 알지 못했다.",
+  "meanings": {
+   "was": "단수 과거",
+   "were": "복수 과거",
+   "is": "단수 현재",
+   "has been": "단수 현재완료"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-a26",
+  "part": 5,
+  "module": "grammar",
+  "type": "agree",
+  "level": "mid",
+  "stem": "The information in these documents ____ to be reviewed by the legal team before Friday.",
+  "choices": [
+   "need",
+   "needs",
+   "needing",
+   "have needed"
+  ],
+  "answer": 1,
+  "clue": "information은 셀 수 없는 명사 → 단수",
+  "explanation": "information은 셀 수 없는 명사라 단수 동사 needs예요.",
+  "ko": "이 서류들에 있는 정보는 금요일 전에 법무팀의 검토를 받아야 한다.",
+  "meanings": {
+   "need": "복수",
+   "needs": "단수",
+   "needing": "-ing형",
+   "have needed": "복수 현재완료"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-a27",
+  "part": 5,
+  "module": "grammar",
+  "type": "agree",
+  "level": "adv",
+  "stem": "Only one of the three proposals submitted by the outside consultants ____ the board's criteria for funding.",
+  "choices": [
+   "meet",
+   "meets",
+   "meeting",
+   "have met"
+  ],
+  "answer": 1,
+  "clue": "one of + 복수명사 → 주어는 one",
+  "explanation": "주어는 Only one이라 단수 동사 meets예요. 사이의 긴 수식어에 속지 마세요.",
+  "ko": "외부 컨설턴트가 낸 제안서 세 개 중 하나만 이사회의 지원 기준을 충족한다.",
+  "meanings": {
+   "meet": "복수",
+   "meets": "단수",
+   "meeting": "-ing형",
+   "have met": "복수 현재완료"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-a28",
+  "part": 5,
+  "module": "grammar",
+  "type": "agree",
+  "level": "adv",
+  "stem": "The committee, along with several representatives from the city council, ____ expected to approve the plan next week.",
+  "choices": [
+   "are",
+   "is",
+   "were",
+   "have been"
+  ],
+  "answer": 1,
+  "clue": "A along with B → A에 맞춤",
+  "explanation": "along with ~는 덧붙이는 말이라 주어는 The committee(단수), 동사는 is예요.",
+  "ko": "위원회는 시의회 대표 몇 명과 함께 다음 주 계획을 승인할 것으로 예상된다.",
+  "meanings": {
+   "are": "복수",
+   "is": "단수",
+   "were": "복수 과거",
+   "have been": "복수 현재완료"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-v21",
+  "part": 5,
+  "module": "grammar",
+  "type": "voice",
+  "level": "basic",
+  "stem": "All visitors ____ to sign in at the front desk before entering.",
+  "choices": [
+   "ask",
+   "asked",
+   "are asked",
+   "asking"
+  ],
+  "answer": 2,
+  "clue": "방문객은 요청을 '받는' 쪽 → 수동",
+  "explanation": "visitors가 요청받는 대상이라 be p.p.(are asked)예요.",
+  "ko": "모든 방문객은 들어가기 전에 안내 데스크에서 서명해야 한다.",
+  "meanings": {
+   "ask": "동사원형",
+   "asked": "과거",
+   "are asked": "현재 수동",
+   "asking": "-ing형"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-v22",
+  "part": 5,
+  "module": "grammar",
+  "type": "voice",
+  "level": "basic",
+  "stem": "The office ____ by a professional company every Friday evening.",
+  "choices": [
+   "cleans",
+   "is cleaned",
+   "cleaning",
+   "has cleaned"
+  ],
+  "answer": 1,
+  "clue": "by + 행위자 → 수동",
+  "explanation": "사무실은 청소되는 대상이고 by a professional company(행위자)가 있어 수동이에요.",
+  "ko": "사무실은 매주 금요일 저녁 전문 업체가 청소한다.",
+  "meanings": {
+   "cleans": "능동",
+   "is cleaned": "수동",
+   "cleaning": "-ing형",
+   "has cleaned": "능동 현재완료"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-v23",
+  "part": 5,
+  "module": "grammar",
+  "type": "voice",
+  "level": "basic",
+  "stem": "Ms. Kim ____ the budget report to the director yesterday.",
+  "choices": [
+   "submitted",
+   "was submitted",
+   "is submitted",
+   "submitting"
+  ],
+  "answer": 0,
+  "clue": "뒤에 목적어(the budget report) → 능동",
+  "explanation": "제출하는 사람이 Ms. Kim이고 목적어가 있으니 능동이에요.",
+  "ko": "김 씨는 어제 이사에게 예산 보고서를 제출했다.",
+  "meanings": {
+   "submitted": "과거 능동",
+   "was submitted": "과거 수동",
+   "is submitted": "현재 수동",
+   "submitting": "-ing형"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-v24",
+  "part": 5,
+  "module": "grammar",
+  "type": "voice",
+  "level": "mid",
+  "stem": "The results of the customer survey ____ at next Monday's staff meeting.",
+  "choices": [
+   "will announce",
+   "will be announced",
+   "announced",
+   "are announcing"
+  ],
+  "answer": 1,
+  "clue": "결과는 '발표되는' 대상 → 미래 수동",
+  "explanation": "results는 발표되는 대상이고 미래 시점이라 will be p.p.예요.",
+  "ko": "고객 설문 결과는 다음 주 월요일 직원회의에서 발표될 것이다.",
+  "meanings": {
+   "will announce": "미래 능동",
+   "will be announced": "미래 수동",
+   "announced": "과거",
+   "are announcing": "현재진행 능동"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-v25",
+  "part": 5,
+  "module": "grammar",
+  "type": "voice",
+  "level": "mid",
+  "stem": "The new security system ____ in all branches since the beginning of the year.",
+  "choices": [
+   "has installed",
+   "has been installed",
+   "installed",
+   "is installing"
+  ],
+  "answer": 1,
+  "clue": "since → 현재완료 + 대상 → 수동",
+  "explanation": "시스템은 설치되는 대상이고 since가 있으니 현재완료 수동이에요.",
+  "ko": "새 보안 시스템은 연초부터 모든 지점에 설치되어 왔다.",
+  "meanings": {
+   "has installed": "현재완료 능동",
+   "has been installed": "현재완료 수동",
+   "installed": "과거",
+   "is installing": "현재진행 능동"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-v26",
+  "part": 5,
+  "module": "grammar",
+  "type": "voice",
+  "level": "mid",
+  "stem": "Employees who wish to work from home should ____ a request to their supervisor.",
+  "choices": [
+   "submit",
+   "be submitted",
+   "submitted",
+   "submitting"
+  ],
+  "answer": 0,
+  "clue": "조동사 + 동사원형, 목적어(a request) → 능동",
+  "explanation": "should 뒤는 동사원형이고 목적어가 있으니 능동 submit이에요.",
+  "ko": "재택근무를 원하는 직원은 상사에게 요청서를 제출해야 한다.",
+  "meanings": {
+   "submit": "동사원형 능동",
+   "be submitted": "수동",
+   "submitted": "과거",
+   "submitting": "-ing형"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-v27",
+  "part": 5,
+  "module": "grammar",
+  "type": "voice",
+  "level": "adv",
+  "stem": "The annual awards ceremony, which ____ at the Grand Hotel for the past decade, will move to a new venue this year.",
+  "choices": [
+   "held",
+   "has held",
+   "has been held",
+   "was holding"
+  ],
+  "answer": 2,
+  "clue": "which(=ceremony)는 '열리는' 대상 + for the past decade",
+  "explanation": "행사는 개최되는 대상이고 지난 10년간이라 현재완료 수동이에요.",
+  "ko": "지난 10년간 그랜드 호텔에서 열려 온 연례 시상식이 올해 새 장소로 옮긴다.",
+  "meanings": {
+   "held": "과거",
+   "has held": "현재완료 능동",
+   "has been held": "현재완료 수동",
+   "was holding": "과거진행 능동"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-v28",
+  "part": 5,
+  "module": "grammar",
+  "type": "voice",
+  "level": "adv",
+  "stem": "Applicants are reminded that incomplete forms will not ____ and must be resubmitted in full.",
+  "choices": [
+   "process",
+   "be processed",
+   "processing",
+   "processed"
+  ],
+  "answer": 1,
+  "clue": "서류는 '처리되는' 대상 → will not be p.p.",
+  "explanation": "미완성 서류는 처리되는 대상이라 수동 be processed예요.",
+  "ko": "지원자들은 미완성 서류는 처리되지 않으며 전부 다시 제출해야 한다는 점을 유의해야 한다.",
+  "meanings": {
+   "process": "능동 원형",
+   "be processed": "수동",
+   "processing": "-ing형",
+   "processed": "과거분사만"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-b21",
+  "part": 5,
+  "module": "grammar",
+  "type": "verbal",
+  "level": "basic",
+  "stem": "Mr. Lee decided ____ the job offer from the bank.",
+  "choices": [
+   "accept",
+   "to accept",
+   "accepting",
+   "accepted"
+  ],
+  "answer": 1,
+  "clue": "decide + to부정사",
+  "explanation": "decide는 to부정사를 목적어로 써요.",
+  "ko": "이 씨는 은행의 입사 제안을 받아들이기로 했다.",
+  "meanings": {
+   "accept": "동사원형",
+   "to accept": "to부정사",
+   "accepting": "동명사",
+   "accepted": "과거"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-b22",
+  "part": 5,
+  "module": "grammar",
+  "type": "verbal",
+  "level": "basic",
+  "stem": "Thank you for ____ our online survey last week.",
+  "choices": [
+   "complete",
+   "completing",
+   "to complete",
+   "completed"
+  ],
+  "answer": 1,
+  "clue": "전치사(for) 뒤 → 동명사",
+  "explanation": "전치사 뒤에는 동명사가 와요.",
+  "ko": "지난주 온라인 설문을 작성해 주셔서 감사합니다.",
+  "meanings": {
+   "complete": "동사원형",
+   "completing": "동명사",
+   "to complete": "to부정사",
+   "completed": "과거"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-b23",
+  "part": 5,
+  "module": "grammar",
+  "type": "verbal",
+  "level": "basic",
+  "stem": "The team finished ____ the presentation slides late last night.",
+  "choices": [
+   "prepare",
+   "to prepare",
+   "preparing",
+   "prepared"
+  ],
+  "answer": 2,
+  "clue": "finish + 동명사",
+  "explanation": "finish는 동명사를 목적어로 써요.",
+  "ko": "팀은 어젯밤 늦게 발표 슬라이드 준비를 마쳤다.",
+  "meanings": {
+   "prepare": "동사원형",
+   "to prepare": "to부정사",
+   "preparing": "동명사",
+   "prepared": "과거"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-b24",
+  "part": 5,
+  "module": "grammar",
+  "type": "verbal",
+  "level": "mid",
+  "stem": "The new software allows employees ____ their work schedules from any device.",
+  "choices": [
+   "check",
+   "to check",
+   "checking",
+   "checked"
+  ],
+  "answer": 1,
+  "clue": "allow + 목적어 + to부정사",
+  "explanation": "allow A to do(A가 ~하게 허락하다) 구조예요.",
+  "ko": "새 소프트웨어로 직원들은 어떤 기기에서든 근무 일정을 확인할 수 있다.",
+  "meanings": {
+   "check": "동사원형",
+   "to check": "to부정사",
+   "checking": "동명사",
+   "checked": "과거"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-b25",
+  "part": 5,
+  "module": "grammar",
+  "type": "verbal",
+  "level": "mid",
+  "stem": "Ms. Chen is looking forward to ____ with the overseas partners next month.",
+  "choices": [
+   "meet",
+   "meeting",
+   "be met",
+   "have met"
+  ],
+  "answer": 1,
+  "clue": "look forward to + 동명사",
+  "explanation": "look forward to의 to는 전치사라 뒤에 동명사가 와요.",
+  "ko": "첸 씨는 다음 달 해외 파트너들을 만나기를 고대하고 있다.",
+  "meanings": {
+   "meet": "동사원형",
+   "meeting": "동명사",
+   "be met": "수동 원형",
+   "have met": "완료 원형"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-b26",
+  "part": 5,
+  "module": "grammar",
+  "type": "verbal",
+  "level": "mid",
+  "stem": "To avoid ____ late fees, please pay your bill before the due date.",
+  "choices": [
+   "pay",
+   "paying",
+   "to pay",
+   "paid"
+  ],
+  "answer": 1,
+  "clue": "avoid + 동명사",
+  "explanation": "avoid는 동명사를 목적어로 써요.",
+  "ko": "연체료를 내지 않으려면 마감일 전에 요금을 내 주세요.",
+  "meanings": {
+   "pay": "동사원형",
+   "paying": "동명사",
+   "to pay": "to부정사",
+   "paid": "과거"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-b27",
+  "part": 5,
+  "module": "grammar",
+  "type": "verbal",
+  "level": "adv",
+  "stem": "The director has postponed ____ the final decision until all department heads have reviewed the proposal.",
+  "choices": [
+   "make",
+   "to make",
+   "making",
+   "made"
+  ],
+  "answer": 2,
+  "clue": "postpone + 동명사",
+  "explanation": "postpone(미루다)은 동명사를 목적어로 써요.",
+  "ko": "이사는 모든 부서장이 제안서를 검토할 때까지 최종 결정을 미뤘다.",
+  "meanings": {
+   "make": "동사원형",
+   "to make": "to부정사",
+   "making": "동명사",
+   "made": "과거"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-b28",
+  "part": 5,
+  "module": "grammar",
+  "type": "verbal",
+  "level": "adv",
+  "stem": "In order ____ customer satisfaction, the hotel has introduced a faster check-in process at all locations.",
+  "choices": [
+   "improve",
+   "to improve",
+   "improving",
+   "improved"
+  ],
+  "answer": 1,
+  "clue": "in order + to부정사(~하기 위해)",
+  "explanation": "in order to do는 목적을 나타내요.",
+  "ko": "고객 만족을 높이기 위해 호텔은 모든 지점에 더 빠른 체크인 절차를 도입했다.",
+  "meanings": {
+   "improve": "동사원형",
+   "to improve": "to부정사",
+   "improving": "동명사",
+   "improved": "과거"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-p21",
+  "part": 5,
+  "module": "grammar",
+  "type": "participle",
+  "level": "basic",
+  "stem": "Please return the ____ form to the human resources office.",
+  "choices": [
+   "complete",
+   "completed",
+   "completing",
+   "completion"
+  ],
+  "answer": 1,
+  "clue": "form은 '작성된' 것 → 과거분사",
+  "explanation": "서류는 작성되는 대상이라 수동 의미의 과거분사예요.",
+  "ko": "작성한 양식을 인사과에 제출해 주세요.",
+  "meanings": {
+   "complete": "동사원형",
+   "completed": "과거분사",
+   "completing": "현재분사",
+   "completion": "명사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-p22",
+  "part": 5,
+  "module": "grammar",
+  "type": "participle",
+  "level": "basic",
+  "stem": "The ____ results of the test surprised everyone in the lab.",
+  "choices": [
+   "amazing",
+   "amazed",
+   "amaze",
+   "amazement"
+  ],
+  "answer": 0,
+  "clue": "결과가 놀라움을 '주는' 것 → 현재분사",
+  "explanation": "감정을 일으키는 쪽(결과)은 -ing, 감정을 느끼는 쪽(사람)은 -ed예요.",
+  "ko": "실험의 놀라운 결과는 연구실의 모두를 놀라게 했다.",
+  "meanings": {
+   "amazing": "현재분사(놀라게 하는)",
+   "amazed": "과거분사(놀란)",
+   "amaze": "동사원형",
+   "amazement": "명사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-p23",
+  "part": 5,
+  "module": "grammar",
+  "type": "participle",
+  "level": "basic",
+  "stem": "Customers ____ in the loyalty program receive a ten percent discount.",
+  "choices": [
+   "enroll",
+   "enrolled",
+   "enrolling",
+   "to enroll"
+  ],
+  "answer": 1,
+  "clue": "program에 '등록된' 고객 → 과거분사",
+  "explanation": "customers를 뒤에서 꾸미며, 등록된(수동) 상태라 과거분사예요.",
+  "ko": "멤버십 프로그램에 등록된 고객은 10% 할인을 받는다.",
+  "meanings": {
+   "enroll": "동사원형",
+   "enrolled": "과거분사",
+   "enrolling": "현재분사",
+   "to enroll": "to부정사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-p24",
+  "part": 5,
+  "module": "grammar",
+  "type": "participle",
+  "level": "mid",
+  "stem": "The employees ____ the training session will receive a certificate of completion.",
+  "choices": [
+   "attend",
+   "attended",
+   "attending",
+   "to be attended"
+  ],
+  "answer": 2,
+  "clue": "직원들이 교육에 '참석하는' → 현재분사, 뒤에 목적어",
+  "explanation": "employees가 참석하는 주체이고 뒤에 목적어(the training session)가 있어 현재분사예요.",
+  "ko": "교육에 참석하는 직원들은 수료증을 받는다.",
+  "meanings": {
+   "attend": "동사원형",
+   "attended": "과거분사",
+   "attending": "현재분사",
+   "to be attended": "수동 to부정사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-p25",
+  "part": 5,
+  "module": "grammar",
+  "type": "participle",
+  "level": "mid",
+  "stem": "Most staff members were ____ with the results of the new flexible work policy.",
+  "choices": [
+   "satisfy",
+   "satisfying",
+   "satisfied",
+   "satisfaction"
+  ],
+  "answer": 2,
+  "clue": "사람이 만족을 '느끼는' → 과거분사",
+  "explanation": "감정을 느끼는 사람이 주어라 -ed예요.",
+  "ko": "대부분의 직원은 새 유연근무 정책의 결과에 만족했다.",
+  "meanings": {
+   "satisfy": "동사원형",
+   "satisfying": "현재분사(만족시키는)",
+   "satisfied": "과거분사(만족한)",
+   "satisfaction": "명사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-p26",
+  "part": 5,
+  "module": "grammar",
+  "type": "participle",
+  "level": "mid",
+  "stem": "____ by the high demand, the company decided to increase production at its main factory.",
+  "choices": [
+   "Encourage",
+   "Encouraged",
+   "Encouraging",
+   "To encourage"
+  ],
+  "answer": 1,
+  "clue": "회사가 '고무된' → 과거분사 분사구문",
+  "explanation": "주절 주어(the company)가 수요에 의해 고무된 것이라 수동 의미의 과거분사예요.",
+  "ko": "높은 수요에 고무되어 회사는 본 공장의 생산을 늘리기로 했다.",
+  "meanings": {
+   "Encourage": "동사원형",
+   "Encouraged": "과거분사",
+   "Encouraging": "현재분사",
+   "To encourage": "to부정사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-p27",
+  "part": 5,
+  "module": "grammar",
+  "type": "participle",
+  "level": "adv",
+  "stem": "Any items left in the lockers after Friday will be removed and stored in the ____ lost-and-found area.",
+  "choices": [
+   "designate",
+   "designated",
+   "designating",
+   "designation"
+  ],
+  "answer": 1,
+  "clue": "분실물 구역은 '지정된' 곳 → 과거분사",
+  "explanation": "area는 지정되는 대상이라 수동 의미의 과거분사 designated예요.",
+  "ko": "금요일 이후 사물함에 남은 물건은 치워져 지정된 분실물 구역에 보관된다.",
+  "meanings": {
+   "designate": "동사원형",
+   "designated": "과거분사",
+   "designating": "현재분사",
+   "designation": "명사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-p28",
+  "part": 5,
+  "module": "grammar",
+  "type": "participle",
+  "level": "adv",
+  "stem": "____ the proposal carefully, the board members agreed that the project needed a larger budget.",
+  "choices": [
+   "Review",
+   "Reviewed",
+   "Having reviewed",
+   "To be reviewed"
+  ],
+  "answer": 2,
+  "clue": "주절보다 먼저 + 능동 → Having p.p.",
+  "explanation": "검토(먼저 한 일)를 이사들이 직접 한 것이라 완료 분사구문 Having reviewed예요.",
+  "ko": "제안서를 꼼꼼히 검토한 뒤 이사들은 프로젝트에 더 큰 예산이 필요하다는 데 동의했다.",
+  "meanings": {
+   "Review": "동사원형",
+   "Reviewed": "과거분사(수동)",
+   "Having reviewed": "완료 분사(능동)",
+   "To be reviewed": "수동 to부정사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-r21",
+  "part": 5,
+  "module": "grammar",
+  "type": "relative",
+  "level": "basic",
+  "stem": "The woman ____ is standing at the counter is our new receptionist.",
+  "choices": [
+   "who",
+   "which",
+   "whose",
+   "what"
+  ],
+  "answer": 0,
+  "clue": "사람 + 주어 자리 → who",
+  "explanation": "선행사가 사람(The woman)이고 빈칸 뒤에 주어가 없으니 who예요.",
+  "ko": "카운터에 서 있는 여자가 우리의 새 접수 담당자다.",
+  "meanings": {
+   "who": "사람(주격)",
+   "which": "사물",
+   "whose": "소유격",
+   "what": "선행사 포함"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-r22",
+  "part": 5,
+  "module": "grammar",
+  "type": "relative",
+  "level": "basic",
+  "stem": "This is the laptop ____ I bought for my business trip.",
+  "choices": [
+   "who",
+   "which",
+   "whose",
+   "where"
+  ],
+  "answer": 1,
+  "clue": "사물 + 목적어 자리 → which",
+  "explanation": "선행사가 사물(the laptop)이고 bought의 목적어가 없으니 which예요.",
+  "ko": "이게 내가 출장용으로 산 노트북이다.",
+  "meanings": {
+   "who": "사람",
+   "which": "사물",
+   "whose": "소유격",
+   "where": "장소"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-r23",
+  "part": 5,
+  "module": "grammar",
+  "type": "relative",
+  "level": "basic",
+  "stem": "We visited the factory ____ our products are made.",
+  "choices": [
+   "which",
+   "who",
+   "where",
+   "whose"
+  ],
+  "answer": 2,
+  "clue": "장소 + 완전한 문장 → where",
+  "explanation": "뒤 문장(our products are made)이 완전하고 선행사가 장소라 관계부사 where예요.",
+  "ko": "우리는 제품이 만들어지는 공장을 방문했다.",
+  "meanings": {
+   "which": "사물(불완전 문장)",
+   "who": "사람",
+   "where": "장소(완전 문장)",
+   "whose": "소유격"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-r24",
+  "part": 5,
+  "module": "grammar",
+  "type": "relative",
+  "level": "mid",
+  "stem": "The client ____ order was delayed has asked for a partial refund.",
+  "choices": [
+   "who",
+   "whose",
+   "which",
+   "whom"
+  ],
+  "answer": 1,
+  "clue": "뒤에 명사(order) + 소유 관계 → whose",
+  "explanation": "'그 고객의 주문'이라는 소유 관계라 whose예요.",
+  "ko": "주문이 지연된 고객이 일부 환불을 요청했다.",
+  "meanings": {
+   "who": "주격",
+   "whose": "소유격",
+   "which": "사물",
+   "whom": "목적격"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-r25",
+  "part": 5,
+  "module": "grammar",
+  "type": "relative",
+  "level": "mid",
+  "stem": "Please read the guidelines carefully, ____ were updated at the beginning of the month.",
+  "choices": [
+   "that",
+   "which",
+   "what",
+   "who"
+  ],
+  "answer": 1,
+  "clue": "쉼표 뒤 계속적 용법 → which",
+  "explanation": "쉼표 뒤(계속적 용법)에는 that을 쓸 수 없어요. 사물이라 which예요.",
+  "ko": "지침을 꼼꼼히 읽어 주세요. 그것은 이번 달 초에 갱신되었습니다.",
+  "meanings": {
+   "that": "that(쉼표 뒤 불가)",
+   "which": "which",
+   "what": "선행사 포함",
+   "who": "사람"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-r26",
+  "part": 5,
+  "module": "grammar",
+  "type": "relative",
+  "level": "mid",
+  "stem": "____ the customers want most is faster delivery at a reasonable price.",
+  "choices": [
+   "That",
+   "Which",
+   "What",
+   "Who"
+  ],
+  "answer": 2,
+  "clue": "선행사 없음 + 주어 자리 → what",
+  "explanation": "앞에 선행사가 없고 '~하는 것'이라는 뜻이라 what이에요.",
+  "ko": "고객들이 가장 원하는 것은 합리적인 가격의 더 빠른 배송이다.",
+  "meanings": {
+   "That": "that",
+   "Which": "which",
+   "What": "what(~하는 것)",
+   "Who": "who"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-r27",
+  "part": 5,
+  "module": "grammar",
+  "type": "relative",
+  "level": "adv",
+  "stem": "The consultant recommended several changes, most of ____ were adopted by the management team last quarter.",
+  "choices": [
+   "them",
+   "which",
+   "that",
+   "what"
+  ],
+  "answer": 1,
+  "clue": "most of + 관계대명사 → which",
+  "explanation": "접속사 없이 두 문장을 잇는 자리라 대명사 them은 안 되고 관계대명사 which예요.",
+  "ko": "컨설턴트는 몇 가지 변경을 권했고, 그중 대부분이 지난 분기 경영진에 의해 채택되었다.",
+  "meanings": {
+   "them": "대명사(접속 불가)",
+   "which": "관계대명사",
+   "that": "that(전치사 뒤 불가)",
+   "what": "what"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-r28",
+  "part": 5,
+  "module": "grammar",
+  "type": "relative",
+  "level": "adv",
+  "stem": "Ms. Ortiz will speak about the period during ____ the company expanded into three new international markets.",
+  "choices": [
+   "when",
+   "which",
+   "that",
+   "where"
+  ],
+  "answer": 1,
+  "clue": "전치사 + 관계대명사 → which",
+  "explanation": "전치사(during) 뒤에는 관계부사가 아니라 관계대명사 which가 와요.",
+  "ko": "오르티스 씨는 회사가 세 곳의 해외 신시장에 진출한 시기에 대해 이야기할 것이다.",
+  "meanings": {
+   "when": "관계부사",
+   "which": "관계대명사",
+   "that": "that(전치사 뒤 불가)",
+   "where": "장소"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-c21",
+  "part": 5,
+  "module": "grammar",
+  "type": "conj",
+  "level": "basic",
+  "stem": "The meeting was canceled ____ the manager was sick.",
+  "choices": [
+   "because",
+   "because of",
+   "due to",
+   "despite"
+  ],
+  "answer": 0,
+  "clue": "뒤에 주어+동사 → 접속사",
+  "explanation": "the manager was sick은 문장이라 접속사 because예요. because of·due to는 명사 앞에 써요.",
+  "ko": "관리자가 아파서 회의가 취소되었다.",
+  "meanings": {
+   "because": "접속사(때문에)",
+   "because of": "전치사(때문에)",
+   "due to": "전치사(때문에)",
+   "despite": "전치사(~에도)"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-c22",
+  "part": 5,
+  "module": "grammar",
+  "type": "conj",
+  "level": "mid",
+  "stem": "____ the heavy traffic, all of the guests arrived at the reception on time.",
+  "choices": [
+   "Although",
+   "Despite",
+   "Because",
+   "Unless"
+  ],
+  "answer": 1,
+  "clue": "뒤에 명사구 → 전치사",
+  "explanation": "the heavy traffic은 명사구라 전치사 Despite예요. Although는 문장 앞에 써요.",
+  "ko": "교통 체증에도 손님들은 모두 제시간에 연회에 도착했다.",
+  "meanings": {
+   "Although": "접속사(비록)",
+   "Despite": "전치사(~에도)",
+   "Because": "접속사(때문에)",
+   "Unless": "접속사(~하지 않으면)"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-n21",
+  "part": 5,
+  "module": "grammar",
+  "type": "pronoun",
+  "level": "basic",
+  "stem": "Mr. Davis asked ____ assistant to book a hotel room in Seoul.",
+  "choices": [
+   "he",
+   "his",
+   "him",
+   "himself"
+  ],
+  "answer": 1,
+  "clue": "명사(assistant) 앞 → 소유격",
+  "explanation": "명사 앞에는 소유격 his가 와요.",
+  "ko": "데이비스 씨는 비서에게 서울 호텔 방을 예약해 달라고 했다.",
+  "meanings": {
+   "he": "주격",
+   "his": "소유격",
+   "him": "목적격",
+   "himself": "재귀"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-n22",
+  "part": 5,
+  "module": "grammar",
+  "type": "pronoun",
+  "level": "basic",
+  "stem": "The supervisor thanked ____ for staying late to finish the project.",
+  "choices": [
+   "we",
+   "our",
+   "us",
+   "ours"
+  ],
+  "answer": 2,
+  "clue": "동사(thanked)의 목적어 → 목적격",
+  "explanation": "동사 뒤 목적어 자리에는 목적격 us예요.",
+  "ko": "관리자는 프로젝트를 끝내려고 늦게까지 남은 우리에게 고마워했다.",
+  "meanings": {
+   "we": "주격",
+   "our": "소유격",
+   "us": "목적격",
+   "ours": "소유대명사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-n23",
+  "part": 5,
+  "module": "grammar",
+  "type": "pronoun",
+  "level": "basic",
+  "stem": "Ms. Han prepared the entire sales presentation for the client by ____.",
+  "choices": [
+   "she",
+   "her",
+   "hers",
+   "herself"
+  ],
+  "answer": 3,
+  "clue": "by oneself → 혼자서",
+  "explanation": "by herself(혼자서)는 재귀대명사 관용 표현이에요.",
+  "ko": "한 씨는 발표 전체를 혼자 준비했다.",
+  "meanings": {
+   "she": "주격",
+   "her": "목적격·소유격",
+   "hers": "소유대명사",
+   "herself": "재귀"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-n24",
+  "part": 5,
+  "module": "grammar",
+  "type": "pronoun",
+  "level": "mid",
+  "stem": "According to the latest survey, our prices are lower than ____ of our main competitors.",
+  "choices": [
+   "that",
+   "those",
+   "these",
+   "them"
+  ],
+  "answer": 1,
+  "clue": "앞의 복수 명사(prices) 반복 → those",
+  "explanation": "비교 대상인 복수 명사 prices를 대신하는 말은 those예요.",
+  "ko": "우리 가격은 주요 경쟁사들의 가격보다 낮다.",
+  "meanings": {
+   "that": "단수 대신",
+   "those": "복수 대신",
+   "these": "이것들(가까운)",
+   "them": "목적격"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-n25",
+  "part": 5,
+  "module": "grammar",
+  "type": "pronoun",
+  "level": "mid",
+  "stem": "The two candidates had very different ideas, but ____ had strong management experience.",
+  "choices": [
+   "both",
+   "either",
+   "each other",
+   "every"
+  ],
+  "answer": 0,
+  "clue": "둘 다 + 복수 동사 → both",
+  "explanation": "두 후보 모두라는 뜻이고 동사 had와 어울리는 것은 both예요. every는 명사 없이 쓰지 못해요.",
+  "ko": "두 후보는 생각이 매우 달랐지만 둘 다 경영 경험이 풍부했다.",
+  "meanings": {
+   "both": "둘 다",
+   "either": "둘 중 하나",
+   "each other": "서로",
+   "every": "모든(명사 필요)"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-n26",
+  "part": 5,
+  "module": "grammar",
+  "type": "pronoun",
+  "level": "mid",
+  "stem": "If you have any questions about the schedule, please contact Ms. Wu or ____ in the events office.",
+  "choices": [
+   "I",
+   "me",
+   "my",
+   "mine"
+  ],
+  "answer": 1,
+  "clue": "전치사·동사의 목적어 자리 → 목적격",
+  "explanation": "contact의 목적어(Ms. Wu or ____)라 목적격 me예요.",
+  "ko": "일정에 관해 질문이 있으면 행사 사무실의 우 씨나 저에게 연락하세요.",
+  "meanings": {
+   "I": "주격",
+   "me": "목적격",
+   "my": "소유격",
+   "mine": "소유대명사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-n27",
+  "part": 5,
+  "module": "grammar",
+  "type": "pronoun",
+  "level": "adv",
+  "stem": "The marketing team presented two plans, but the board did not approve ____ because both exceeded the budget.",
+  "choices": [
+   "either",
+   "neither",
+   "each",
+   "all"
+  ],
+  "answer": 0,
+  "clue": "부정문 + 둘 다 아님 → not ~ either",
+  "explanation": "not ... either는 '둘 다 ~않다'예요. neither는 이미 부정이라 not과 같이 쓰지 않아요.",
+  "ko": "마케팅팀은 계획 두 개를 냈지만 둘 다 예산을 넘어서 이사회는 어느 것도 승인하지 않았다.",
+  "meanings": {
+   "either": "(부정문) 어느 쪽도",
+   "neither": "(이미 부정) 어느 쪽도 아닌",
+   "each": "각각",
+   "all": "모두(셋 이상)"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-n28",
+  "part": 5,
+  "module": "grammar",
+  "type": "pronoun",
+  "level": "adv",
+  "stem": "Employees who submit their expense reports late will have ____ reimbursements delayed until the following month.",
+  "choices": [
+   "they",
+   "their",
+   "them",
+   "theirs"
+  ],
+  "answer": 1,
+  "clue": "명사(reimbursements) 앞 → 소유격",
+  "explanation": "명사 앞에는 소유격 their가 와요.",
+  "ko": "경비 보고서를 늦게 낸 직원은 환급이 다음 달로 미뤄진다.",
+  "meanings": {
+   "they": "주격",
+   "their": "소유격",
+   "them": "목적격",
+   "theirs": "소유대명사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-m21",
+  "part": 5,
+  "module": "grammar",
+  "type": "compare",
+  "level": "basic",
+  "stem": "This year's sales were ____ than last year's.",
+  "choices": [
+   "high",
+   "higher",
+   "highest",
+   "highly"
+  ],
+  "answer": 1,
+  "clue": "than → 비교급",
+  "explanation": "than이 있으면 비교급이에요. high의 비교급은 higher예요.",
+  "ko": "올해 매출은 작년보다 높았다.",
+  "meanings": {
+   "high": "원급",
+   "higher": "비교급",
+   "highest": "최상급",
+   "highly": "부사(매우)"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-m22",
+  "part": 5,
+  "module": "grammar",
+  "type": "compare",
+  "level": "basic",
+  "stem": "This is the ____ restaurant in the downtown area.",
+  "choices": [
+   "popular",
+   "more popular",
+   "most popular",
+   "popularly"
+  ],
+  "answer": 2,
+  "clue": "the + 범위(in the downtown area) → 최상급",
+  "explanation": "범위 안에서 가장 ~한 것은 최상급 the most popular예요.",
+  "ko": "이곳은 시내에서 가장 인기 있는 식당이다.",
+  "meanings": {
+   "popular": "원급",
+   "more popular": "비교급",
+   "most popular": "최상급",
+   "popularly": "부사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-m23",
+  "part": 5,
+  "module": "grammar",
+  "type": "compare",
+  "level": "basic",
+  "stem": "The new printer works as ____ as the old one.",
+  "choices": [
+   "quick",
+   "quickly",
+   "quicker",
+   "quickest"
+  ],
+  "answer": 1,
+  "clue": "as ~ as + 동사(works) 꾸밈 → 부사 원급",
+  "explanation": "as ~ as 사이에는 원급이 오고, 동사 works를 꾸미니 부사 quickly예요.",
+  "ko": "새 프린터는 예전 것만큼 빠르게 작동한다.",
+  "meanings": {
+   "quick": "형용사",
+   "quickly": "부사",
+   "quicker": "비교급",
+   "quickest": "최상급"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-m24",
+  "part": 5,
+  "module": "grammar",
+  "type": "compare",
+  "level": "mid",
+  "stem": "The second hotel was ____ cheaper than the first one we checked.",
+  "choices": [
+   "very",
+   "much",
+   "more",
+   "most"
+  ],
+  "answer": 1,
+  "clue": "비교급 강조 → much",
+  "explanation": "비교급을 강조할 때는 much, far, even 등을 써요. very는 비교급을 꾸미지 못해요.",
+  "ko": "두 번째 호텔은 처음 확인한 곳보다 훨씬 쌌다.",
+  "meanings": {
+   "very": "매우(원급만)",
+   "much": "훨씬(비교급 강조)",
+   "more": "더",
+   "most": "가장"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-m25",
+  "part": 5,
+  "module": "grammar",
+  "type": "compare",
+  "level": "mid",
+  "stem": "The ____ you register for the conference, the more you will save on the fee.",
+  "choices": [
+   "early",
+   "earlier",
+   "earliest",
+   "earliness"
+  ],
+  "answer": 1,
+  "clue": "The 비교급, the 비교급",
+  "explanation": "'~할수록 더 ~하다'는 the + 비교급, the + 비교급이에요.",
+  "ko": "콘퍼런스에 일찍 등록할수록 참가비를 더 아낄 수 있다.",
+  "meanings": {
+   "early": "원급",
+   "earlier": "비교급",
+   "earliest": "최상급",
+   "earliness": "명사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-m26",
+  "part": 5,
+  "module": "grammar",
+  "type": "compare",
+  "level": "mid",
+  "stem": "Of all the candidates we interviewed, Ms. Lopez was the ____ qualified for the position.",
+  "choices": [
+   "more",
+   "most",
+   "much",
+   "very"
+  ],
+  "answer": 1,
+  "clue": "Of all ~ → 최상급",
+  "explanation": "여럿 중 가장 ~한 사람이라 the most qualified예요.",
+  "ko": "면접 본 모든 후보 중 로페즈 씨가 그 자리에 가장 적합했다.",
+  "meanings": {
+   "more": "더",
+   "most": "가장",
+   "much": "훨씬",
+   "very": "매우"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-m27",
+  "part": 5,
+  "module": "grammar",
+  "type": "compare",
+  "level": "adv",
+  "stem": "Although the new model costs slightly more, it uses ____ energy than any other refrigerator currently on the market.",
+  "choices": [
+   "little",
+   "less",
+   "least",
+   "fewer"
+  ],
+  "answer": 1,
+  "clue": "than + 셀 수 없는 명사(energy) → less",
+  "explanation": "energy는 셀 수 없어 fewer가 아니라 less예요.",
+  "ko": "새 모델은 조금 더 비싸지만 현재 시판 중인 다른 어떤 냉장고보다 에너지를 덜 쓴다.",
+  "meanings": {
+   "little": "적은(원급)",
+   "less": "더 적은(셀 수 없는)",
+   "least": "가장 적은",
+   "fewer": "더 적은(셀 수 있는)"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-m28",
+  "part": 5,
+  "module": "grammar",
+  "type": "compare",
+  "level": "adv",
+  "stem": "The revised plan is not as ____ as the original one, but it can be completed within the current budget.",
+  "choices": [
+   "ambition",
+   "ambitious",
+   "more ambitious",
+   "ambitiously"
+  ],
+  "answer": 1,
+  "clue": "be + as ~ as → 형용사 원급",
+  "explanation": "be동사의 보어 자리이고 as ~ as 사이라 형용사 원급 ambitious예요.",
+  "ko": "수정안은 원안만큼 야심 차지는 않지만 현재 예산 안에서 끝낼 수 있다.",
+  "meanings": {
+   "ambition": "명사",
+   "ambitious": "형용사 원급",
+   "more ambitious": "비교급",
+   "ambitiously": "부사"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-k21",
+  "part": 5,
+  "module": "grammar",
+  "type": "cond",
+  "level": "basic",
+  "stem": "If it ____ tomorrow, the outdoor event will be moved inside.",
+  "choices": [
+   "rain",
+   "rains",
+   "rained",
+   "will rain"
+  ],
+  "answer": 1,
+  "clue": "조건절(if) → 현재가 미래 대신",
+  "explanation": "실제로 일어날 수 있는 미래 조건은 if절에 현재 시제를 써요.",
+  "ko": "내일 비가 오면 야외 행사는 실내로 옮겨진다.",
+  "meanings": {
+   "rain": "동사원형",
+   "rains": "현재",
+   "rained": "과거",
+   "will rain": "미래"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-k22",
+  "part": 5,
+  "module": "grammar",
+  "type": "cond",
+  "level": "basic",
+  "stem": "If I ____ more time, I would join the company's volunteer program.",
+  "choices": [
+   "have",
+   "had",
+   "will have",
+   "has"
+  ],
+  "answer": 1,
+  "clue": "주절 would + 원형 → 가정법 과거",
+  "explanation": "지금 사실과 반대를 가정할 때는 if절에 과거형을 써요.",
+  "ko": "시간이 더 있다면 회사 봉사 프로그램에 참여할 텐데.",
+  "meanings": {
+   "have": "현재",
+   "had": "과거",
+   "will have": "미래",
+   "has": "3인칭 현재"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-k23",
+  "part": 5,
+  "module": "grammar",
+  "type": "cond",
+  "level": "basic",
+  "stem": "Please let us know if you ____ any problems with your order.",
+  "choices": [
+   "have",
+   "had",
+   "will have",
+   "having"
+  ],
+  "answer": 0,
+  "clue": "실제 조건 → 현재",
+  "explanation": "조건절(if)은 미래 일이라도 현재 시제를 써요. will have는 if절에 못 와요.",
+  "ko": "주문에 문제가 있으면 알려 주세요.",
+  "meanings": {
+   "have": "현재",
+   "had": "과거",
+   "will have": "미래",
+   "having": "-ing형"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-k24",
+  "part": 5,
+  "module": "grammar",
+  "type": "cond",
+  "level": "mid",
+  "stem": "If the shipment had arrived on time, we ____ the store last Saturday.",
+  "choices": [
+   "open",
+   "would open",
+   "would have opened",
+   "will open"
+  ],
+  "answer": 2,
+  "clue": "if + had p.p. → would have p.p.",
+  "explanation": "과거 사실과 반대 가정(가정법 과거완료)은 주절에 would have p.p.예요.",
+  "ko": "물건이 제때 왔더라면 우리는 지난 토요일에 가게를 열었을 것이다.",
+  "meanings": {
+   "open": "현재",
+   "would open": "가정법 과거",
+   "would have opened": "가정법 과거완료",
+   "will open": "미래"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-k25",
+  "part": 5,
+  "module": "grammar",
+  "type": "cond",
+  "level": "mid",
+  "stem": "____ you need further assistance, please call our customer service center.",
+  "choices": [
+   "Should",
+   "Would",
+   "Had",
+   "Were"
+  ],
+  "answer": 0,
+  "clue": "If you should need → Should you need",
+  "explanation": "if를 빼고 Should를 앞으로 보낸 도치예요. 공지·이메일에 자주 나와요.",
+  "ko": "도움이 더 필요하시면 고객센터로 전화해 주세요.",
+  "meanings": {
+   "Should": "Should 도치",
+   "Would": "Would",
+   "Had": "Had 도치(과거완료)",
+   "Were": "Were 도치(가정법 과거)"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-k26",
+  "part": 5,
+  "module": "grammar",
+  "type": "cond",
+  "level": "mid",
+  "stem": "Not only ____ the project on time, but she also stayed under budget.",
+  "choices": [
+   "she finished",
+   "did she finish",
+   "she has finished",
+   "finishing"
+  ],
+  "answer": 1,
+  "clue": "Not only가 문장 앞 → 조동사 도치",
+  "explanation": "부정어(Not only)가 문장 맨 앞에 오면 조동사+주어 순서로 도치돼요.",
+  "ko": "그녀는 프로젝트를 제때 끝냈을 뿐 아니라 예산도 넘지 않았다.",
+  "meanings": {
+   "she finished": "도치 안 함",
+   "did she finish": "도치",
+   "she has finished": "도치 안 한 현재완료",
+   "finishing": "-ing형"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-k27",
+  "part": 5,
+  "module": "grammar",
+  "type": "cond",
+  "level": "adv",
+  "stem": "____ the board approved the expansion plan earlier, the company would already be operating in three new cities.",
+  "choices": [
+   "If",
+   "Had",
+   "Were",
+   "Should"
+  ],
+  "answer": 1,
+  "clue": "If the board had approved → Had the board approved",
+  "explanation": "if를 빼고 Had를 앞으로 보낸 도치예요. 주절 would be는 지금 결과(혼합 가정)예요.",
+  "ko": "이사회가 확장 계획을 더 일찍 승인했다면 회사는 이미 세 도시에서 영업하고 있을 것이다.",
+  "meanings": {
+   "If": "If(뒤에 had 필요)",
+   "Had": "Had 도치",
+   "Were": "Were 도치",
+   "Should": "Should 도치"
+  },
+  "v7": true
+ },
+ {
+  "id": "g-k28",
+  "part": 5,
+  "module": "grammar",
+  "type": "cond",
+  "level": "adv",
+  "stem": "Rarely ____ a new employee receive such positive feedback from clients in the first month.",
+  "choices": [
+   "does",
+   "do",
+   "has",
+   "is"
+  ],
+  "answer": 0,
+  "clue": "Rarely가 문장 앞 → 조동사 도치, 주어 단수 + 동사원형",
+  "explanation": "부정어 Rarely가 앞에 와서 도치되고, 뒤에 receive(원형)와 단수 주어가 있으니 does예요.",
+  "ko": "신입 직원이 첫 달에 고객에게 이렇게 좋은 평가를 받는 일은 드물다.",
+  "meanings": {
+   "does": "does",
+   "do": "do(복수)",
+   "has": "has(뒤에 p.p. 필요)",
+   "is": "is(뒤에 -ing·p.p. 필요)"
+  },
+  "v7": true
  }
 ]

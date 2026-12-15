@@ -3601,5 +3601,821 @@
    "consisted": "구성된(수동태 불가)"
   },
   "test": true
+ },
+ {
+  "id": "v-f71",
+  "part": 5,
+  "type": "form",
+  "level": "basic",
+  "stem": "The hotel staff were very ____ to all of the guests during the event.",
+  "choices": [
+   "help",
+   "helpful",
+   "helpfully",
+   "helped"
+  ],
+  "answer": 1,
+  "clue": "be동사 보어 + very 뒤 → 형용사",
+  "explanation": "were의 보어 자리이고 very가 꾸미니 형용사 helpful이에요.",
+  "ko": "호텔 직원들은 행사 내내 모든 손님에게 매우 친절했다.",
+  "meanings": {
+   "help": "돕다·도움(동·명)",
+   "helpful": "도움이 되는(형)",
+   "helpfully": "도움이 되게(부)",
+   "helped": "도왔다(과거)"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-f72",
+  "part": 5,
+  "type": "form",
+  "level": "basic",
+  "stem": "Please make a ____ before visiting the clinic on weekends.",
+  "choices": [
+   "reserve",
+   "reservation",
+   "reserved",
+   "reserving"
+  ],
+  "answer": 1,
+  "clue": "관사 a + 빈칸 → 명사",
+  "explanation": "a 뒤에 명사가 와야 해요. make a reservation(예약하다)은 자주 나오는 표현이에요.",
+  "ko": "주말에 병원에 오시기 전에 예약을 해 주세요.",
+  "meanings": {
+   "reserve": "예약하다(동)",
+   "reservation": "예약(명)",
+   "reserved": "예약된(형)",
+   "reserving": "예약하는(-ing)"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-f73",
+  "part": 5,
+  "type": "form",
+  "level": "mid",
+  "stem": "The new marketing campaign was ____ successful in attracting younger customers.",
+  "choices": [
+   "remark",
+   "remarkable",
+   "remarkably",
+   "remarked"
+  ],
+  "answer": 2,
+  "clue": "형용사(successful) 앞 → 부사",
+  "explanation": "형용사를 꾸미는 자리는 부사 remarkably예요.",
+  "ko": "새 마케팅 캠페인은 젊은 고객을 끄는 데 매우 성공적이었다.",
+  "meanings": {
+   "remark": "언급(명)·언급하다",
+   "remarkable": "놀라운(형)",
+   "remarkably": "놀랍게(부)",
+   "remarked": "언급했다(과거)"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-f74",
+  "part": 5,
+  "type": "form",
+  "level": "mid",
+  "stem": "Ms. Ortiz was promoted because of her strong ____ to the company's success.",
+  "choices": [
+   "contribute",
+   "contribution",
+   "contributed",
+   "contributor"
+  ],
+  "answer": 1,
+  "clue": "소유격+형용사 뒤 → 명사, '기여'",
+  "explanation": "her strong 뒤에는 명사가 오고, 뜻상 사람(contributor)이 아니라 '기여'(contribution)예요.",
+  "ko": "오르티스 씨는 회사 성공에 크게 기여해 승진했다.",
+  "meanings": {
+   "contribute": "기여하다(동)",
+   "contribution": "기여(명)",
+   "contributed": "기여했다(과거)",
+   "contributor": "기여자(사람)"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-f75",
+  "part": 5,
+  "type": "form",
+  "level": "adv",
+  "stem": "Due to an ____ high volume of orders, some deliveries may arrive a few days later than scheduled.",
+  "choices": [
+   "exception",
+   "exceptional",
+   "exceptionally",
+   "except"
+  ],
+  "answer": 2,
+  "clue": "형용사(high) 앞 → 부사",
+  "explanation": "high를 꾸미는 부사 exceptionally(유난히)예요.",
+  "ko": "주문이 유난히 많아 일부 배송이 예정보다 며칠 늦을 수 있습니다.",
+  "meanings": {
+   "exception": "예외(명)",
+   "exceptional": "예외적인(형)",
+   "exceptionally": "유난히(부)",
+   "except": "~을 제외하고(전)"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-f76",
+  "part": 5,
+  "type": "form",
+  "level": "adv",
+  "stem": "All employees must complete the online training course to maintain their ____ to access the client database.",
+  "choices": [
+   "authorize",
+   "authorization",
+   "authorized",
+   "authorizing"
+  ],
+  "answer": 1,
+  "clue": "소유격(their) 뒤 → 명사",
+  "explanation": "their 뒤는 명사 자리예요. 데이터베이스 접근 '권한'이라 authorization이에요.",
+  "ko": "모든 직원은 고객 데이터베이스 접근 권한을 유지하려면 온라인 교육을 이수해야 한다.",
+  "meanings": {
+   "authorize": "권한을 주다(동)",
+   "authorization": "권한(명)",
+   "authorized": "권한을 받은(형)",
+   "authorizing": "권한을 주는(-ing)"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c71",
+  "part": 5,
+  "type": "colloc",
+  "level": "basic",
+  "stem": "Please ____ attention to the safety instructions before using the equipment.",
+  "choices": [
+   "make",
+   "pay",
+   "take",
+   "give"
+  ],
+  "answer": 1,
+  "clue": "pay attention to(~에 주의하다)",
+  "explanation": "attention과 짝을 이루는 동사는 pay예요.",
+  "ko": "장비를 쓰기 전에 안전 수칙에 주의를 기울여 주세요.",
+  "meanings": {
+   "make": "만들다",
+   "pay": "지불하다·(주의를) 기울이다",
+   "take": "가지다",
+   "give": "주다"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c72",
+  "part": 5,
+  "type": "colloc",
+  "level": "basic",
+  "stem": "The manager will ____ a decision about the new office after the meeting.",
+  "choices": [
+   "do",
+   "make",
+   "take",
+   "have"
+  ],
+  "answer": 1,
+  "clue": "make a decision(결정하다)",
+  "explanation": "decision과 짝을 이루는 동사는 make예요.",
+  "ko": "관리자는 회의 후에 새 사무실에 대해 결정할 것이다.",
+  "meanings": {
+   "do": "하다",
+   "make": "(결정을) 내리다",
+   "take": "가지다",
+   "have": "가지다"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c73",
+  "part": 5,
+  "type": "colloc",
+  "level": "basic",
+  "stem": "Our store offers a full ____ on all items returned within 30 days.",
+  "choices": [
+   "return",
+   "refund",
+   "receipt",
+   "reward"
+  ],
+  "answer": 1,
+  "clue": "full refund(전액 환불)",
+  "explanation": "30일 안에 반품한 물건은 '전액 환불'이 자연스러워요.",
+  "ko": "저희 가게는 30일 안에 반품한 모든 상품을 전액 환불해 드립니다.",
+  "meanings": {
+   "return": "반품",
+   "refund": "환불",
+   "receipt": "영수증",
+   "reward": "보상"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c74",
+  "part": 5,
+  "type": "colloc",
+  "level": "basic",
+  "stem": "Customers can ____ their questions to the help desk by e-mail.",
+  "choices": [
+   "direct",
+   "say",
+   "tell",
+   "speak"
+  ],
+  "answer": 0,
+  "clue": "direct A to B(A를 B로 보내다)",
+  "explanation": "질문을 어디로 '보내다'는 direct ~ to예요. say·tell·speak은 이 구조로 못 써요.",
+  "ko": "고객은 질문을 이메일로 고객 지원 센터에 보낼 수 있다.",
+  "meanings": {
+   "direct": "보내다·향하게 하다",
+   "say": "말하다",
+   "tell": "알려 주다",
+   "speak": "말하다(자동사)"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c75",
+  "part": 5,
+  "type": "colloc",
+  "level": "mid",
+  "stem": "The company has decided to ____ its operations to three more countries next year.",
+  "choices": [
+   "expand",
+   "extend",
+   "increase",
+   "grow"
+  ],
+  "answer": 0,
+  "clue": "expand operations to(사업을 ~로 확장하다)",
+  "explanation": "사업 범위를 넓히는 것은 expand예요. extend는 기간·손을 뻗는 데 더 자주 써요.",
+  "ko": "회사는 내년에 세 나라로 사업을 더 확장하기로 했다.",
+  "meanings": {
+   "expand": "확장하다",
+   "extend": "연장하다",
+   "increase": "증가시키다",
+   "grow": "자라다"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c76",
+  "part": 5,
+  "type": "colloc",
+  "level": "mid",
+  "stem": "Ms. Wong was asked to ____ the meeting while the director was on vacation.",
+  "choices": [
+   "lead",
+   "chair",
+   "sit",
+   "seat"
+  ],
+  "answer": 1,
+  "clue": "chair a meeting(회의를 주재하다)",
+  "explanation": "회의를 '주재하다'는 chair예요. lead도 '이끌다'지만 회의와는 chair가 더 정확한 짝이에요.",
+  "ko": "웡 씨는 이사가 휴가인 동안 회의를 주재해 달라는 요청을 받았다.",
+  "meanings": {
+   "lead": "이끌다",
+   "chair": "주재하다",
+   "sit": "앉다",
+   "seat": "앉히다"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c77",
+  "part": 5,
+  "type": "colloc",
+  "level": "mid",
+  "stem": "The hotel received several ____ reviews from guests who stayed during the festival.",
+  "choices": [
+   "favorable",
+   "favorite",
+   "favored",
+   "favoring"
+  ],
+  "answer": 0,
+  "clue": "favorable reviews(호의적인 평가)",
+  "explanation": "평가가 '호의적인'은 favorable이에요. favorite는 '가장 좋아하는'이에요.",
+  "ko": "호텔은 축제 기간에 묵은 손님들에게서 좋은 평가를 여럿 받았다.",
+  "meanings": {
+   "favorable": "호의적인",
+   "favorite": "가장 좋아하는",
+   "favored": "선호되는",
+   "favoring": "편드는"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c78",
+  "part": 5,
+  "type": "colloc",
+  "level": "mid",
+  "stem": "To ____ costs, the factory switched to a more energy-efficient lighting system.",
+  "choices": [
+   "reduce",
+   "decline",
+   "fall",
+   "rise"
+  ],
+  "answer": 0,
+  "clue": "reduce costs(비용을 줄이다)",
+  "explanation": "목적어(costs)를 줄이는 타동사는 reduce예요. decline·fall·rise는 목적어를 못 받는 자동사예요.",
+  "ko": "비용을 줄이려고 공장은 더 에너지 효율적인 조명으로 바꿨다.",
+  "meanings": {
+   "reduce": "줄이다(타)",
+   "decline": "감소하다(자)",
+   "fall": "떨어지다(자)",
+   "rise": "오르다(자)"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c79",
+  "part": 5,
+  "type": "colloc",
+  "level": "adv",
+  "stem": "The two firms reached a ____ agreement to share research facilities for the next five years.",
+  "choices": [
+   "mutual",
+   "common",
+   "shared",
+   "joint"
+  ],
+  "answer": 0,
+  "clue": "mutual agreement(상호 합의)",
+  "explanation": "양쪽이 서로 동의한 합의는 mutual agreement가 굳어진 표현이에요.",
+  "ko": "두 회사는 향후 5년간 연구 시설을 함께 쓰기로 상호 합의했다.",
+  "meanings": {
+   "mutual": "상호의",
+   "common": "공통의",
+   "shared": "공유된",
+   "joint": "공동의"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c80",
+  "part": 5,
+  "type": "colloc",
+  "level": "adv",
+  "stem": "Applicants must ____ the minimum requirements listed in the job posting in order to be considered for an interview.",
+  "choices": [
+   "meet",
+   "reach",
+   "achieve",
+   "arrive"
+  ],
+  "answer": 0,
+  "clue": "meet requirements(요건을 충족하다)",
+  "explanation": "requirements와 짝을 이루는 동사는 meet예요.",
+  "ko": "지원자는 면접 대상이 되려면 채용 공고에 적힌 최소 요건을 충족해야 한다.",
+  "meanings": {
+   "meet": "충족하다",
+   "reach": "도달하다",
+   "achieve": "성취하다",
+   "arrive": "도착하다"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c81",
+  "part": 5,
+  "type": "colloc",
+  "level": "adv",
+  "stem": "The board voted to put ____ the final decision until more detailed financial data becomes available next quarter.",
+  "choices": [
+   "off",
+   "out",
+   "up",
+   "away"
+  ],
+  "answer": 0,
+  "clue": "put off(미루다)",
+  "explanation": "put off = postpone(미루다). put out(끄다), put up(세우다·게시하다), put away(치우다)와 구별해요.",
+  "ko": "이사회는 다음 분기에 더 자세한 재무 자료가 나올 때까지 최종 결정을 미루기로 의결했다.",
+  "meanings": {
+   "off": "(put off) 미루다",
+   "out": "(put out) 끄다",
+   "up": "(put up) 세우다",
+   "away": "(put away) 치우다"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c82",
+  "part": 5,
+  "type": "colloc",
+  "level": "adv",
+  "stem": "Visitors are kindly asked to ____ from using flash photography inside the museum's main gallery.",
+  "choices": [
+   "refrain",
+   "avoid",
+   "prevent",
+   "stop"
+  ],
+  "answer": 0,
+  "clue": "refrain from + -ing(삼가다)",
+  "explanation": "from과 짝을 이루어 '삼가다'는 refrain이에요. avoid·stop은 from 없이 -ing를 받아요.",
+  "ko": "방문객은 박물관 본관 안에서 플래시 촬영을 삼가 주시기 바랍니다.",
+  "meanings": {
+   "refrain": "삼가다(from과 함께)",
+   "avoid": "피하다(from 없이)",
+   "prevent": "막다(목적어 필요)",
+   "stop": "멈추다(from 없이)"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-c83",
+  "part": 5,
+  "type": "colloc",
+  "level": "adv",
+  "stem": "Thanks to the new software, the accounting department can now ____ invoices much more efficiently than before.",
+  "choices": [
+   "process",
+   "proceed",
+   "progress",
+   "produce"
+  ],
+  "answer": 0,
+  "clue": "process invoices(청구서를 처리하다)",
+  "explanation": "서류·주문을 '처리하다'는 process예요. proceed(진행하다)는 자동사라 목적어를 못 받아요.",
+  "ko": "새 소프트웨어 덕분에 회계부는 이제 전보다 훨씬 효율적으로 청구서를 처리할 수 있다.",
+  "meanings": {
+   "process": "처리하다",
+   "proceed": "진행하다(자)",
+   "progress": "진전하다(자)",
+   "produce": "생산하다"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x71",
+  "part": 5,
+  "type": "confuse",
+  "level": "basic",
+  "stem": "Can you ____ me your pen for a minute?",
+  "choices": [
+   "borrow",
+   "lend",
+   "rent",
+   "owe"
+  ],
+  "answer": 1,
+  "clue": "빌려주다 → lend",
+  "explanation": "내가 남에게 '빌려주다'는 lend, 남에게서 '빌리다'는 borrow예요.",
+  "ko": "잠깐 펜 좀 빌려줄래요?",
+  "meanings": {
+   "borrow": "빌리다",
+   "lend": "빌려주다",
+   "rent": "임대하다",
+   "owe": "빚지다"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x72",
+  "part": 5,
+  "type": "confuse",
+  "level": "basic",
+  "stem": "The new employee will ____ the company's safety rules during training.",
+  "choices": [
+   "learn",
+   "teach",
+   "inform",
+   "show"
+  ],
+  "answer": 0,
+  "clue": "교육 중에 규칙을 배우다 → learn",
+  "explanation": "직원이 규칙을 '배우다'는 learn이에요. teach는 '가르치다'예요.",
+  "ko": "신입 직원은 교육 중에 회사 안전 규칙을 배울 것이다.",
+  "meanings": {
+   "learn": "배우다",
+   "teach": "가르치다",
+   "inform": "알리다(사람 목적어)",
+   "show": "보여 주다"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x73",
+  "part": 5,
+  "type": "confuse",
+  "level": "basic",
+  "stem": "Our office is ____ the bank, on the other side of the street.",
+  "choices": [
+   "across from",
+   "next to",
+   "between",
+   "along"
+  ],
+  "answer": 0,
+  "clue": "길 건너편 → across from",
+  "explanation": "on the other side of the street(길 반대편)와 맞는 것은 across from이에요.",
+  "ko": "우리 사무실은 은행 맞은편, 길 건너에 있다.",
+  "meanings": {
+   "across from": "맞은편에",
+   "next to": "옆에",
+   "between": "사이에(and 필요)",
+   "along": "~을 따라"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x74",
+  "part": 5,
+  "type": "confuse",
+  "level": "mid",
+  "stem": "Please ____ the attached file carefully before you sign the new contract.",
+  "choices": [
+   "review",
+   "revise",
+   "reveal",
+   "remind"
+  ],
+  "answer": 0,
+  "clue": "검토하다 → review",
+  "explanation": "서명 전에 '검토하다'는 review예요. revise는 '수정하다'예요.",
+  "ko": "계약서에 서명하기 전에 첨부 파일을 검토해 주세요.",
+  "meanings": {
+   "review": "검토하다",
+   "revise": "수정하다",
+   "reveal": "드러내다",
+   "remind": "상기시키다"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x75",
+  "part": 5,
+  "type": "confuse",
+  "level": "mid",
+  "stem": "The heavy rain had a serious ____ on the outdoor concert's attendance.",
+  "choices": [
+   "affect",
+   "effect",
+   "effort",
+   "affection"
+  ],
+  "answer": 1,
+  "clue": "관사+형용사 뒤 명사 '영향' → effect",
+  "explanation": "have an effect on(~에 영향을 주다)의 명사 effect예요. affect는 동사예요.",
+  "ko": "폭우는 야외 콘서트 관객 수에 큰 영향을 주었다.",
+  "meanings": {
+   "affect": "영향을 주다(동)",
+   "effect": "영향(명)",
+   "effort": "노력",
+   "affection": "애정"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x76",
+  "part": 5,
+  "type": "confuse",
+  "level": "mid",
+  "stem": "The factory's output rose ____ after the new machines were installed.",
+  "choices": [
+   "consistent",
+   "considerably",
+   "considerate",
+   "considerable"
+  ],
+  "answer": 1,
+  "clue": "동사(rose) 뒤 → 부사, '상당히'",
+  "explanation": "동사를 꾸미는 부사이고 '상당히'라는 뜻은 considerably예요. considerate는 '사려 깊은'이에요.",
+  "ko": "새 기계를 들인 뒤 공장 생산량이 상당히 늘었다.",
+  "meanings": {
+   "consistent": "일관된",
+   "considerably": "상당히(부)",
+   "considerate": "사려 깊은",
+   "considerable": "상당한(형)"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x77",
+  "part": 5,
+  "type": "confuse",
+  "level": "mid",
+  "stem": "Mr. Kim will ____ the new interns to the other members of the department.",
+  "choices": [
+   "introduce",
+   "induce",
+   "produce",
+   "reduce"
+  ],
+  "answer": 0,
+  "clue": "사람을 소개하다 → introduce A to B",
+  "explanation": "introduce A to B(A를 B에게 소개하다)예요.",
+  "ko": "김 씨가 신입 인턴들을 부서의 다른 직원들에게 소개할 것이다.",
+  "meanings": {
+   "introduce": "소개하다",
+   "induce": "유도하다",
+   "produce": "생산하다",
+   "reduce": "줄이다"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x78",
+  "part": 5,
+  "type": "confuse",
+  "level": "mid",
+  "stem": "The store is open every day ____ national holidays, when it closes early.",
+  "choices": [
+   "except",
+   "expect",
+   "accept",
+   "excess"
+  ],
+  "answer": 0,
+  "clue": "~을 제외하고 → except",
+  "explanation": "'공휴일을 제외하고'라는 뜻이라 except예요. expect(기대하다), accept(받아들이다)와 헷갈리기 쉬워요.",
+  "ko": "그 가게는 일찍 닫는 공휴일을 제외하고 매일 문을 연다.",
+  "meanings": {
+   "except": "~을 제외하고",
+   "expect": "기대하다",
+   "accept": "받아들이다",
+   "excess": "초과"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x79",
+  "part": 5,
+  "type": "confuse",
+  "level": "mid",
+  "stem": "All visitors must show a valid photo ID ____ entering the laboratory.",
+  "choices": [
+   "before",
+   "ago",
+   "previous",
+   "prior"
+  ],
+  "answer": 0,
+  "clue": "-ing 앞 접속사·전치사 → before",
+  "explanation": "entering 앞에서 '~하기 전에'는 before예요. prior는 prior to가 되어야 해요.",
+  "ko": "모든 방문객은 실험실에 들어가기 전에 유효한 사진 신분증을 보여 줘야 한다.",
+  "meanings": {
+   "before": "~ 전에",
+   "ago": "~ 전(숫자 뒤)",
+   "previous": "이전의(형)",
+   "prior": "이전의(to 필요)"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x80",
+  "part": 5,
+  "type": "confuse",
+  "level": "adv",
+  "stem": "Ms. Patel was praised for her ____ handling of the difficult negotiations with the supplier.",
+  "choices": [
+   "sensible",
+   "sensitive",
+   "sensory",
+   "sensational"
+  ],
+  "answer": 1,
+  "clue": "민감한 사안을 섬세하게 → sensitive",
+  "explanation": "까다로운 협상을 '섬세하게' 다룬 것이라 sensitive예요. sensible은 '분별 있는'이에요.",
+  "ko": "파텔 씨는 공급업체와의 어려운 협상을 섬세하게 다뤄 칭찬받았다.",
+  "meanings": {
+   "sensible": "분별 있는",
+   "sensitive": "섬세한·민감한",
+   "sensory": "감각의",
+   "sensational": "선풍적인"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x81",
+  "part": 5,
+  "type": "confuse",
+  "level": "adv",
+  "stem": "The museum's new exhibit is expected to attract a ____ number of visitors from overseas this summer.",
+  "choices": [
+   "considerable",
+   "considerate",
+   "considering",
+   "considered"
+  ],
+  "answer": 0,
+  "clue": "상당한 수 → considerable",
+  "explanation": "a considerable number of(상당한 수의)예요. considerate는 '배려하는'이에요.",
+  "ko": "박물관의 새 전시는 올여름 해외 방문객을 상당수 끌어들일 것으로 예상된다.",
+  "meanings": {
+   "considerable": "상당한",
+   "considerate": "배려하는",
+   "considering": "~을 고려하면",
+   "considered": "고려된"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x82",
+  "part": 5,
+  "type": "confuse",
+  "level": "adv",
+  "stem": "Employees who wish to take more than five days off must obtain ____ approval from their department head.",
+  "choices": [
+   "prior",
+   "previous",
+   "former",
+   "preceding"
+  ],
+  "answer": 0,
+  "clue": "사전 승인 → prior approval",
+  "explanation": "prior approval(사전 승인)이 굳어진 표현이에요. former는 '전임의·예전의'예요.",
+  "ko": "5일 넘게 휴가를 쓰려는 직원은 부서장의 사전 승인을 받아야 한다.",
+  "meanings": {
+   "prior": "사전의",
+   "previous": "이전의",
+   "former": "예전의·전임의",
+   "preceding": "앞선"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x83",
+  "part": 5,
+  "type": "confuse",
+  "level": "adv",
+  "stem": "The engineers carried out a ____ inspection of the bridge before reopening it to traffic.",
+  "choices": [
+   "through",
+   "thorough",
+   "throughout",
+   "though"
+  ],
+  "answer": 1,
+  "clue": "철저한 점검 → thorough",
+  "explanation": "명사 inspection을 꾸미는 형용사 thorough(철저한)예요. through와 철자가 비슷한 함정이에요.",
+  "ko": "기술자들은 다리를 다시 개통하기 전에 철저한 점검을 했다.",
+  "meanings": {
+   "through": "~을 통해",
+   "thorough": "철저한",
+   "throughout": "~ 내내",
+   "though": "~이지만"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x84",
+  "part": 5,
+  "type": "confuse",
+  "level": "adv",
+  "stem": "The CEO's speech was ____ by the employees, many of whom stood up and applauded at the end.",
+  "choices": [
+   "well received",
+   "well known",
+   "well paid",
+   "well done"
+  ],
+  "answer": 0,
+  "clue": "잘 받아들여지다 → well received",
+  "explanation": "뒤에 사람들이 일어나 박수를 쳤다는 내용이 있으니 '호평받은'(well received)이 맞아요.",
+  "ko": "CEO의 연설은 직원들에게 호평받았고, 많은 직원이 끝나고 일어서서 박수를 쳤다.",
+  "meanings": {
+   "well received": "호평받은",
+   "well known": "잘 알려진",
+   "well paid": "보수가 좋은",
+   "well done": "잘 익은·잘한"
+  },
+  "v7": true
+ },
+ {
+  "id": "v-x85",
+  "part": 5,
+  "type": "confuse",
+  "level": "adv",
+  "stem": "According to the policy, the company will ____ employees for any travel expenses related to client visits.",
+  "choices": [
+   "reimburse",
+   "refund",
+   "charge",
+   "return"
+  ],
+  "answer": 0,
+  "clue": "사람에게 비용을 돌려주다 → reimburse A for B",
+  "explanation": "reimburse A for B(A에게 B 비용을 상환하다)가 맞는 구조예요. refund는 물건값 환불에 주로 써요.",
+  "ko": "정책에 따르면 회사는 고객 방문과 관련된 출장비를 직원에게 상환한다.",
+  "meanings": {
+   "reimburse": "(비용을) 상환하다",
+   "refund": "환불하다",
+   "charge": "청구하다",
+   "return": "돌려주다"
+  },
+  "v7": true
  }
 ]
