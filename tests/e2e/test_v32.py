@@ -22,7 +22,7 @@ async def main():
         await pg.click("[data-tab=quiz]")
         await pg.click("[data-qtab=part6]")
         qv = await pg.inner_text("#view")
-        c("장문 빈칸" in qv and "지문 0/12" in qv, "문제 탭: 장문 빈칸 카드")
+        c("장문 빈칸" in qv and "지문 0/18" in qv, "문제 탭: 장문 빈칸 카드")
         await pg.click("[data-vq=p6]")
         await pg.wait_for_selector(".p6-passage")
         c("장문 빈칸" in await pg.inner_text("header"), "제목 '장문 빈칸'")

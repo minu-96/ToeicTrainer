@@ -167,6 +167,90 @@
     "p6-s12-3",
     "p6-s12-4"
    ]
+  },
+  {
+   "id": "s13",
+   "level": "basic",
+   "kind": "공지",
+   "title": "Elevator maintenance",
+   "passage": "Attention, residents:\nThe elevators in Building B will be {1} for maintenance on Saturday, May 10, from 9 A.M. to 1 P.M. During this time, please use the stairs. {2}. We understand that this may be difficult for some residents. If you need help carrying heavy items, please {3} the building office by Friday. We thank you for your {4}.\nBuilding Management",
+   "ko": "입주민 여러분께: B동 엘리베이터는 5월 10일 토요일 오전 9시부터 오후 1시까지 점검으로 운행을 중단합니다. 이 시간에는 계단을 이용해 주세요. A동 엘리베이터는 평소대로 운행합니다. 일부 입주민께는 불편할 수 있다는 점을 압니다. 무거운 짐을 옮길 도움이 필요하면 금요일까지 관리사무소에 연락해 주세요. 협조에 감사드립니다.",
+   "questions": [
+    "p6-s13-1",
+    "p6-s13-2",
+    "p6-s13-3",
+    "p6-s13-4"
+   ]
+  },
+  {
+   "id": "s14",
+   "level": "basic",
+   "kind": "이메일",
+   "title": "Welcome to the gym",
+   "passage": "Dear Ms. Patel,\nWelcome to Fit Zone! Your membership is now {1}. You can use the gym any day from 6 A.M. to 10 P.M. {2}, members can join group classes such as yoga and cycling for free. To reserve a spot in a class, please use our mobile app. {3}. If you have any questions, our staff will be {4} to help you at the front desk.\nThe Fit Zone Team",
+   "ko": "파텔 씨께, 핏존에 오신 걸 환영합니다! 회원권이 이제 활성화되었습니다. 매일 오전 6시부터 오후 10시까지 체육관을 이용하실 수 있습니다. 또한 회원은 요가와 사이클 같은 그룹 수업에 무료로 참여할 수 있습니다. 수업 자리를 예약하려면 모바일 앱을 이용해 주세요. 인기 있는 수업은 빨리 마감되니 일찍 예약하세요. 질문이 있으면 프런트 직원이 기꺼이 도와드립니다.",
+   "questions": [
+    "p6-s14-1",
+    "p6-s14-2",
+    "p6-s14-3",
+    "p6-s14-4"
+   ]
+  },
+  {
+   "id": "s15",
+   "level": "mid",
+   "kind": "기사",
+   "title": "New bike-sharing program",
+   "passage": "Starting next month, residents of Westfield will be able to rent bicycles from 30 stations across the city. The program, which is {1} by the city and a local bank, aims to reduce traffic in the downtown area. Users can rent a bike for $2 per hour by scanning a code with their phones. {2}. City officials expect the program to be popular {3} students and office workers. If it succeeds, the number of stations {4} to 60 by the end of next year.",
+   "ko": "다음 달부터 웨스트필드 주민들은 시내 30개 정류소에서 자전거를 빌릴 수 있다. 시와 지역 은행이 함께 자금을 대는 이 프로그램은 시내 교통량을 줄이는 것이 목표다. 이용자는 휴대폰으로 코드를 스캔해 시간당 2달러에 자전거를 빌릴 수 있다. 월 이용권도 20달러에 판매된다. 시 관계자들은 학생과 직장인에게 인기가 있을 것으로 기대한다. 성공하면 정류소는 내년 말까지 60개로 늘어난다.",
+   "questions": [
+    "p6-s15-1",
+    "p6-s15-2",
+    "p6-s15-3",
+    "p6-s15-4"
+   ]
+  },
+  {
+   "id": "s16",
+   "level": "mid",
+   "kind": "메모",
+   "title": "Office supply orders",
+   "passage": "To: All Department Heads\nFrom: Purchasing\nAs part of our effort to cut costs, we are changing the way office supplies are ordered. {1} now, each department ordered its own supplies. From now on, all orders must go through the purchasing team. Please send your requests by the 15th of each month. {2}. This system will allow us to buy in bulk and receive better prices. We appreciate your {3} with this change. Questions can be {4} to Ken Ito at extension 305.",
+   "ko": "수신: 모든 부서장 / 발신: 구매팀. 비용 절감 노력의 하나로 사무용품 주문 방식을 바꿉니다. 지금까지는 부서마다 각자 주문했습니다. 앞으로는 모든 주문을 구매팀을 통해 해야 합니다. 요청은 매달 15일까지 보내 주세요. 15일 이후 받은 요청은 다음 달 주문에 포함됩니다. 이 방식으로 대량 구매해 더 좋은 가격을 받을 수 있습니다. 변경에 양해해 주셔서 감사합니다. 질문은 내선 305번 켄 이토에게 해 주세요.",
+   "questions": [
+    "p6-s16-1",
+    "p6-s16-2",
+    "p6-s16-3",
+    "p6-s16-4"
+   ]
+  },
+  {
+   "id": "s17",
+   "level": "adv",
+   "kind": "이메일",
+   "title": "Contract renewal negotiation",
+   "passage": "Dear Mr. Lindqvist,\nThank you for your proposal to renew our cleaning services contract for another two years. While we have been {1} satisfied with your team's work, the 12 percent price increase you proposed is higher than our budget allows. {2}. We would be willing to sign a three-year contract if the increase could be limited to 5 percent. {3} this arrangement, your company would gain a longer commitment from us. Please let me know whether this proposal is {4} by the end of the month.\nRegards,\nAnna Berg, Facilities Director",
+   "ko": "린드크비스트 씨께, 청소 용역 계약을 2년 더 갱신하자는 제안에 감사드립니다. 귀사 팀의 작업에 대체로 만족해 왔지만, 제안하신 12% 인상은 저희 예산이 허용하는 수준보다 높습니다. 그래서 다른 조건을 제안드리고자 합니다. 인상 폭을 5%로 제한해 주신다면 3년 계약을 맺을 의향이 있습니다. 이 방식이라면 귀사는 저희와 더 긴 계약을 확보하게 됩니다. 이 제안을 받아들이실 수 있는지 이달 말까지 알려 주세요.",
+   "questions": [
+    "p6-s17-1",
+    "p6-s17-2",
+    "p6-s17-3",
+    "p6-s17-4"
+   ]
+  },
+  {
+   "id": "s18",
+   "level": "adv",
+   "kind": "공지",
+   "title": "Data security training",
+   "passage": "To all staff:\nFollowing a recent increase in phishing e-mails targeting our company, all employees are required to complete a data security training course by June 30. The course takes approximately 40 minutes and can be {1} through the employee portal. {2}. Employees who fail to complete the course by the deadline will have their e-mail access {3} until they do so. {4}, the IT department will hold two live question-and-answer sessions next week for anyone who would like additional guidance.\nInformation Technology Department",
+   "ko": "전 직원께: 최근 회사를 노린 피싱 이메일이 늘어나 모든 직원은 6월 30일까지 데이터 보안 교육을 이수해야 합니다. 교육은 약 40분 걸리며 직원 포털에서 들을 수 있습니다. 끝에 짧은 퀴즈가 있으며 80% 이상 맞혀야 합니다. 기한까지 이수하지 않은 직원은 이수할 때까지 이메일 사용이 제한됩니다. 아울러 IT 부서는 추가 안내가 필요한 사람을 위해 다음 주 실시간 질의응답 시간을 두 번 엽니다.",
+   "questions": [
+    "p6-s18-1",
+    "p6-s18-2",
+    "p6-s18-3",
+    "p6-s18-4"
+   ]
   }
  ],
  "questions": [
@@ -1463,6 +1547,654 @@
     "Because": "~때문에",
     "Unless": "~하지 않으면",
     "Since": "~이래로, ~때문에"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s13-1",
+   "part": 6,
+   "module": "part6",
+   "type": "p6vocab",
+   "level": "basic",
+   "set": "s13",
+   "n": 1,
+   "stem": "The elevators in Building B will be ____ for maintenance on Saturday, May 10, from 9 A.M. to 1 P.M. During this time, please use the stairs.",
+   "choices": [
+    "closed",
+    "close",
+    "closing",
+    "closure"
+   ],
+   "answer": 0,
+   "clue": "will be ____ (닫힌 상태가 되다)",
+   "explanation": "will be 뒤 보어로 '운행 중단된'이라는 형용사 closed예요.",
+   "ko": "",
+   "meanings": {
+    "closed": "닫힌",
+    "close": "닫다·가까운",
+    "closing": "닫는(-ing)",
+    "closure": "폐쇄(명사)"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s13-2",
+   "part": 6,
+   "module": "part6",
+   "type": "p6sent",
+   "level": "basic",
+   "set": "s13",
+   "n": 2,
+   "stem": "The elevators in Building B will be closed for maintenance on Saturday, May 10, from 9 A.M. to 1 P.M. During this time, please use the stairs. ____. We understand that this may be difficult for some residents.",
+   "choices": [
+    "The elevators in Building A will operate as usual",
+    "The elevators in Building B were repaired last month",
+    "All residents must leave the building during this time",
+    "Maintenance has been canceled because of the holiday"
+   ],
+   "answer": 0,
+   "clue": "앞: 계단 이용 / 뒤: 불편할 수 있다",
+   "explanation": "계단을 쓰라는 안내 다음에 '다른 동 엘리베이터는 정상 운행'이 자연스러워요. 지난달 수리·건물 비우기·점검 취소는 공지 내용과 맞지 않아요.",
+   "ko": "",
+   "meanings": {
+    "The elevators in Building A will operate as usual": "정답: 앞뒤 흐름에 맞음",
+    "The elevators in Building B were repaired last month": "흐름·내용이 맞지 않음",
+    "All residents must leave the building during this time": "흐름·내용이 맞지 않음",
+    "Maintenance has been canceled because of the holiday": "흐름·내용이 맞지 않음"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s13-3",
+   "part": 6,
+   "module": "part6",
+   "type": "p6grammar",
+   "level": "basic",
+   "set": "s13",
+   "n": 3,
+   "stem": "If you need help carrying heavy items, please ____ the building office by Friday.",
+   "choices": [
+    "contact",
+    "contacts",
+    "contacting",
+    "to contact"
+   ],
+   "answer": 0,
+   "clue": "please + 동사원형",
+   "explanation": "please 뒤 명령문은 동사원형이에요.",
+   "ko": "",
+   "meanings": {
+    "contact": "동사원형",
+    "contacts": "3인칭 단수",
+    "contacting": "-ing형",
+    "to contact": "to부정사"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s13-4",
+   "part": 6,
+   "module": "part6",
+   "type": "p6vocab",
+   "level": "basic",
+   "set": "s13",
+   "n": 4,
+   "stem": "We thank you for your ____.",
+   "choices": [
+    "cooperation",
+    "operation",
+    "corporation",
+    "competition"
+   ],
+   "answer": 0,
+   "clue": "Thank you for your ____ (협조)",
+   "explanation": "공지 끝 '협조에 감사드립니다'는 cooperation이에요.",
+   "ko": "",
+   "meanings": {
+    "cooperation": "협조",
+    "operation": "운영·수술",
+    "corporation": "기업",
+    "competition": "경쟁"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s14-1",
+   "part": 6,
+   "module": "part6",
+   "type": "p6vocab",
+   "level": "basic",
+   "set": "s14",
+   "n": 1,
+   "stem": "Your membership is now ____.",
+   "choices": [
+    "active",
+    "actively",
+    "action",
+    "activate"
+   ],
+   "answer": 0,
+   "clue": "is now ____ (활성 상태)",
+   "explanation": "be동사 보어 자리라 형용사 active예요.",
+   "ko": "",
+   "meanings": {
+    "active": "활성의(형)",
+    "actively": "적극적으로(부)",
+    "action": "행동(명)",
+    "activate": "활성화하다(동)"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s14-2",
+   "part": 6,
+   "module": "part6",
+   "type": "p6conn",
+   "level": "basic",
+   "set": "s14",
+   "n": 2,
+   "stem": "You can use the gym any day from 6 A.M. to 10 P.M. ____, members can join group classes such as yoga and cycling for free.",
+   "choices": [
+    "In addition",
+    "However",
+    "Instead",
+    "Otherwise"
+   ],
+   "answer": 0,
+   "clue": "혜택을 하나 더 추가",
+   "explanation": "이용 시간 안내에 무료 수업이라는 혜택을 더하는 흐름이라 In addition이에요.",
+   "ko": "",
+   "meanings": {
+    "In addition": "또한",
+    "However": "하지만",
+    "Instead": "대신",
+    "Otherwise": "그렇지 않으면"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s14-3",
+   "part": 6,
+   "module": "part6",
+   "type": "p6sent",
+   "level": "basic",
+   "set": "s14",
+   "n": 3,
+   "stem": "To reserve a spot in a class, please use our mobile app. ____. If you have any questions, our staff will be happy to help you at the front desk.",
+   "choices": [
+    "Popular classes fill up quickly, so book early",
+    "Group classes cost an extra $20 per session",
+    "The mobile app is no longer available",
+    "Classes are only open to staff members"
+   ],
+   "answer": 0,
+   "clue": "앞: 앱으로 예약 / 뒤: 질문은 프런트로",
+   "explanation": "앱 예약 안내 뒤에 '빨리 마감되니 일찍 예약'이 자연스러워요. 추가 요금은 '무료'와, 앱 중단은 앞 문장과, 직원 전용은 회원 무료 참여와 모순이에요.",
+   "ko": "",
+   "meanings": {
+    "Popular classes fill up quickly, so book early": "정답: 앞뒤 흐름에 맞음",
+    "Group classes cost an extra $20 per session": "흐름·내용이 맞지 않음",
+    "The mobile app is no longer available": "흐름·내용이 맞지 않음",
+    "Classes are only open to staff members": "흐름·내용이 맞지 않음"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s14-4",
+   "part": 6,
+   "module": "part6",
+   "type": "p6vocab",
+   "level": "basic",
+   "set": "s14",
+   "n": 4,
+   "stem": "If you have any questions, our staff will be ____ to help you at the front desk.",
+   "choices": [
+    "happy",
+    "happily",
+    "happiness",
+    "happier"
+   ],
+   "answer": 0,
+   "clue": "will be ____ to help (기꺼이 돕다)",
+   "explanation": "be happy to do(기꺼이 ~하다)의 형용사 happy예요.",
+   "ko": "",
+   "meanings": {
+    "happy": "기쁜(형)",
+    "happily": "기쁘게(부)",
+    "happiness": "행복(명)",
+    "happier": "더 기쁜(비교급)"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s15-1",
+   "part": 6,
+   "module": "part6",
+   "type": "p6vocab",
+   "level": "mid",
+   "set": "s15",
+   "n": 1,
+   "stem": "The program, which is ____ by the city and a local bank, aims to reduce traffic in the downtown area.",
+   "choices": [
+    "funded",
+    "founded",
+    "found",
+    "finding"
+   ],
+   "answer": 0,
+   "clue": "is ____ by the city (자금 지원을 받다)",
+   "explanation": "시와 은행이 '자금을 대는' 것이라 funded예요. founded는 '설립된'이라 프로그램 운영과 맞지 않아요.",
+   "ko": "",
+   "meanings": {
+    "funded": "자금을 지원받은",
+    "founded": "설립된",
+    "found": "찾았다·설립하다",
+    "finding": "발견"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s15-2",
+   "part": 6,
+   "module": "part6",
+   "type": "p6sent",
+   "level": "mid",
+   "set": "s15",
+   "n": 2,
+   "stem": "Users can rent a bike for $2 per hour by scanning a code with their phones. ____. City officials expect the program to be popular among students and office workers.",
+   "choices": [
+    "Monthly passes will also be available for $20",
+    "Bicycles cannot be rented with a mobile phone",
+    "The program was canceled after one week",
+    "Only bank employees are allowed to use the bikes"
+   ],
+   "answer": 0,
+   "clue": "앞: 시간당 요금 / 뒤: 인기 예상",
+   "explanation": "요금 안내 뒤에 다른 요금제(월 이용권)가 이어져요. 휴대폰 불가·취소·은행 직원 전용은 앞뒤 내용과 모순이에요.",
+   "ko": "",
+   "meanings": {
+    "Monthly passes will also be available for $20": "정답: 앞뒤 흐름에 맞음",
+    "Bicycles cannot be rented with a mobile phone": "흐름·내용이 맞지 않음",
+    "The program was canceled after one week": "흐름·내용이 맞지 않음",
+    "Only bank employees are allowed to use the bikes": "흐름·내용이 맞지 않음"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s15-3",
+   "part": 6,
+   "module": "part6",
+   "type": "p6grammar",
+   "level": "mid",
+   "set": "s15",
+   "n": 3,
+   "stem": "City officials expect the program to be popular ____ students and office workers.",
+   "choices": [
+    "among",
+    "between",
+    "about",
+    "within"
+   ],
+   "answer": 0,
+   "clue": "popular ____ students and office workers (~사이에서 인기)",
+   "explanation": "여러 집단 사이에서 인기라는 뜻은 popular among이에요.",
+   "ko": "",
+   "meanings": {
+    "among": "(셋 이상) ~사이에서",
+    "between": "(둘) ~사이에",
+    "about": "~에 대해",
+    "within": "~이내에"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s15-4",
+   "part": 6,
+   "module": "part6",
+   "type": "p6grammar",
+   "level": "mid",
+   "set": "s15",
+   "n": 4,
+   "stem": "If it succeeds, the number of stations ____ to 60 by the end of next year.",
+   "choices": [
+    "will increase",
+    "increased",
+    "has increased",
+    "was increasing"
+   ],
+   "answer": 0,
+   "clue": "If it succeeds → 미래 결과",
+   "explanation": "조건(성공하면)에 따른 미래 결과라 will increase예요.",
+   "ko": "",
+   "meanings": {
+    "will increase": "미래",
+    "increased": "과거",
+    "has increased": "현재완료",
+    "was increasing": "과거진행"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s16-1",
+   "part": 6,
+   "module": "part6",
+   "type": "p6grammar",
+   "level": "mid",
+   "set": "s16",
+   "n": 1,
+   "stem": "____ now, each department ordered its own supplies.",
+   "choices": [
+    "Until",
+    "By",
+    "Since",
+    "For"
+   ],
+   "answer": 0,
+   "clue": "Until now(지금까지는)",
+   "explanation": "'지금까지는'은 Until now예요. 과거 방식과 새 방식을 대비해요.",
+   "ko": "",
+   "meanings": {
+    "Until": "~까지(계속)",
+    "By": "~까지(완료)",
+    "Since": "~이후로",
+    "For": "~동안"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s16-2",
+   "part": 6,
+   "module": "part6",
+   "type": "p6sent",
+   "level": "mid",
+   "set": "s16",
+   "n": 2,
+   "stem": "Please send your requests by the 15th of each month. ____. This system will allow us to buy in bulk and receive better prices.",
+   "choices": [
+    "Requests received after that date will be included in the next month's order",
+    "Each department will continue to order its own supplies",
+    "Supplies will no longer be provided to any department",
+    "Orders can be sent at any time of the month"
+   ],
+   "answer": 0,
+   "clue": "앞: 15일까지 / 뒤: 대량 구매 효과",
+   "explanation": "마감일 안내 뒤에 '마감 이후 요청은 다음 달로'가 자연스러워요. 부서별 주문 유지·공급 중단·아무 때나 주문은 새 규칙과 모순이에요.",
+   "ko": "",
+   "meanings": {
+    "Requests received after that date will be included in the next month's order": "정답: 앞뒤 흐름에 맞음",
+    "Each department will continue to order its own supplies": "흐름·내용이 맞지 않음",
+    "Supplies will no longer be provided to any department": "흐름·내용이 맞지 않음",
+    "Orders can be sent at any time of the month": "흐름·내용이 맞지 않음"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s16-3",
+   "part": 6,
+   "module": "part6",
+   "type": "p6grammar",
+   "level": "mid",
+   "set": "s16",
+   "n": 3,
+   "stem": "We appreciate your ____ with this change.",
+   "choices": [
+    "patience",
+    "patient",
+    "patiently",
+    "patients"
+   ],
+   "answer": 0,
+   "clue": "소유격(your) 뒤 → 명사, '인내'",
+   "explanation": "your 뒤 명사 자리이고 '양해·인내'라는 뜻은 patience예요. patients는 '환자들'이에요.",
+   "ko": "",
+   "meanings": {
+    "patience": "인내·양해(명)",
+    "patient": "참을성 있는(형)·환자",
+    "patiently": "참을성 있게(부)",
+    "patients": "환자들"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s16-4",
+   "part": 6,
+   "module": "part6",
+   "type": "p6grammar",
+   "level": "mid",
+   "set": "s16",
+   "n": 4,
+   "stem": "Questions can be ____ to Ken Ito at extension 305.",
+   "choices": [
+    "directed",
+    "direct",
+    "directing",
+    "direction"
+   ],
+   "answer": 0,
+   "clue": "can be ____ (수동: 보내지다)",
+   "explanation": "질문이 '보내지는' 대상이라 be + 과거분사 directed예요.",
+   "ko": "",
+   "meanings": {
+    "directed": "(~에게) 보내진(과거분사)",
+    "direct": "보내다(원형)",
+    "directing": "-ing형",
+    "direction": "방향(명사)"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s17-1",
+   "part": 6,
+   "module": "part6",
+   "type": "p6vocab",
+   "level": "adv",
+   "set": "s17",
+   "n": 1,
+   "stem": "While we have been ____ satisfied with your team's work, the 12 percent price increase you proposed is higher than our budget allows.",
+   "choices": [
+    "generally",
+    "general",
+    "generalize",
+    "generality"
+   ],
+   "answer": 0,
+   "clue": "have been ____ satisfied (대체로 만족)",
+   "explanation": "과거분사 satisfied를 꾸미는 부사 generally예요.",
+   "ko": "",
+   "meanings": {
+    "generally": "대체로(부)",
+    "general": "일반적인(형)",
+    "generalize": "일반화하다(동)",
+    "generality": "일반성(명)"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s17-2",
+   "part": 6,
+   "module": "part6",
+   "type": "p6sent",
+   "level": "adv",
+   "set": "s17",
+   "n": 2,
+   "stem": "While we have been generally satisfied with your team's work, the 12 percent price increase you proposed is higher than our budget allows. ____. We would be willing to sign a three-year contract if the increase could be limited to 5 percent.",
+   "choices": [
+    "We would therefore like to suggest an alternative",
+    "We have decided to accept the increase without changes",
+    "Our contract with your company ended last year",
+    "We plan to hire our own cleaning staff next week"
+   ],
+   "answer": 0,
+   "clue": "앞: 인상률이 예산 초과 / 뒤: 3년 계약 조건 제시",
+   "explanation": "예산 초과를 말한 뒤 '그래서 대안을 제안한다'가 이어지고, 뒤에 구체적 조건이 나와요. 그대로 수락·작년 종료·자체 채용은 협상 흐름과 모순이에요.",
+   "ko": "",
+   "meanings": {
+    "We would therefore like to suggest an alternative": "정답: 앞뒤 흐름에 맞음",
+    "We have decided to accept the increase without changes": "흐름·내용이 맞지 않음",
+    "Our contract with your company ended last year": "흐름·내용이 맞지 않음",
+    "We plan to hire our own cleaning staff next week": "흐름·내용이 맞지 않음"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s17-3",
+   "part": 6,
+   "module": "part6",
+   "type": "p6conn",
+   "level": "adv",
+   "set": "s17",
+   "n": 3,
+   "stem": "____ this arrangement, your company would gain a longer commitment from us.",
+   "choices": [
+    "Under",
+    "Despite",
+    "Without",
+    "Against"
+   ],
+   "answer": 0,
+   "clue": "이 조건 하에서 → Under this arrangement",
+   "explanation": "'이 방식(조건)이라면'은 Under this arrangement예요.",
+   "ko": "",
+   "meanings": {
+    "Under": "~하에서",
+    "Despite": "~에도 불구하고",
+    "Without": "~없이",
+    "Against": "~에 반대하여"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s17-4",
+   "part": 6,
+   "module": "part6",
+   "type": "p6vocab",
+   "level": "adv",
+   "set": "s17",
+   "n": 4,
+   "stem": "Please let me know whether this proposal is ____ by the end of the month.",
+   "choices": [
+    "acceptable",
+    "accepting",
+    "accepted",
+    "acceptance"
+   ],
+   "answer": 0,
+   "clue": "whether this proposal is ____ (받아들일 만한)",
+   "explanation": "be동사 보어 자리이고 '받아들일 수 있는'이라 acceptable이에요.",
+   "ko": "",
+   "meanings": {
+    "acceptable": "받아들일 수 있는(형)",
+    "accepting": "받아들이는(-ing)",
+    "accepted": "인정된(과거분사)",
+    "acceptance": "수락(명)"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s18-1",
+   "part": 6,
+   "module": "part6",
+   "type": "p6grammar",
+   "level": "adv",
+   "set": "s18",
+   "n": 1,
+   "stem": "The course takes approximately 40 minutes and can be ____ through the employee portal.",
+   "choices": [
+    "accessed",
+    "access",
+    "accessing",
+    "accessible"
+   ],
+   "answer": 0,
+   "clue": "can be ____ (수동: 접속되다)",
+   "explanation": "교육이 '접속되는' 대상이라 be + 과거분사 accessed예요.",
+   "ko": "",
+   "meanings": {
+    "accessed": "접속된(과거분사)",
+    "access": "접속하다(원형)",
+    "accessing": "-ing형",
+    "accessible": "접근 가능한(형)"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s18-2",
+   "part": 6,
+   "module": "part6",
+   "type": "p6sent",
+   "level": "adv",
+   "set": "s18",
+   "n": 2,
+   "stem": "The course takes approximately 40 minutes and can be accessed through the employee portal. ____. Employees who fail to complete the course by the deadline will have their e-mail access restricted until they do so.",
+   "choices": [
+    "A short quiz at the end requires a score of at least 80 percent",
+    "The course is optional and does not need to be completed",
+    "Phishing e-mails have not been a problem for the company",
+    "The training was held in person last year only"
+   ],
+   "answer": 0,
+   "clue": "앞: 과정 소요 시간·접속 방법 / 뒤: 미이수 시 제재",
+   "explanation": "과정 설명 뒤에 퀴즈 통과 조건이 이어져요. 선택 사항은 '필수'와, 피싱 문제 없음은 첫 문장과 모순이에요.",
+   "ko": "",
+   "meanings": {
+    "A short quiz at the end requires a score of at least 80 percent": "정답: 앞뒤 흐름에 맞음",
+    "The course is optional and does not need to be completed": "흐름·내용이 맞지 않음",
+    "Phishing e-mails have not been a problem for the company": "흐름·내용이 맞지 않음",
+    "The training was held in person last year only": "흐름·내용이 맞지 않음"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s18-3",
+   "part": 6,
+   "module": "part6",
+   "type": "p6vocab",
+   "level": "adv",
+   "set": "s18",
+   "n": 3,
+   "stem": "Employees who fail to complete the course by the deadline will have their e-mail access ____ until they do so.",
+   "choices": [
+    "restricted",
+    "restrictive",
+    "restriction",
+    "restricting"
+   ],
+   "answer": 0,
+   "clue": "have their access ____ (사용이 제한되다)",
+   "explanation": "have + 목적어 + 과거분사(~이 …되게 하다) 구조라 restricted예요.",
+   "ko": "",
+   "meanings": {
+    "restricted": "제한된(과거분사)",
+    "restrictive": "제한하는(형)",
+    "restriction": "제한(명)",
+    "restricting": "제한하는(-ing)"
+   },
+   "targetMs": 30000
+  },
+  {
+   "id": "p6-s18-4",
+   "part": 6,
+   "module": "part6",
+   "type": "p6conn",
+   "level": "adv",
+   "set": "s18",
+   "n": 4,
+   "stem": "____, the IT department will hold two live question-and-answer sessions next week for anyone who would like additional guidance.",
+   "choices": [
+    "In addition",
+    "As a result",
+    "For instance",
+    "On the contrary"
+   ],
+   "answer": 0,
+   "clue": "지원책을 하나 더 안내",
+   "explanation": "의무 안내에 추가 지원(Q&A)을 더하는 흐름이라 In addition이에요.",
+   "ko": "",
+   "meanings": {
+    "In addition": "아울러",
+    "As a result": "그 결과",
+    "For instance": "예를 들어",
+    "On the contrary": "그와 반대로"
    },
    "targetMs": 30000
   }

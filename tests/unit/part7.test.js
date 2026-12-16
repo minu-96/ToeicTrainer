@@ -8,11 +8,12 @@ import * as srs from '../../js/srs.js';
 const { sets, questions } = JSON.parse(readFileSync('data/part7.json', 'utf8'));
 const T = srs.today();
 
-test('독해 데이터: 17지문 60문제, 수준별 지문, 이중 지문 3개·삼중 지문 1개, 8가지 유형 모두', () => {
-  assert.equal(sets.length, 17);
-  assert.equal(questions.length, 60);
+test('독해 데이터: 23지문 84문제, 수준별 지문, 이중 지문 5개·삼중 지문 1개, 8가지 유형 모두, 지문마다 해석', () => {
+  assert.equal(sets.length, 23);
+  assert.equal(questions.length, 84);
+  for (const s of sets) for (const d of s.docs) assert.ok(d.ko && d.ko.length > 20, s.id + ' 해석');
   for (const lv of ['basic', 'mid', 'adv']) assert.ok(sets.filter((s) => s.level === lv).length >= 3, lv);
-  assert.equal(sets.filter((s) => s.docs.length === 2).length, 3);
+  assert.equal(sets.filter((s) => s.docs.length === 2).length, 5);
   assert.equal(sets.filter((s) => s.docs.length === 3).length, 1);
   for (const type of Object.keys(Vocab.PART7_TYPES)) assert.ok(questions.some((q) => q.type === type), type);
   const byId = new Map(questions.map((q) => [q.id, q]));
