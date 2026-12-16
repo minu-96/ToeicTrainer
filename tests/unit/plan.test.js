@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as Plan from '../../js/plan.js';
+import { readFileSync } from 'node:fs';
 
 const base = { newWords: 10, lc: 10, vocab: 10, grammar: 10 };
 
@@ -55,4 +56,53 @@ test('저득점은 듣기 비중이 고득점보다 큼', () => {
   const high = Plan.quotas({ minutes: 40, group: 'high', base });
   assert.ok(low.lc > high.lc);
   assert.ok(high.grammar > low.grammar);
+});
+
+test('시험일까지 단계: 57일 이상 기초 · 15~56일 실전 · 2~14일 마무리 · 0~1일 직전', () => {
+  const t = '2026-12-16';
+  const at = (d) => Plan.phaseOf(t, d);
+  assert.equal(Plan.phaseOf(t, ''), null);
+  assert.equal(at('2027-02-14').key, 'base'); // 60일
+  assert.equal(at('2027-01-31').key, 'practice'); // 46일
+  assert.equal(at('2026-12-27').key, 'final'); // 11일
+  assert.equal(at('2026-12-17').key, 'eve');
+  assert.equal(at('2026-12-10').key, 'after');
+});
+
+test('단계별 분량: 실전은 세트·지문 매일, 마무리 마지막 주는 새 단어 0 + 오답, 직전은 가볍게', () => {
+  const q = { newWords: 20, lc: 15, vocab: 10, grammar: 10, lcSet: 0, passage: 0 };
+  const t = '2026-12-16';
+  const p = Plan.applyPhase(q, Plan.phaseOf(t, '2027-01-31'));
+  assert.equal(p.newWords, 14);
+  assert.equal(p.lcSet, 1);
+  assert.equal(p.passage, 1);
+  const f = Plan.applyPhase(q, Plan.phaseOf(t, '2026-12-22')); // 6일
+  assert.equal(f.newWords, 0);
+  assert.equal(f.wrongReview, 10);
+  const f2 = Plan.applyPhase(q, Plan.phaseOf(t, '2026-12-27')); // 11일
+  assert.equal(f2.newWords, 10);
+  const e = Plan.applyPhase(q, Plan.phaseOf(t, '2026-12-17'));
+  assert.deepEqual([e.newWords, e.lc, e.vocab, e.grammar, e.lcSet, e.passage], [0, 5, 5, 5, 0, 0]);
+  assert.deepEqual(Plan.applyPhase(q, null), { ...q, wrongReview: 0 });
+});
+
+test('목표 속도 판단', () => {
+  assert.equal(Plan.paceAdvice(null), null);
+  assert.equal(Plan.paceAdvice(10).level, 'ok');
+  assert.equal(Plan.paceAdvice(25).level, 'tight');
+  assert.equal(Plan.paceAdvice(50).level, 'hard');
+});
+
+test('토익 정기시험 일정 데이터: 주말, 접수 마감이 시험보다 앞, 날짜순, 회차 연속', () => {
+  const { exams } = JSON.parse(readFileSync('data/exam-dates.json', 'utf8'));
+  assert.ok(exams.length >= 26);
+  exams.forEach((e, i) => {
+    const wd = new Date(e.date + 'T00:00:00Z').getUTCDay();
+    assert.ok(wd === 0 || wd === 6, e.date + ' 주말');
+    assert.ok(e.deadline < e.date && e.date < e.result, e.round + ' 날짜 순서');
+    if (i) {
+      assert.ok(exams[i - 1].date < e.date);
+      assert.equal(e.round, exams[i - 1].round + 1);
+    }
+  });
 });

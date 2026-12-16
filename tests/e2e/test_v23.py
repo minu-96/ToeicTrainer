@@ -100,7 +100,7 @@ async def main():
         await pg.wait_for_selector(".score-card")
 
         # 설정: 신고 목록
-        await pg.click("[data-go=settings]")
+        await pg.click("#btn-settings")
         sv = await pg.inner_text("#view")
         c("신고한 문제" in sv, "설정: 신고 목록")
         c(any(f" v{n}" in sv for n in range(2, 10)), "설정: 버전 표시")

@@ -40,3 +40,58 @@ export function rotation(t) {
   const n = Math.floor(Date.parse(t + 'T00:00:00Z') / 86400000);
   return { lcPart: n % 2 ? 4 : 3, readPart: n % 3 === 2 ? 6 : 7 };
 }
+
+// ---------- 시험일까지 남은 기간에 맞춘 단계 ----------
+// base   57일 이상: 기초 다지기 (기본 비율)
+// practice 15~56일: 실전 연습 (시간이 짧아도 세트·지문은 매일, 새 단어는 70%)
+// final  2~14일: 마무리 (새 단어 절반, 마지막 7일은 새 단어 없이 복습만, 오답 다시 풀기 추가)
+// eve    0~1일: 시험 직전 (가볍게: 복습과 Part 2·5 몇 개만)
+export const PHASES = {
+  base: { name: '기초 다지기', tip: '단어와 Part 5 기본기를 쌓는 시기예요.' },
+  practice: { name: '실전 연습', tip: '매일 대화·담화 세트와 지문을 풀어 실전 감각을 익혀요.' },
+  final: { name: '마무리', tip: '새로 외우기보다 틀린 문제와 약한 유형을 다시 보는 시기예요.' },
+  eve: { name: '시험 직전', tip: '새 공부는 쉬고 가볍게 복습한 뒤 일찍 쉬어요.' },
+};
+
+export function phaseOf(t, examDate) {
+  if (!examDate) return null;
+  const days = Math.round((Date.parse(examDate + 'T00:00:00Z') - Date.parse(t + 'T00:00:00Z')) / 86400000);
+  if (days < 0) return { key: 'after', days, name: '시험 끝', tip: '점수가 나오면 성적 기록에 넣고 다음 시험을 골라요.' };
+  const key = days <= 1 ? 'eve' : days <= 14 ? 'final' : days <= 56 ? 'practice' : 'base';
+  return { key, days, ...PHASES[key] };
+}
+
+// 단계에 맞춰 하루 분량 조정
+export function applyPhase(q, phase) {
+  if (!phase || phase.key === 'base' || phase.key === 'after') return { ...q, wrongReview: 0 };
+  const out = { ...q };
+  if (phase.key === 'practice') {
+    out.newWords = Math.round(q.newWords * 0.7);
+    out.lcSet = Math.max(1, q.lcSet || 0);
+    out.passage = Math.max(1, q.passage || 0);
+    out.wrongReview = 0;
+  } else if (phase.key === 'final') {
+    out.newWords = phase.days <= 7 ? 0 : Math.round(q.newWords * 0.5);
+    out.lcSet = Math.max(1, q.lcSet || 0);
+    out.passage = Math.max(1, q.passage || 0);
+    out.wrongReview = 10; // 오답 다시 풀기 (있을 때만 할 일에 나옴)
+  } else if (phase.key === 'eve') {
+    out.newWords = 0;
+    out.lc = Math.min(q.lc, 5);
+    out.vocab = Math.min(q.vocab, 5);
+    out.grammar = Math.min(q.grammar, 5);
+    out.lcSet = 0;
+    out.passage = 0;
+    out.wrongReview = 0;
+  }
+  return out;
+}
+
+// 목표까지 속도 판단: 주당 필요 점수 → 무리 여부
+export function paceAdvice(perWeek) {
+  if (perWeek == null) return null;
+  if (perWeek <= 0) return { level: 'ok', text: '목표 점수에 이미 닿았어요.' };
+  if (perWeek <= 15) return { level: 'ok', text: '지금 계획으로 충분히 가능한 속도예요.' };
+  if (perWeek <= 30) return { level: 'tight', text: '빠듯해요. 하루 학습 시간을 늘리면 좋아요.' };
+  return { level: 'hard', text: '이 날짜에는 무리일 수 있어요. 다음 회차를 고르거나 목표를 나눠 잡아 보세요.' };
+}

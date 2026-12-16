@@ -14,7 +14,7 @@ async def main():
 
         home = await pg.inner_text("#view")
         c("오늘 할 일" in home and "어휘 문제" in home and "문법 문제" in home, "홈: 오늘 할 일")
-        c(await pg.locator(".todo-list li").count() == 4, "할 일 4개 (단어·듣기·어휘·문법)")
+        c(await pg.locator(".todo-list li").count() == 5, "할 일 5개 (단어·듣기·어휘·문법·독해)")
         c("단어 학습 시작" in await pg.inner_text(".hero.today .btn.primary"), "첫 할 일은 단어")
         c("독해은" not in home, "조사 오류 없음")
 
