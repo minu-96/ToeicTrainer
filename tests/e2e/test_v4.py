@@ -16,7 +16,7 @@ async def main():
         await seed(pg, lambda st: None)
         home = await pg.inner_text(".todo-list")
         c("듣기" in home and "Part 2 응답 0/10" in home, "오늘 할 일에 듣기")
-        c(await pg.locator(".todo-list li").count() == 4, "할 일 4개")
+        c(await pg.locator(".todo-list li").count() == 5, "할 일 5개")
 
         # Part 2: 문제 탭 → 듣기
         await pg.click("[data-tab=quiz]")

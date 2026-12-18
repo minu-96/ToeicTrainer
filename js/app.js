@@ -21,6 +21,7 @@ let bank = []; // 문제 은행 (어휘 + 바꿔 쓰는 표현 + 문법)
 let concepts = []; // 문법 개념 카드
 let p6sets = []; // 장문 빈칸 지문
 let p7sets = []; // 독해 지문
+let examDates = []; // 토익 정기시험 일정 (data/exam-dates.json)
 let lcP2 = []; // 듣기 Part 2
 let lcSets = []; // 듣기 Part 3·4
 let lcs = null; // 듣기 진행 상태
@@ -111,10 +112,11 @@ const { COST, MINUTE_OPTIONS } = Plan;
 function goals(t = srs.today()) {
   const s = state.settings;
   const base = { newWords: Number(s.dailyNewWords) || 0, lc: LC.DAILY_P2, vocab: Number(s.dailyQuestions) || 10, grammar: Number(s.dailyQuestions) || 10 };
-  if (!Number(s.dailyMinutes)) return base;
+  const phase = Plan.phaseOf(t, s.examDate);
+  if (!Number(s.dailyMinutes)) return Plan.applyPhase(Plan.quotas({ base }), phase);
   const rt = reviewedToday(t);
   const plan = srs.reviewPlan(state.words, s, state.newIntroduced, t, rt);
-  return Plan.quotas({ minutes: Number(s.dailyMinutes), totalReviews: rt + plan.reviews.length, group: levelGroup(s.level), maxNew: base.newWords, base });
+  return Plan.applyPhase(Plan.quotas({ minutes: Number(s.dailyMinutes), totalReviews: rt + plan.reviews.length, group: levelGroup(s.level), maxNew: base.newWords, base }), phase);
 }
 
 function dailyPlan(t = srs.today()) {
@@ -253,7 +255,91 @@ function todayCard(t, { todo, streak, learnedToday, goal, cutNote }) {
           : `<p class="hint left">더 하고 싶다면 추가로 할 수 있어요.</p>${extraButtons()}`
       }
       ${todo && learnedToday ? `<p class="hint">오늘 새 단어 ${learnedToday}/${goal}개 외웠어요</p>` : ''}${cutNote}
+      ${(() => {
+        const ph = Plan.phaseOf(t, state.settings.examDate);
+        return ph && ph.key !== 'after' ? `<p class="phase-line"><b>시험 D-${ph.days || 'DAY'} · ${ph.name}</b> ${ph.tip}</p>` : '';
+      })()}
     </section>`;
+}
+
+// ---------- 시험 일정 ----------
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const fmtDate = (d) => `${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일(${WD[new Date(d + 'T00:00:00Z').getUTCDay()]})`;
+const examOf = (d) => examDates.find((e) => e.date === d);
+
+// 시험 날짜 고르기: 앞으로 있을 정기시험 + 직접 입력
+function examPicker(id = 'examPick') {
+  const t = srs.today();
+  const cur = state.settings.examDate || '';
+  const up = examDates.filter((e) => e.date >= t).slice(0, 14);
+  const custom = cur && !examOf(cur);
+  return `<label class="field">시험 날짜 <small class="quiet">토익 정기시험</small>
+      <select id="${id}">
+        <option value="" ${!cur ? 'selected' : ''}>정하지 않음</option>
+        ${up.map((e) => `<option value="${e.date}" ${e.date === cur ? 'selected' : ''}>${fmtDate(e.date)} 제${e.round}회${e.deadline >= t ? ` · 접수 마감 ${Number(e.deadline.slice(5, 7))}/${Number(e.deadline.slice(8, 10))}` : ' · 정기접수 끝남'}</option>`).join('')}
+        <option value="custom" ${custom ? 'selected' : ''}>직접 입력${custom ? ` (${cur})` : ''}</option>
+      </select>
+    </label>
+    <input type="date" id="${id}-date" class="${custom ? '' : 'hidden'}" value="${esc(custom ? cur : '')}">`;
+}
+function bindExamPicker(id, after) {
+  const sel = $view.querySelector('#' + id);
+  const dt = $view.querySelector('#' + id + '-date');
+  if (!sel) return;
+  const save = (v) => {
+    state.settings.examDate = v;
+    state.settings.examRegistered = '';
+    persist();
+    toast(v ? `시험일을 ${fmtDate(v)}로 정했어요` : '시험일을 지웠어요');
+    after?.();
+  };
+  sel.addEventListener('change', () => {
+    if (sel.value === 'custom') {
+      dt.classList.remove('hidden');
+      dt.focus();
+      return;
+    }
+    dt.classList.add('hidden');
+    save(sel.value);
+  });
+  dt?.addEventListener('change', () => dt.value && save(dt.value));
+}
+
+// 단계가 바뀌는 날짜 (오늘 이후만)
+function phaseTimeline(t, exam) {
+  if (!exam) return '';
+  const at = (days) => srs.addDays(exam, -days);
+  const steps = [
+    ['기초 다지기', null, at(57)],
+    ['실전 연습', at(56), at(15)],
+    ['마무리', at(14), at(2)],
+    ['시험 직전', at(1), exam],
+  ];
+  const cur = Plan.phaseOf(t, exam);
+  return `<ol class="phase-steps">${steps
+    .filter(([, , end]) => end >= t)
+    .map(([name, start]) => `<li class="${cur && cur.name === name ? 'on' : ''}"><b>${name}</b><small>${start && start > t ? fmtDate(start) + '부터' : '지금'}</small></li>`)
+    .join('')}</ol>`;
+}
+
+// 홈 알림: 접수 마감이 가까움 / 시험이 끝남
+function examNotice(t) {
+  const exam = state.settings.examDate;
+  if (!exam) return '';
+  const e = examOf(exam);
+  const ph = Plan.phaseOf(t, exam);
+  if (e && state.settings.examRegistered !== exam && e.deadline >= t && srs.diffDays(t, e.deadline) <= 7) {
+    const left = srs.diffDays(t, e.deadline);
+    return `<section class="card notice exam-notice"><b>제${e.round}회 정기접수 마감 ${left ? 'D-' + left : '오늘'} · ${fmtDate(e.deadline)} 오전 10시</b>
+      <small>아직 접수 전이면 YBM 어학시험 앱이나 홈페이지에서 접수하세요. 마감 뒤에는 응시료가 더 비싼 특별추가접수만 남아요.</small>
+      <button class="btn ghost small" id="exam-registered">접수했어요</button></section>`;
+  }
+  if (ph && ph.key === 'after' && ph.days >= -14) {
+    return `<section class="card notice exam-notice"><b>시험 수고했어요!</b>
+      <small>${e ? `성적은 ${fmtDate(e.result)} 낮 12시에 나와요. ` : ''}점수를 성적 기록에 넣으면 예상 점수가 보정돼요. 다음 시험도 골라 두세요.</small>
+      <div class="row-btns"><button class="btn ghost small" data-go="scores">성적 넣기</button><button class="btn ghost small" data-go="me">다음 시험 고르기</button></div></section>`;
+  }
+  return '';
 }
 
 function renderHome() {
@@ -276,6 +362,7 @@ function renderHome() {
   $view.innerHTML = `
     ${scoreCard(ddayText)}
     ${todayCard(t, { todo, reviews, fresh, streak, learnedToday, goal, cutNote })}
+    ${examNotice(t)}
     ${focusLink(t)}
     ${reportLink(t)}
 
@@ -290,8 +377,17 @@ function renderHome() {
           } 단어 중 이미 아는 건 건너뛰고 모르는 단어만 학습해요</small></button>`
         : ''
     }
-    ${!exam ? `<button class="card link" data-go="settings">시험 날짜를 정하면 D-day가 표시돼요 →</button>` : ''}
   `;
+  $view.querySelector('[data-me]')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    go('me');
+  });
+  $view.querySelector('#exam-registered')?.addEventListener('click', () => {
+    state.settings.examRegistered = state.settings.examDate;
+    persist();
+    toast('접수 완료로 표시했어요');
+    renderHome();
+  });
   bindStartButtons();
   bindGoButtons();
   bindVqButtons();
@@ -342,9 +438,15 @@ function renderMe() {
         <div><span>남은 점수</span><b>${g.gap != null ? Math.max(0, g.gap) : '—'}</b></div>
         <div><span>시험일</span><b>${g.daysLeft != null ? (g.daysLeft >= 0 ? 'D-' + g.daysLeft : '지남') : '—'}</b></div>
       </div>
-      <p class="hint">${pace || (g.exam ? '' : '설정에서 시험 날짜를 넣으면 주마다 얼마나 올려야 하는지 알려 줘요.')}</p>
+      ${examPicker('mePick')}
+      ${phaseTimeline(t, g.exam)}
+      ${(() => {
+        const adv = Plan.paceAdvice(g.perWeek);
+        return adv ? `<p class="pace ${adv.level}">${adv.text}</p>` : '';
+      })()}
+      <p class="hint">${pace || (g.exam ? '' : '시험 날짜를 고르면 남은 기간에 맞춰 오늘 할 일이 바뀌고, 주마다 얼마나 올려야 하는지 알려 줘요.')}</p>
       <p class="hint">수준 ${srs.LEVEL_NAMES[state.settings.startLevel] || '-'} · 하루 ${state.settings.dailyMinutes ? state.settings.dailyMinutes + '분' : '직접 정한 분량'}</p>
-      <button class="link-btn" data-go="settings">목표·시험일·학습 시간 바꾸기 →</button>
+      <button class="link-btn" data-go="settings">목표 점수·학습 시간 바꾸기 →</button>
     </section>
 
     <section class="card report-card">
@@ -379,6 +481,7 @@ function renderMe() {
         )
         .join('')}</ul>
     </section>`;
+  bindExamPicker('mePick', renderMe);
   $view.querySelectorAll('[data-week]').forEach((b) =>
     b.addEventListener('click', () => {
       ui.reportWeek = Number(b.dataset.week);
@@ -462,7 +565,8 @@ function scoreCard(ddayText) {
   const t = srs.today();
   const target = Number(state.settings.targetScore) || 800;
   const est = Engine.estimate(state);
-  const dday = ddayText ? `<span class="dday">${ddayText}</span>` : '';
+  // 점수 카드 전체가 버튼이라 안쪽은 span (누르면 '내 목표'로, 바깥 클릭은 막음)
+  const dday = ddayText ? `<span class="dday" role="button" data-me>${ddayText}</span>` : `<span class="dday add" role="button" data-me>시험일 고르기</span>`;
   const hasData = est.evCount > 0;
   const before = hasData ? Engine.estimate(state, srs.addDays(t, -7), { range: false }) : null;
   const beforeHas = state.attempts.some((a) => a.date <= srs.addDays(t, -7)) || (state.mocks || []).some((m) => m.date <= srs.addDays(t, -7));
@@ -1131,6 +1235,16 @@ function todayTasks(t = srs.today()) {
     },
     { key: 'vocab', name: '어휘 문제', done: vDone >= goal, min: vDone >= goal ? 0 : Math.max(1, Math.round(((goal - vDone) * 30) / 60)), sub: `${Math.min(vDone, goal)}/${goal}`, attr: 'data-vq="daily"', label: '어휘 문제 풀기' },
     { key: 'grammar', name: '문법 문제', done: gDone >= ggoal, min: gDone >= ggoal ? 0 : Math.max(1, Math.round(((ggoal - gDone) * 30) / 60)) + (gFresh ? 2 : 0), sub: gFresh && !gDone ? '처음이면 기초 3장부터' : `${Math.min(gDone, ggoal)}/${ggoal}`, attr: gFresh ? 'data-concept="basic-structure"' : 'data-vq="gdaily"', label: gFresh ? '문법 기초부터 시작' : '문법 문제 풀기' },
+    (() => {
+      // 마무리 단계: 틀린 문제 다시 풀기 (남아 있을 때만)
+      if (!G.wrongReview) return { hidden: true };
+      const open = Vocab.wrongQuestions(state, bank).filter((x) => !x.resolved).length;
+      const doneN = state.attempts.filter((a) => a.date === t && a.mode === 'wrong').length;
+      const need = Math.min(G.wrongReview, open + doneN);
+      if (!need) return { hidden: true };
+      const done = doneN >= need;
+      return { key: 'wrong', name: '오답 다시 풀기', done, min: done ? 0 : Math.max(1, Math.round(((need - doneN) * COST.q) / 60)), sub: `시험 전 마무리 ${Math.min(doneN, need)}/${need}`, attr: 'data-vq="wrong"', label: '오답 다시 풀기' };
+    })(),
     {
       key: 'reading',
       name: rot.readPart === 6 ? '장문 빈칸' : '독해',
@@ -1435,9 +1549,7 @@ function renderSettings() {
       <label class="field">목표 점수
         <input type="number" id="targetScore" min="10" max="990" step="5" value="${esc(s.targetScore)}" inputmode="numeric">
       </label>
-      <label class="field">시험 날짜
-        <input type="date" id="examDate" value="${esc(s.examDate)}">
-      </label>
+      <div class="field">${examPicker('examDate')}</div>
       <label class="field">하루 새 단어${s.dailyMinutes ? ' <small class="quiet">최대</small>' : ''}
         <input type="number" id="dailyNewWords" min="0" max="200" value="${esc(s.dailyNewWords)}" inputmode="numeric">
       </label>
@@ -1512,7 +1624,7 @@ function renderSettings() {
       <button class="btn ghost danger-text" id="reset">모든 학습 기록 지우기</button>
     </section>
 
-    <p class="version">토익 트레이너 v7 · 단어 · 어휘 · 문법 · 장문 빈칸 · 독해 · 듣기 · 약점 분석</p>
+    <p class="version">토익 트레이너 v7.1 · 단어 · 어휘 · 문법 · 장문 빈칸 · 독해 · 듣기 · 약점 분석</p>
   `;
 
   const num = (id, min, max) => {
@@ -1545,11 +1657,7 @@ function renderSettings() {
     persist();
   });
 
-  $view.querySelector('#examDate').addEventListener('change', (e) => {
-    state.settings.examDate = e.target.value;
-    persist();
-    toast('저장했어요');
-  });
+  bindExamPicker('examDate');
 
   if (tts.supported) {
     $view.querySelector('#autoSpeak').addEventListener('change', (e) => {
@@ -3380,6 +3488,8 @@ async function loadBuiltin() {
       bank = bank.concat(p7.questions);
     }
     quiz.setCorpus(buildCorpus());
+    const eres = await fetch('./data/exam-dates.json');
+    if (eres.ok) examDates = (await eres.json()).exams;
   } catch (e) {
     console.warn('내장 단어를 불러오지 못했어요', e);
   }

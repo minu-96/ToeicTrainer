@@ -863,3 +863,24 @@ mark.p7-ins { background: rgba(52, 199, 89, 0.22); color: inherit; border-radius
 .badge-grid small { font-size: 11px; color: var(--muted); }
 .badge-ok { font-size: 11px; font-weight: 700; color: var(--primary); }
 .seg.mini { grid-template-columns: repeat(2, 1fr); }
+
+/* ---------- v7.1: 시험 일정 ---------- */
+.hidden { display: none !important; }
+.phase-line { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--bg); font-size: 13px; color: var(--muted); text-align: left; }
+.phase-line b { color: var(--primary); margin-right: 4px; }
+.phase-steps { list-style: none; padding: 0; margin: 10px 0 4px; display: flex; gap: 4px; }
+.phase-steps li { flex: 1; padding: 6px 4px; border-radius: 10px; background: var(--bg); text-align: center; display: grid; }
+.phase-steps li b { font-size: 12px; }
+.phase-steps li small { font-size: 11px; color: var(--muted); }
+.phase-steps li.on { background: var(--primary); }
+.phase-steps li.on b, .phase-steps li.on small { color: #fff; }
+.pace { margin: 6px 0; padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+.pace.ok { background: rgba(52, 199, 89, 0.14); }
+.pace.tight { background: rgba(255, 159, 10, 0.16); }
+.pace.hard { background: rgba(255, 69, 58, 0.14); }
+.exam-notice { display: grid; gap: 6px; }
+.exam-notice small { color: var(--muted); font-size: 13px; }
+.row-btns { display: flex; gap: 8px; }
+.goal-card select, .goal-card input[type=date] { width: 100%; }
+.dday { border: 0; font: inherit; cursor: pointer; }
+.dday.add { background: var(--bg); color: var(--primary); font-weight: 700; }
