@@ -45,7 +45,8 @@ async def main():
         await pg.click("[data-tab=notes]")
         await pg.wait_for_selector(".note-list")
         notes = await pg.inner_text("#view")
-        c("문제 3" in notes, "오답노트: 미해결 문제 3개")
+        tabs = " ".join((await pg.inner_text(".notes-seg")).split())
+        c("문제 3" in tabs, "오답노트: 미해결 문제 3개")
         c("뜻을 몰라서" in notes, "오답노트: 틀린 이유 통계")
         await pg.click("[data-ntab=words]")
         c("2번 떨어짐" in await pg.inner_text("#view"), "오답노트: 자주 틀린 단어")
@@ -58,7 +59,7 @@ async def main():
         await pg.click("[data-report-send]")
         st = await pg.evaluate(GET)
         c(len(st.get("reports", [])) == 1, "신고 저장")
-        c("문제 2" in await pg.inner_text("#view"), "신고한 문제는 오답에서 빠짐")
+        c("문제 2" in " ".join((await pg.inner_text(".notes-seg")).split()), "신고한 문제는 오답에서 빠짐")
 
         # 오답만 다시 풀기: 두 번 연속 맞히면 해결
         for rnd in range(2):
@@ -75,7 +76,7 @@ async def main():
                 # 정답 고르기: 화면의 문제를 은행에서 찾아 정답 클릭
                 ans = await pg.evaluate("""async()=>{const bank=await (await fetch('data/vocab-questions.json')).json();
                     const btns=[...document.querySelectorAll('[data-choice]')];
-                    const texts=btns.map(b=>b.innerText.replace(/^\\d+\\s*/,'').trim());
+                    const texts=btns.map(b=>b.innerText.replace(/^[A-D]\\s*/,'').trim());
                     const q=bank.find(x=>x.choices.length===texts.length&&x.choices.every(c=>texts.includes(c)));
                     return q?btns[texts.indexOf(q.choices[q.answer])].dataset.choice:'0'}""")
                 await pg.click(f"[data-choice='{ans}']")
@@ -85,7 +86,7 @@ async def main():
                     break
         await pg.click("[data-go=notes]")
         await pg.click("[data-ntab=done]")
-        view = await pg.inner_text("#view")
+        view = " ".join((await pg.inner_text(".notes-seg")).split())
         c("해결 2" in view, "두 번 연속 정답 → 해결함 2")
 
         # 밀린 복습 더 하기 버튼 (상한을 낮춰 확인)
