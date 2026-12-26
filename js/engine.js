@@ -30,6 +30,7 @@ const RC_LIMIT_MS = 75 * 60 * 1000;
 
 // 문항 난이도 초기값 (기획서 5장)
 export const LEVEL_B = { basic: -1.0, mid: 0.0, adv: 1.2 };
+const P1_B = { basic: -1.6, mid: -0.9, adv: -0.2 }; // Part 1은 같은 수준이라도 다른 파트보다 쉬움
 const VOCAB_SKILLS = {
   form: { grammar: 0.6, vocab: 0.4 }, // 품사 자리
   colloc: { vocab: 1 }, // 어울리는 단어
@@ -47,6 +48,7 @@ const VOCAB_SKILLS = {
   p7insert: { reading: 1 }, // 문장 위치
   p7intent: { reading: 1 }, // 의도 파악
   p7link: { reading: 1 }, // 연계 (두 지문)
+  lc1: { lc_photo: 1 }, // 듣기 Part 1
   lc2: { lc_qr: 1 }, // 듣기 Part 2
   lc3: { lc_conv: 1 }, // 듣기 Part 3
   lc4: { lc_talk: 1 }, // 듣기 Part 4
@@ -55,7 +57,7 @@ const VOCAB_SKILLS = {
 const GRAMMAR_TYPE_SET = new Set(['tense', 'agree', 'voice', 'verbal', 'participle', 'relative', 'conj', 'pronoun', 'compare', 'cond']);
 // 브라우저 음성(TTS)은 실제 성우보다 쉬워서 듣기 증거는 무게를 낮춤 (기획서 위험 요소)
 const TTS_WEIGHT = 0.6;
-const LC_TYPES = new Set(['lc2', 'lc3', 'lc4']);
+const LC_TYPES = new Set(['lc1', 'lc2', 'lc3', 'lc4']);
 const WORD_ADJ = { meaning: -0.5, cloze: 0, word: 0.3, recall: 0.5 };
 const WORD_WEIGHT = 0.3; // 같은 단어를 반복하는 학습이라 증거 무게를 낮춤
 // 같은 문제를 다시 푼 기록: 해설을 본 뒤라 답을 기억해서 맞히는 경우가 많음 → 처음 푼 기록만 온전히 셈
@@ -138,7 +140,7 @@ export function evidence(state, upto = null) {
       const lc = LC_TYPES.has(a.type);
       const repeat = a.targetId && seenQ.has(a.targetId);
       if (a.targetId) seenQ.add(a.targetId);
-      ev.push({ skills, b: a.b ?? LEVEL_B[a.level] ?? 0, c: a.c ?? (a.type === 'lc2' ? 1 / 3 : 0.25), s, w: recency(a.date) * (lc ? TTS_WEIGHT : 1) * (repeat ? REPEAT_WEIGHT : 1), date: a.date });
+      ev.push({ skills, b: a.b ?? (a.type === 'lc1' ? P1_B : LEVEL_B)[a.level] ?? 0, c: a.c ?? (a.type === 'lc2' ? 1 / 3 : 0.25), s, w: recency(a.date) * (lc ? TTS_WEIGHT : 1) * (repeat ? REPEAT_WEIGHT : 1), date: a.date });
     } else if (a.kind === 'word') {
       const key = a.targetId + '|' + a.date; // 하루 첫 답만 인정
       if (seenWordDay.has(key)) continue;
@@ -221,7 +223,7 @@ export function abilities(state, upto = null) {
   const lcMu = mu0 + 0.3 * (rcMean - mu0);
   const LCK = ['lc_photo', 'lc_qr', 'lc_conv', 'lc_talk'];
   for (const k of LCK) out[k] = posterior(ev, k, lcMu);
-  // 증거가 적은 듣기 기술(특히 앱에 없는 Part 1)은 측정된 다른 듣기 기술에서 출발
+  // 증거가 적은 듣기 기술은 측정된 다른 듣기 기술에서 출발
   // (안 하면 RC가 강하고 LC가 약한 사람의 LC를 크게 높게 봄)
   const measured = LCK.filter((k) => out[k].weight >= 5);
   if (measured.length) {

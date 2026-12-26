@@ -20,6 +20,8 @@ async def main():
             # Part 2 오늘 몫(15)을 이미 다 들음 + 어휘 오답 25개
             st["attempts"] = [{"id": f"l{i}", "date": today(), "at": now + i, "kind": "question", "type": "lc2", "module": "listening", "part": 2,
                                "level": "basic", "correct": True, "timeMs": 8000, "targetMs": 60000, "targetId": q["id"], "mode": "lc2"} for i, q in enumerate(p2[:15])]
+            st["attempts"] += [{"id": f"p{i}", "date": today(), "at": now + 50 + i, "kind": "question", "type": "lc1", "module": "listening", "part": 1,
+                                "level": "basic", "correct": True, "timeMs": 8000, "targetMs": 60000, "targetId": f"l1-0{i + 1}a", "mode": "lc1"} for i in range(2)]
             for i, q in enumerate([x for x in vb if not x.get("test")][:25]):
                 st["attempts"].append({"id": f"v{i}", "date": today(1), "at": now - 9000 + i, "kind": "question", "type": q["type"], "module": "vocab", "part": 5,
                                        "level": q["level"], "correct": False, "timeMs": 9000, "targetMs": 20000, "targetId": q["id"], "mode": "daily"})
@@ -29,7 +31,7 @@ async def main():
         await seed(pg, m)
 
         todo = await pg.inner_text(".todo-list")
-        c("Part 2 응답 15/15" in todo and "세트 0/1" in todo, "듣기: Part 2 다 했어도 대화·담화 세트가 남음")
+        c("응답 15/15" in todo and "세트 0/1" in todo, "듣기: Part 2 다 했어도 대화·담화 세트가 남음")
         c("독해" in todo or "장문 빈칸" in todo, "오늘 할 일에 독해(또는 장문 빈칸) 지문 1개")
         lc_btn = pg.locator(".todo-list li", has_text="듣기")
         c(await lc_btn.count() >= 1, "듣기 항목")

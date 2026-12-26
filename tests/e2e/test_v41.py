@@ -22,7 +22,7 @@ async def main():
         mins = int("".join(ch for ch in meta.split("분")[0] if ch.isdigit()))
         c(mins <= 17, f"오늘 할 일 약 {mins}분 (15분 선택)")
         todo = await pg.inner_text(".todo-list")
-        c("Part 2 응답 0/10" in todo and "0/5" in todo, "듣기 10 · 어휘/문법 5로 줄어듦")
+        c("응답 0/10" in todo and "0/5" in todo, "듣기 10 · 어휘/문법 5로 줄어듦")
         # 설정에서 60분으로
         await pg.click("[data-go=settings]") if await pg.locator("[data-go=settings]").count() else await pg.click(".icon-btn")
         await pg.wait_for_selector("#dailyMinutes")
@@ -52,12 +52,12 @@ async def main():
                 await pg.click("#lc-next")
         await pg.click("#quit")
         st = await pg.evaluate(GET)
-        wrong = [a for a in st["attempts"] if a.get("type") == "lc2" and not a["correct"]]
+        wrong = [a for a in st["attempts"] if a.get("type") in ("lc1", "lc2") and not a["correct"]]
         await pg.click("[data-tab=notes]")
         await pg.click("[data-ntab=lc]")
         nv = await pg.inner_text("#view")
         if wrong:
-            c("Part 2 응답" in nv and await pg.locator("[data-lc=lcwrong]").count() == 1, "오답 탭: 듣기 오답과 다시 듣기")
+            c(("Part 2 응답" in nv or "Part 1 사진" in nv) and await pg.locator("[data-lc=lcwrong]").count() == 1, "오답 탭: 듣기 오답과 다시 듣기")
             await pg.click("[data-lc=lcwrong]")
             await pg.wait_for_selector("[data-lchoice]")
             c(await pg.locator(".study-top .count").inner_text() == f"1/{len(wrong)}", "틀린 문제만 다시")

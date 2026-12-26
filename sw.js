@@ -1,5 +1,5 @@
 // 앱 파일을 바꾸면 이 버전을 올려야 휴대폰에서 새 버전으로 바뀐다.
-const CACHE = 'toeic-trainer-v23';
+const CACHE = 'toeic-trainer-v24';
 
 const ASSETS = [
   './',
@@ -26,6 +26,31 @@ const ASSETS = [
   './data/part6.json',
   './data/part7.json',
   './data/listening.json',
+  './data/part1.json',
+  './photos/01-library.webp',
+  './photos/02-meeting.webp',
+  './photos/03-terrace.webp',
+  './photos/04-truck.webp',
+  './photos/05-flowers.webp',
+  './photos/06-bicycle.webp',
+  './photos/07-lobby.webp',
+  './photos/08-kitchen.webp',
+  './photos/09-grocery.webp',
+  './photos/10-bikes.webp',
+  './photos/11-harbor.webp',
+  './photos/12-painter.webp',
+  './photos/13-platform.webp',
+  './photos/14-headset.webp',
+  './photos/15-mechanic.webp',
+  './photos/16-market.webp',
+  './photos/17-construction.webp',
+  './photos/18-leaves.webp',
+  './photos/19-guitar.webp',
+  './photos/20-stairs.webp',
+  './photos/21-copier.webp',
+  './photos/22-microscope.webp',
+  './photos/23-conference.webp',
+  './photos/24-bridge.webp',
   './js/listening.js',
   './js/plan.js',
   './js/analysis.js',

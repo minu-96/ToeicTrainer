@@ -1,8 +1,9 @@
-// 듣기 (Part 2 응답, Part 3 대화, Part 4 담화, 받아쓰기)
+// 듣기 (Part 1 사진, Part 2 응답, Part 3 대화, Part 4 담화, 받아쓰기)
 import * as srs from './srs.js';
 
 export const LC_TARGET_MS = 60000; // 음성 길이가 달라서 시간 감점은 거의 안 함
 export const DAILY_P2 = 10;
+export const EXAM_P1 = 6; // 실제 시험의 Part 1 문항 수
 export const DICT_N = 5;
 export const REASONS = [
   ['listen', '못 알아들음'],
@@ -10,7 +11,7 @@ export const REASONS = [
   ['meaning', '뜻 몰라서'],
   ['mistake', '실수'],
 ];
-export const TYPE_NAMES = { lc2: 'Part 2 응답', lc3: 'Part 3 대화', lc4: 'Part 4 담화' };
+export const TYPE_NAMES = { lc1: 'Part 1 사진', lc2: 'Part 2 응답', lc3: 'Part 3 대화', lc4: 'Part 4 담화' };
 
 function shuffle(a) {
   const b = [...a];
@@ -44,6 +45,21 @@ export function buildPart2(state, items, settings, t, n = DAILY_P2) {
     .filter((q) => state.qprog[q.id] && !due.includes(q))
     .sort((a, b) => (state.qprog[a.id].last || '').localeCompare(state.qprog[b.id].last || ''));
   return [...due, ...fresh, ...old].slice(0, n);
+}
+
+// Part 1: 고르는 순서는 Part 2와 같고, 한 번에 같은 사진이 두 번 나오지 않게.
+// 새 문제는 아직 안 본 사진부터 (사진 하나에 문제가 두 개씩 있음)
+export function buildPhotos(state, items, settings, t, n = 2) {
+  const seen = new Set(items.filter((q) => state.qprog[q.id]).map((q) => q.photo));
+  const all = buildPart2(state, items, settings, t, items.length);
+  const isNew = (q) => !state.qprog[q.id];
+  const order = [...all.filter((q) => !isNew(q) && state.qprog[q.id].srs?.due <= t), ...all.filter((q) => isNew(q) && !seen.has(q.photo)), ...all.filter((q) => isNew(q) && seen.has(q.photo)), ...all];
+  const out = [];
+  for (const q of order) {
+    if (out.length >= n) break;
+    if (!out.some((x) => x.photo === q.photo)) out.push(q);
+  }
+  return out;
 }
 
 // Part 3·4: 세트 하나 고르기 (다시 풀 문제가 있는 세트 → 안 푼 세트 → 오래된 세트)
@@ -109,6 +125,6 @@ export function dictCompare(answer, typed) {
   return { marks, score: A.length ? ok.filter(Boolean).length / A.length : 0 };
 }
 
-export function todayCount(state, t = srs.today()) {
-  return state.attempts.filter((a) => a.kind === 'question' && a.type === 'lc2' && a.date === t).length;
+export function todayCount(state, t = srs.today(), type = 'lc2') {
+  return state.attempts.filter((a) => a.kind === 'question' && a.type === type && a.date === t).length;
 }

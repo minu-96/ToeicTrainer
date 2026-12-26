@@ -1,0 +1,1346 @@
+[
+ {
+  "id": "l1-01a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "01-library",
+  "choices": [
+   "She is reaching for a book on a shelf.",
+   "She is reading a book at a desk.",
+   "She is closing a window.",
+   "She is putting on a sweater."
+  ],
+  "ko": [
+   "선반에 있는 책을 향해 손을 뻗고 있다.",
+   "책상에서 책을 읽고 있다.",
+   "창문을 닫고 있다.",
+   "스웨터를 입는 중이다."
+  ],
+  "traps": [
+   "",
+   "동작이 달라요",
+   "사진에 없어요",
+   "입는 중이 아니라 입은 상태"
+  ],
+  "answer": 0,
+  "explanation": "reach for는 \"~을 향해 손을 뻗다\"예요. book이 들렸다고 고르면 안 되고 동작까지 맞아야 해요. putting on은 입는 동작, wearing은 입고 있는 상태예요."
+ },
+ {
+  "id": "l1-01b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "01-library",
+  "choices": [
+   "She is paying for some books at a counter.",
+   "Some books are being loaded onto a cart.",
+   "Some chairs are stacked against a wall.",
+   "She is holding some books in one hand."
+  ],
+  "ko": [
+   "계산대에서 책값을 내고 있다.",
+   "책을 수레에 싣는 중이다.",
+   "의자가 벽에 기대어 쌓여 있다.",
+   "한 손에 책 몇 권을 들고 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "지금 하는 중이 아니에요",
+   "사진에 없어요",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "눈에 띄는 손동작 말고 다른 손에 든 것도 정답이 될 수 있어요. are being loaded는 \"지금 싣는 중\"이라 그 동작이 보여야 해요."
+ },
+ {
+  "id": "l1-02a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "02-meeting",
+  "choices": [
+   "A man is erasing a whiteboard.",
+   "A man is handing out some papers.",
+   "A man is pointing at a whiteboard.",
+   "A man is hanging a picture on the wall."
+  ],
+  "ko": [
+   "남자가 화이트보드를 지우고 있다.",
+   "남자가 종이를 나눠 주고 있다.",
+   "남자가 화이트보드를 가리키고 있다.",
+   "남자가 벽에 그림을 걸고 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "동작이 달라요",
+   "",
+   "사진에 없어요"
+  ],
+  "answer": 2,
+  "explanation": "point at은 \"~을 가리키다\"예요. whiteboard가 두 번 나와서 동사(pointing / erasing)로 갈려요."
+ },
+ {
+  "id": "l1-02b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "02-meeting",
+  "choices": [
+   "Some people are leaving a meeting room.",
+   "Some people are seated around a table.",
+   "Some people are applauding a speaker.",
+   "Some coffee is being poured into a cup."
+  ],
+  "ko": [
+   "몇 사람이 회의실에서 나가고 있다.",
+   "몇 사람이 탁자 둘레에 앉아 있다.",
+   "몇 사람이 발표자에게 박수를 치고 있다.",
+   "컵에 커피를 따르는 중이다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "",
+   "동작이 달라요",
+   "지금 하는 중이 아니에요"
+  ],
+  "answer": 1,
+  "explanation": "be seated는 \"앉아 있다\"예요. 컵이 보여도 따르는 사람이 없으면 is being poured는 틀려요."
+ },
+ {
+  "id": "l1-03a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "03-terrace",
+  "choices": [
+   "Some chairs have been stacked in a corner.",
+   "Some umbrellas have been folded up.",
+   "Customers are seated at an outdoor café.",
+   "A server is clearing a table."
+  ],
+  "ko": [
+   "의자가 구석에 쌓여 있다.",
+   "파라솔 몇 개가 접혀 있다.",
+   "손님들이 야외 카페에 앉아 있다.",
+   "종업원이 탁자를 치우고 있다."
+  ],
+  "traps": [
+   "상태가 달라요",
+   "",
+   "사진에 없어요",
+   "사진에 없어요"
+  ],
+  "answer": 1,
+  "explanation": "사람이 없는 사진에서는 사람이 주어인 문장을 바로 지우세요. have been folded up은 \"접힌 상태\"예요."
+ },
+ {
+  "id": "l1-03b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "03-terrace",
+  "choices": [
+   "Some potted plants have been placed along a wall.",
+   "Some plants are being watered.",
+   "The tables have been set for a meal.",
+   "Some tablecloths are being folded."
+  ],
+  "ko": [
+   "화분이 벽을 따라 놓여 있다.",
+   "식물에 물을 주는 중이다.",
+   "탁자에 식사가 차려져 있다.",
+   "식탁보를 개는 중이다."
+  ],
+  "traps": [
+   "",
+   "지금 하는 중이 아니에요",
+   "상태가 달라요",
+   "지금 하는 중이 아니에요"
+  ],
+  "answer": 0,
+  "explanation": "have been placed(놓여 있다)는 결과라서 사람이 없어도 맞아요. are being watered는 물 주는 사람이 보여야 해요."
+ },
+ {
+  "id": "l1-04a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "04-truck",
+  "choices": [
+   "The men are opening some boxes.",
+   "The men are repairing a truck.",
+   "The men are taking off their helmets.",
+   "The men are holding a large box together."
+  ],
+  "ko": [
+   "남자들이 상자를 열고 있다.",
+   "남자들이 트럭을 고치고 있다.",
+   "남자들이 안전모를 벗고 있다.",
+   "남자들이 큰 상자를 함께 들고 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "동작이 달라요",
+   "동작이 달라요",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "box, truck, helmet이 모두 사진에 있어서 동사를 들어야 풀려요. 두 사람이 상자를 같이 들고 있어요."
+ },
+ {
+  "id": "l1-04b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "04-truck",
+  "choices": [
+   "Some boxes are being weighed on a scale.",
+   "A truck is being washed.",
+   "Some boxes have been stacked on the ground.",
+   "A worker is closing the door of a truck."
+  ],
+  "ko": [
+   "상자의 무게를 재는 중이다.",
+   "트럭을 세차하는 중이다.",
+   "상자들이 바닥에 쌓여 있다.",
+   "작업자가 트럭 문을 닫고 있다."
+  ],
+  "traps": [
+   "지금 하는 중이 아니에요",
+   "지금 하는 중이 아니에요",
+   "",
+   "동작이 달라요"
+  ],
+  "answer": 2,
+  "explanation": "be stacked는 \"쌓여 있다\"예요. 사람 옆에 있는 사물의 상태를 묻는 문제가 자주 나와요."
+ },
+ {
+  "id": "l1-05a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "05-flowers",
+  "choices": [
+   "He is planting some trees.",
+   "He is washing a window.",
+   "He is watering some plants.",
+   "He is tying his apron."
+  ],
+  "ko": [
+   "나무를 심고 있다.",
+   "창문을 닦고 있다.",
+   "식물에 물을 주고 있다.",
+   "앞치마를 묶고 있다."
+  ],
+  "traps": [
+   "비슷한 소리",
+   "동작이 달라요",
+   "",
+   "동작이 달라요"
+  ],
+  "answer": 2,
+  "explanation": "water는 동사로 \"물을 주다\"예요. plants(식물)와 planting(심는 중)은 소리가 비슷해서 자주 함정으로 나와요."
+ },
+ {
+  "id": "l1-05b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "05-flowers",
+  "choices": [
+   "A man is seated on a bench.",
+   "Some flowerpots have been arranged on a bench.",
+   "Some flowers are being arranged in a vase.",
+   "A door is being painted."
+  ],
+  "ko": [
+   "남자가 긴 의자에 앉아 있다.",
+   "화분이 긴 의자 위에 놓여 있다.",
+   "꽃을 꽃병에 꽂는 중이다.",
+   "문을 칠하는 중이다."
+  ],
+  "traps": [
+   "상태가 달라요",
+   "",
+   "지금 하는 중이 아니에요",
+   "지금 하는 중이 아니에요"
+  ],
+  "answer": 1,
+  "explanation": "have been arranged는 \"정리되어 있다\"예요. 같은 arranged라도 are being arranged는 지금 하는 동작이에요."
+ },
+ {
+  "id": "l1-06a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "06-bicycle",
+  "choices": [
+   "She is riding a bicycle.",
+   "She is repairing a bicycle.",
+   "She is swimming in a river.",
+   "She is putting on a helmet."
+  ],
+  "ko": [
+   "자전거를 타고 있다.",
+   "자전거를 고치고 있다.",
+   "강에서 수영하고 있다.",
+   "헬멧을 쓰는 중이다."
+  ],
+  "traps": [
+   "",
+   "동작이 달라요",
+   "동작이 달라요",
+   "입는 중이 아니라 입은 상태"
+  ],
+  "answer": 0,
+  "explanation": "헬멧은 이미 쓰고 있어서 wearing이 맞고, putting on(쓰는 중)은 틀려요. Part 1에서 가장 자주 나오는 함정이에요."
+ },
+ {
+  "id": "l1-06b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "06-bicycle",
+  "choices": [
+   "A cyclist is drinking from a bottle.",
+   "A bicycle is being locked to a fence.",
+   "Some people are rowing a boat on the river.",
+   "A cyclist is wearing a helmet."
+  ],
+  "ko": [
+   "자전거를 탄 사람이 병에 든 것을 마시고 있다.",
+   "자전거를 울타리에 잠그는 중이다.",
+   "사람들이 강에서 노를 젓고 있다.",
+   "자전거를 탄 사람이 헬멧을 쓰고 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "지금 하는 중이 아니에요",
+   "사진에 없어요",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "cyclist는 \"자전거 타는 사람\"이에요. wearing은 이미 쓰고 있는 상태를 말해요."
+ },
+ {
+  "id": "l1-07a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "07-lobby",
+  "choices": [
+   "A man and a woman are sitting on a sofa.",
+   "A man is opening his briefcase.",
+   "A woman is looking out a window.",
+   "A man and a woman are shaking hands."
+  ],
+  "ko": [
+   "남자와 여자가 소파에 앉아 있다.",
+   "남자가 서류 가방을 열고 있다.",
+   "여자가 창밖을 보고 있다.",
+   "남자와 여자가 악수하고 있다."
+  ],
+  "traps": [
+   "상태가 달라요",
+   "동작이 달라요",
+   "동작이 달라요",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "shake hands는 \"악수하다\"예요. 소파와 가방은 사진에 있지만 앉거나 여는 사람은 없어요."
+ },
+ {
+  "id": "l1-07b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "07-lobby",
+  "choices": [
+   "A woman is watering a plant.",
+   "They are carrying a sofa.",
+   "A woman is holding a document.",
+   "They are waiting in line at a counter."
+  ],
+  "ko": [
+   "여자가 식물에 물을 주고 있다.",
+   "소파를 옮기고 있다.",
+   "여자가 서류를 들고 있다.",
+   "창구에서 줄을 서 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "동작이 달라요",
+   "",
+   "동작이 달라요"
+  ],
+  "answer": 2,
+  "explanation": "여러 명이 나오면 가운데가 아니라 옆 사람을 묻기도 해요. 왼쪽 여자가 서류를 들고 있어요."
+ },
+ {
+  "id": "l1-08a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "08-kitchen",
+  "choices": [
+   "He is washing some dishes in a sink.",
+   "He is stirring food in a pan.",
+   "He is cutting some vegetables.",
+   "He is serving food to a customer."
+  ],
+  "ko": [
+   "싱크대에서 설거지하고 있다.",
+   "프라이팬에 든 음식을 젓고 있다.",
+   "채소를 썰고 있다.",
+   "손님에게 음식을 내고 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "",
+   "동작이 달라요",
+   "동작이 달라요"
+  ],
+  "answer": 1,
+  "explanation": "stir는 \"젓다\"예요. 주방 사진에서는 stir, pour, chop, serve가 자주 나와요."
+ },
+ {
+  "id": "l1-08b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "08-kitchen",
+  "choices": [
+   "Some pans are hanging from a rack.",
+   "Some pans are being dried with a towel.",
+   "A chef is taking off his apron.",
+   "Some plates have been stacked beside a stove."
+  ],
+  "ko": [
+   "프라이팬 몇 개가 걸이에 걸려 있다.",
+   "프라이팬을 수건으로 닦는 중이다.",
+   "요리사가 앞치마를 벗고 있다.",
+   "접시가 가스레인지 옆에 쌓여 있다."
+  ],
+  "traps": [
+   "",
+   "지금 하는 중이 아니에요",
+   "동작이 달라요",
+   "사진에 없어요"
+  ],
+  "answer": 0,
+  "explanation": "be hanging from은 \"~에 걸려 있다\"예요. 사람이 크게 나와도 배경의 사물이 정답일 수 있어요."
+ },
+ {
+  "id": "l1-09a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "09-grocery",
+  "choices": [
+   "He is reaching for some fruit.",
+   "He is paying for some fruit.",
+   "He is eating an apple.",
+   "He is unloading a truck."
+  ],
+  "ko": [
+   "과일을 향해 손을 뻗고 있다.",
+   "과일값을 내고 있다.",
+   "사과를 먹고 있다.",
+   "트럭에서 짐을 내리고 있다."
+  ],
+  "traps": [
+   "",
+   "동작이 달라요",
+   "동작이 달라요",
+   "사진에 없어요"
+  ],
+  "answer": 0,
+  "explanation": "reaching for와 paying for는 for가 같아서 앞 동사를 정확히 들어야 해요."
+ },
+ {
+  "id": "l1-09b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "09-grocery",
+  "choices": [
+   "Some fruit is being picked from a tree.",
+   "Shopping carts have been lined up outside a store.",
+   "The shelves in a store are empty.",
+   "Some fruit is on display in a store."
+  ],
+  "ko": [
+   "나무에서 과일을 따는 중이다.",
+   "쇼핑 카트가 가게 밖에 줄지어 있다.",
+   "가게 선반이 비어 있다.",
+   "가게에 과일이 진열되어 있다."
+  ],
+  "traps": [
+   "지금 하는 중이 아니에요",
+   "위치가 달라요",
+   "상태가 달라요",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "be on display는 \"진열되어 있다\"예요. displayed와 함께 상점 사진의 단골 정답이에요."
+ },
+ {
+  "id": "l1-10a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "10-bikes",
+  "choices": [
+   "Some people are riding bicycles along a street.",
+   "Some bicycles are being loaded onto a truck.",
+   "Some bicycles are parked outside a building.",
+   "A bicycle has fallen over."
+  ],
+  "ko": [
+   "사람들이 길을 따라 자전거를 타고 있다.",
+   "자전거를 트럭에 싣는 중이다.",
+   "자전거 몇 대가 건물 밖에 세워져 있다.",
+   "자전거 한 대가 넘어져 있다."
+  ],
+  "traps": [
+   "사진에 없어요",
+   "지금 하는 중이 아니에요",
+   "",
+   "상태가 달라요"
+  ],
+  "answer": 2,
+  "explanation": "be parked는 자동차뿐 아니라 자전거에도 써요. 사람이 없으니 riding은 바로 지울 수 있어요."
+ },
+ {
+  "id": "l1-10b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "10-bikes",
+  "choices": [
+   "The pavement is being repaired.",
+   "A tree is casting a shadow on the pavement.",
+   "Some trees are being trimmed.",
+   "Some baskets are being sold on the street."
+  ],
+  "ko": [
+   "길바닥을 고치는 중이다.",
+   "나무가 길바닥에 그림자를 드리우고 있다.",
+   "나무를 다듬는 중이다.",
+   "길에서 바구니를 팔고 있다."
+  ],
+  "traps": [
+   "지금 하는 중이 아니에요",
+   "",
+   "지금 하는 중이 아니에요",
+   "사진에 없어요"
+  ],
+  "answer": 1,
+  "explanation": "cast a shadow는 \"그림자를 드리우다\"예요. 어려운 문제에서는 그림자나 반사된 모습이 정답으로 나와요."
+ },
+ {
+  "id": "l1-11a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "11-harbor",
+  "choices": [
+   "Some boats are being painted.",
+   "Some boats are tied to a dock.",
+   "Some passengers are boarding a boat.",
+   "A boat is passing under a bridge."
+  ],
+  "ko": [
+   "배를 칠하는 중이다.",
+   "배 몇 척이 부두에 묶여 있다.",
+   "승객들이 배에 타고 있다.",
+   "배가 다리 밑을 지나고 있다."
+  ],
+  "traps": [
+   "지금 하는 중이 아니에요",
+   "",
+   "사진에 없어요",
+   "사진에 없어요"
+  ],
+  "answer": 1,
+  "explanation": "be tied to는 \"~에 묶여 있다\", dock은 \"부두\"예요. 항구 사진에서는 be docked, be tied up도 나와요."
+ },
+ {
+  "id": "l1-11b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "11-harbor",
+  "choices": [
+   "Some houses overlook the water.",
+   "Some fishermen are pulling in a net.",
+   "Some ropes are being cut.",
+   "The boats have been pulled up onto the shore."
+  ],
+  "ko": [
+   "집들이 물가를 내려다보고 있다.",
+   "어부들이 그물을 당기고 있다.",
+   "밧줄을 자르는 중이다.",
+   "배가 물가로 끌어 올려져 있다."
+  ],
+  "traps": [
+   "",
+   "사진에 없어요",
+   "지금 하는 중이 아니에요",
+   "위치가 달라요"
+  ],
+  "answer": 0,
+  "explanation": "overlook은 건물이 주어면 \"~이 내려다보이다\"예요. 사람이 보는 뜻이 아니에요."
+ },
+ {
+  "id": "l1-12a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "12-painter",
+  "choices": [
+   "He is climbing over a wall.",
+   "He is carrying a ladder.",
+   "He is cleaning a window.",
+   "He is painting a wall."
+  ],
+  "ko": [
+   "벽을 넘어가고 있다.",
+   "사다리를 나르고 있다.",
+   "창문을 닦고 있다.",
+   "벽을 칠하고 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "동작이 달라요",
+   "동작이 달라요",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "wall, ladder, window가 모두 사진에 있어요. 손에 든 롤러가 하는 일을 보면 painting이에요."
+ },
+ {
+  "id": "l1-12b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "12-painter",
+  "choices": [
+   "A ladder is lying on the ground.",
+   "A man is pouring paint into a bucket.",
+   "A man is standing on a ladder.",
+   "A window is being installed."
+  ],
+  "ko": [
+   "사다리가 바닥에 눕혀 있다.",
+   "남자가 통에 페인트를 붓고 있다.",
+   "남자가 사다리 위에 서 있다.",
+   "창문을 설치하는 중이다."
+  ],
+  "traps": [
+   "상태가 달라요",
+   "동작이 달라요",
+   "",
+   "지금 하는 중이 아니에요"
+  ],
+  "answer": 2,
+  "explanation": "동작(칠하기) 말고 자세(서 있기)와 위치(사다리 위)를 묻기도 해요."
+ },
+ {
+  "id": "l1-13a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "13-platform",
+  "choices": [
+   "Some people are getting off a train.",
+   "Some people are sitting on a bench.",
+   "Some people are standing on a platform.",
+   "Some people are packing their suitcases."
+  ],
+  "ko": [
+   "몇 사람이 기차에서 내리고 있다.",
+   "몇 사람이 긴 의자에 앉아 있다.",
+   "몇 사람이 승강장에 서 있다.",
+   "몇 사람이 여행 가방을 싸고 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "사진에 없어요",
+   "",
+   "동작이 달라요"
+  ],
+  "answer": 2,
+  "explanation": "platform은 \"승강장\"이에요. 기차가 보여도 내리는 사람은 없어요."
+ },
+ {
+  "id": "l1-13b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "13-platform",
+  "choices": [
+   "Travelers are putting on their backpacks.",
+   "Travelers are lined up next to a train.",
+   "Luggage is being loaded onto a bus.",
+   "Passengers are handing their tickets to a clerk."
+  ],
+  "ko": [
+   "여행객들이 배낭을 메는 중이다.",
+   "여행객들이 기차 옆에 줄지어 서 있다.",
+   "짐을 버스에 싣는 중이다.",
+   "승객들이 직원에게 표를 건네고 있다."
+  ],
+  "traps": [
+   "입는 중이 아니라 입은 상태",
+   "",
+   "사진에 없어요",
+   "사진에 없어요"
+  ],
+  "answer": 1,
+  "explanation": "be lined up은 \"줄지어 있다\"예요. 배낭은 이미 메고 있어서 putting on은 틀려요."
+ },
+ {
+  "id": "l1-14a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "14-headset",
+  "choices": [
+   "She is typing on a keyboard.",
+   "She is talking on a mobile phone.",
+   "She is drinking from a cup.",
+   "She is plugging in a lamp."
+  ],
+  "ko": [
+   "키보드를 치고 있다.",
+   "휴대폰으로 통화하고 있다.",
+   "컵에 든 것을 마시고 있다.",
+   "스탠드의 플러그를 꽂고 있다."
+  ],
+  "traps": [
+   "",
+   "사진에 없어요",
+   "동작이 달라요",
+   "동작이 달라요"
+  ],
+  "answer": 0,
+  "explanation": "컵과 스탠드는 책상 위에 있을 뿐이에요. 두 손은 키보드 위에 있어요."
+ },
+ {
+  "id": "l1-14b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "14-headset",
+  "choices": [
+   "She is adjusting her glasses.",
+   "She is writing in a notebook.",
+   "A monitor is being moved to another desk.",
+   "She is wearing a headset."
+  ],
+  "ko": [
+   "안경을 고쳐 쓰고 있다.",
+   "공책에 쓰고 있다.",
+   "모니터를 다른 책상으로 옮기는 중이다.",
+   "헤드셋을 쓰고 있다."
+  ],
+  "traps": [
+   "사진에 없어요",
+   "동작이 달라요",
+   "지금 하는 중이 아니에요",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "한 사람만 나오면 동작과 차림새 둘 다 정답 후보예요. 헤드셋을 쓴 상태라 wearing이 맞아요."
+ },
+ {
+  "id": "l1-15a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "15-mechanic",
+  "choices": [
+   "He is driving a car.",
+   "He is washing a car.",
+   "He is putting on a pair of gloves.",
+   "He is repairing a car."
+  ],
+  "ko": [
+   "자동차를 운전하고 있다.",
+   "자동차를 세차하고 있다.",
+   "장갑을 끼는 중이다.",
+   "자동차를 고치고 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "동작이 달라요",
+   "입는 중이 아니라 입은 상태",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "네 문장에 모두 사진 속 물건이 나와요. 엔진에 공구를 쓰고 있으니 repairing이에요."
+ },
+ {
+  "id": "l1-15b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "15-mechanic",
+  "choices": [
+   "The hood of a car is being painted.",
+   "A tire is being replaced.",
+   "The hood of a car has been raised.",
+   "Some tools are scattered on the floor."
+  ],
+  "ko": [
+   "자동차 보닛을 칠하는 중이다.",
+   "타이어를 가는 중이다.",
+   "자동차 보닛이 올라가 있다.",
+   "공구가 바닥에 흩어져 있다."
+  ],
+  "traps": [
+   "지금 하는 중이 아니에요",
+   "지금 하는 중이 아니에요",
+   "",
+   "위치가 달라요"
+  ],
+  "answer": 2,
+  "explanation": "hood는 자동차 \"보닛\"이에요. 공구는 바닥이 아니라 이동식 선반 위에 있어요."
+ },
+ {
+  "id": "l1-16a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "16-market",
+  "choices": [
+   "Some vegetables are being washed.",
+   "Some vegetables are displayed on a table.",
+   "A vendor is weighing some fruit.",
+   "Customers are waiting in line at a stall."
+  ],
+  "ko": [
+   "채소를 씻는 중이다.",
+   "채소가 탁자 위에 진열되어 있다.",
+   "상인이 과일 무게를 재고 있다.",
+   "손님들이 가판대에서 줄을 서 있다."
+  ],
+  "traps": [
+   "지금 하는 중이 아니에요",
+   "",
+   "사진에 없어요",
+   "사진에 없어요"
+  ],
+  "answer": 1,
+  "explanation": "저울이 보여도 무게를 재는 사람은 없어요. 사람 없는 사진의 정답은 대부분 사물의 상태예요."
+ },
+ {
+  "id": "l1-16b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "16-market",
+  "choices": [
+   "Some produce has been put in baskets.",
+   "An awning is being taken down.",
+   "Some baskets are being woven.",
+   "All of the crates are empty."
+  ],
+  "ko": [
+   "농산물이 바구니에 담겨 있다.",
+   "차양을 걷는 중이다.",
+   "바구니를 짜는 중이다.",
+   "상자가 모두 비어 있다."
+  ],
+  "traps": [
+   "",
+   "지금 하는 중이 아니에요",
+   "지금 하는 중이 아니에요",
+   "상태가 달라요"
+  ],
+  "answer": 0,
+  "explanation": "produce는 명사로 \"농산물\"이에요. 앞을 세게 읽어요(PRO-duce). awning은 \"차양\"이에요."
+ },
+ {
+  "id": "l1-17a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "17-construction",
+  "choices": [
+   "They are looking at a drawing on a table.",
+   "They are building a wooden table.",
+   "They are climbing a ladder.",
+   "They are taking off their helmets."
+  ],
+  "ko": [
+   "탁자 위의 도면을 보고 있다.",
+   "나무 탁자를 만들고 있다.",
+   "사다리를 오르고 있다.",
+   "안전모를 벗고 있다."
+  ],
+  "traps": [
+   "",
+   "동작이 달라요",
+   "사진에 없어요",
+   "동작이 달라요"
+  ],
+  "answer": 0,
+  "explanation": "drawing은 여기서 \"도면\"이에요. 공사장이라고 building을 고르면 함정이에요."
+ },
+ {
+  "id": "l1-17b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "17-construction",
+  "choices": [
+   "They are facing each other across a table.",
+   "A document is being rolled up.",
+   "Some wood is being unloaded from a truck.",
+   "They are wearing safety vests."
+  ],
+  "ko": [
+   "탁자를 사이에 두고 마주 보고 있다.",
+   "문서를 둘둘 마는 중이다.",
+   "트럭에서 목재를 내리는 중이다.",
+   "안전 조끼를 입고 있다."
+  ],
+  "traps": [
+   "위치가 달라요",
+   "지금 하는 중이 아니에요",
+   "사진에 없어요",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "두 사람은 나란히(side by side) 서 있어서 facing each other는 틀려요."
+ },
+ {
+  "id": "l1-18a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "18-leaves",
+  "choices": [
+   "He is sleeping on a bench.",
+   "He is planting a tree.",
+   "He is sweeping a path.",
+   "He is pushing a wheelbarrow."
+  ],
+  "ko": [
+   "긴 의자에서 자고 있다.",
+   "나무를 심고 있다.",
+   "길을 쓸고 있다.",
+   "손수레를 밀고 있다."
+  ],
+  "traps": [
+   "비슷한 소리",
+   "동작이 달라요",
+   "",
+   "동작이 달라요"
+  ],
+  "answer": 2,
+  "explanation": "sweep(쓸다)과 sleep(자다)은 소리가 비슷해요. 손에 빗자루(broom)를 들고 있어요."
+ },
+ {
+  "id": "l1-18b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "18-leaves",
+  "choices": [
+   "Some branches are being cut.",
+   "The wheelbarrows are filled with leaves.",
+   "The path is covered with snow.",
+   "The benches are being painted."
+  ],
+  "ko": [
+   "나뭇가지를 자르는 중이다.",
+   "손수레에 나뭇잎이 가득하다.",
+   "길이 눈으로 덮여 있다.",
+   "긴 의자를 칠하는 중이다."
+  ],
+  "traps": [
+   "지금 하는 중이 아니에요",
+   "",
+   "상태가 달라요",
+   "지금 하는 중이 아니에요"
+  ],
+  "answer": 1,
+  "explanation": "be filled with는 \"~으로 가득하다\"예요. wheelbarrow는 \"손수레\"예요."
+ },
+ {
+  "id": "l1-19a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "19-guitar",
+  "choices": [
+   "A man is putting a guitar in a case.",
+   "A man is playing the guitar.",
+   "A man is singing into a microphone.",
+   "A man is buying a guitar at a shop."
+  ],
+  "ko": [
+   "남자가 기타를 케이스에 넣고 있다.",
+   "남자가 기타를 치고 있다.",
+   "남자가 마이크에 대고 노래하고 있다.",
+   "남자가 가게에서 기타를 사고 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "",
+   "사진에 없어요",
+   "동작이 달라요"
+  ],
+  "answer": 1,
+  "explanation": "guitar가 세 번 들려요. 케이스는 열려 있지만 기타는 연주 중이에요."
+ },
+ {
+  "id": "l1-19b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "19-guitar",
+  "choices": [
+   "Some people are gathered around a musician.",
+   "Some people are dancing in a square.",
+   "Some people are seated in front of a stage.",
+   "Some instruments are being carried onto a stage."
+  ],
+  "ko": [
+   "사람들이 연주자 둘레에 모여 있다.",
+   "사람들이 광장에서 춤추고 있다.",
+   "사람들이 무대 앞에 앉아 있다.",
+   "악기를 무대로 옮기는 중이다."
+  ],
+  "traps": [
+   "",
+   "동작이 달라요",
+   "상태가 달라요",
+   "지금 하는 중이 아니에요"
+  ],
+  "answer": 0,
+  "explanation": "be gathered around는 \"~의 둘레에 모여 있다\"예요. 구경하는 사람들은 모두 서 있어요."
+ },
+ {
+  "id": "l1-20a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "20-stairs",
+  "choices": [
+   "Some people are resting on the steps.",
+   "Some people are walking down a hallway.",
+   "Some people are entering an elevator.",
+   "Some people are walking up the stairs."
+  ],
+  "ko": [
+   "몇 사람이 계단에서 쉬고 있다.",
+   "몇 사람이 복도를 걷고 있다.",
+   "몇 사람이 승강기에 타고 있다.",
+   "몇 사람이 계단을 올라가고 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "위치가 달라요",
+   "사진에 없어요",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "walking이 두 번 나와서 뒤의 up the stairs와 down a hallway를 구별해야 해요."
+ },
+ {
+  "id": "l1-20b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "20-stairs",
+  "choices": [
+   "The steps are being swept.",
+   "Some people are standing in line at an entrance.",
+   "There is a railing in the middle of the steps.",
+   "A man is taking off his backpack."
+  ],
+  "ko": [
+   "계단을 쓰는 중이다.",
+   "몇 사람이 입구에 줄을 서 있다.",
+   "계단 가운데에 난간이 있다.",
+   "남자가 배낭을 벗고 있다."
+  ],
+  "traps": [
+   "지금 하는 중이 아니에요",
+   "동작이 달라요",
+   "",
+   "동작이 달라요"
+  ],
+  "answer": 2,
+  "explanation": "There is 문장은 사물이 있는 위치를 말해요. railing(또는 handrail)은 \"난간\"이에요."
+ },
+ {
+  "id": "l1-21a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "21-copier",
+  "choices": [
+   "She is drinking some coffee.",
+   "She is throwing away some paper.",
+   "She is using a copy machine.",
+   "She is moving a copy machine."
+  ],
+  "ko": [
+   "커피를 마시고 있다.",
+   "종이를 버리고 있다.",
+   "복사기를 쓰고 있다.",
+   "복사기를 옮기고 있다."
+  ],
+  "traps": [
+   "비슷한 소리",
+   "동작이 달라요",
+   "",
+   "동작이 달라요"
+  ],
+  "answer": 2,
+  "explanation": "copy와 coffee는 소리가 비슷해서 자주 짝으로 나와요. photocopier도 \"복사기\"예요."
+ },
+ {
+  "id": "l1-21b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "21-copier",
+  "choices": [
+   "Some binders are being removed from a shelf.",
+   "Some binders are lined up on a shelf.",
+   "Some shelves are being assembled.",
+   "The shelves have been emptied."
+  ],
+  "ko": [
+   "서류철을 선반에서 빼는 중이다.",
+   "서류철이 선반에 줄지어 있다.",
+   "선반을 조립하는 중이다.",
+   "선반이 비워져 있다."
+  ],
+  "traps": [
+   "지금 하는 중이 아니에요",
+   "",
+   "지금 하는 중이 아니에요",
+   "상태가 달라요"
+  ],
+  "answer": 1,
+  "explanation": "being이 있으면 지금 하는 동작, 없으면 상태예요. are lined up과 are being removed를 비교해 들어 보세요."
+ },
+ {
+  "id": "l1-22a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "basic",
+  "photo": "22-microscope",
+  "choices": [
+   "She is looking into a microscope.",
+   "She is looking in a mirror.",
+   "She is cleaning her glasses.",
+   "She is putting on a lab coat."
+  ],
+  "ko": [
+   "현미경을 들여다보고 있다.",
+   "거울을 보고 있다.",
+   "안경을 닦고 있다.",
+   "실험복을 입는 중이다."
+  ],
+  "traps": [
+   "",
+   "대상이 달라요",
+   "동작이 달라요",
+   "입는 중이 아니라 입은 상태"
+  ],
+  "answer": 0,
+  "explanation": "looking이 두 번 나와서 뒤의 물건까지 들어야 해요. 실험복은 이미 입고 있어요."
+ },
+ {
+  "id": "l1-22b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "22-microscope",
+  "choices": [
+   "She is pouring liquid into a bottle.",
+   "She is taking some medicine.",
+   "A microscope is being packed into a box.",
+   "She is wearing protective glasses."
+  ],
+  "ko": [
+   "병에 액체를 붓고 있다.",
+   "약을 먹고 있다.",
+   "현미경을 상자에 넣는 중이다.",
+   "보호 안경을 쓰고 있다."
+  ],
+  "traps": [
+   "동작이 달라요",
+   "동작이 달라요",
+   "지금 하는 중이 아니에요",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "protective glasses는 \"보호 안경\"이에요. safety glasses, goggles로도 나와요."
+ },
+ {
+  "id": "l1-23a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "23-conference",
+  "choices": [
+   "Some chairs are stacked against a wall.",
+   "Some people are having a meeting.",
+   "Some flowers are being put in a vase.",
+   "Some chairs are arranged around a table."
+  ],
+  "ko": [
+   "의자가 벽에 기대어 쌓여 있다.",
+   "사람들이 회의하고 있다.",
+   "꽃을 꽃병에 꽂는 중이다.",
+   "의자가 탁자 둘레에 놓여 있다."
+  ],
+  "traps": [
+   "상태가 달라요",
+   "사진에 없어요",
+   "지금 하는 중이 아니에요",
+   ""
+  ],
+  "answer": 3,
+  "explanation": "be arranged around는 \"~의 둘레에 놓여 있다\"예요. 꽃은 이미 꽂혀 있어서 being put은 틀려요."
+ },
+ {
+  "id": "l1-23b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "23-conference",
+  "choices": [
+   "Some light fixtures are being installed.",
+   "A screen is being lowered.",
+   "Some light fixtures are hanging from the ceiling.",
+   "Some window blinds are being cleaned."
+  ],
+  "ko": [
+   "조명을 설치하는 중이다.",
+   "화면을 내리는 중이다.",
+   "조명이 천장에 매달려 있다.",
+   "블라인드를 닦는 중이다."
+  ],
+  "traps": [
+   "지금 하는 중이 아니에요",
+   "지금 하는 중이 아니에요",
+   "",
+   "지금 하는 중이 아니에요"
+  ],
+  "answer": 2,
+  "explanation": "light fixture는 \"조명 기구\"예요. 사람이 없으면 being이 든 문장은 거의 다 오답이에요."
+ },
+ {
+  "id": "l1-24a",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "mid",
+  "photo": "24-bridge",
+  "choices": [
+   "A bridge is under construction.",
+   "A bridge crosses a river.",
+   "A boat is passing under a bridge.",
+   "Some people are fishing from a bridge."
+  ],
+  "ko": [
+   "다리가 공사 중이다.",
+   "다리가 강을 가로지른다.",
+   "배가 다리 밑을 지나고 있다.",
+   "사람들이 다리에서 낚시하고 있다."
+  ],
+  "traps": [
+   "상태가 달라요",
+   "",
+   "사진에 없어요",
+   "사진에 없어요"
+  ],
+  "answer": 1,
+  "explanation": "다리 사진에서는 cross, span, extend over가 \"가로지르다\"로 나와요."
+ },
+ {
+  "id": "l1-24b",
+  "type": "lc1",
+  "part": 1,
+  "module": "listening",
+  "level": "adv",
+  "photo": "24-bridge",
+  "choices": [
+   "A path runs alongside the water.",
+   "A path is blocked by a fallen tree.",
+   "Some trees are being planted along a path.",
+   "Cars are lined up on a bridge."
+  ],
+  "ko": [
+   "길이 물가를 따라 나 있다.",
+   "쓰러진 나무가 길을 막고 있다.",
+   "길을 따라 나무를 심는 중이다.",
+   "다리 위에 차가 줄지어 있다."
+  ],
+  "traps": [
+   "",
+   "상태가 달라요",
+   "지금 하는 중이 아니에요",
+   "사진에 없어요"
+  ],
+  "answer": 0,
+  "explanation": "run이 길이나 강과 쓰이면 \"뻗어 있다\"예요. alongside는 \"~을 따라\"예요."
+ }
+]

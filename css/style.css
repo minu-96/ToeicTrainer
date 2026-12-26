@@ -549,6 +549,7 @@ body.has-bar .answer-area { padding-bottom: calc(var(--safe-bottom) + 150px); }
 @keyframes grade { from { opacity: 0; scale: 0.6; } }
 /* 음성으로만 나오는 보기: 답안지처럼 칸만 */
 .options.blind { display: grid; grid-template-columns: repeat(3, 1fr); padding: 26px 0 14px; }
+.options.blind.four { grid-template-columns: repeat(4, 1fr); padding: 18px 0 8px; }
 .blind .option { justify-content: center; padding: 6px 0; border: 0; }
 .blind .option .num { width: 60px; height: 60px; font-size: 22px; }
 
@@ -614,6 +615,16 @@ body.has-bar .answer-area { padding-bottom: calc(var(--safe-bottom) + 150px); }
 @media (max-height: 700px) { .p6-passage, .p7-passage { max-height: 36vh; } }
 
 /* 듣기 */
+.lc-photo { display: block; width: 100%; height: auto; margin-bottom: 12px; border: 1.5px solid var(--cell); border-radius: 4px; background: var(--band); }
+/* 답한 뒤: 사진을 줄여 네 문장이 한 화면에 들어오게 */
+.photo.is-ok, .photo.is-wrong { display: grid; grid-template-columns: 1fr 92px; gap: 12px; padding-bottom: 14px; }
+.photo.is-ok .lc-photo, .photo.is-wrong .lc-photo { margin: 0; }
+.photo.is-ok .lc-play, .photo.is-wrong .lc-play { flex-direction: column; gap: 10px; min-height: 0; margin: 0; padding: 0 6px; font-size: 14px; }
+.lc-options .option.dim { opacity: 1; }
+.lc-options .dim .num, .lc-options .dim .lc-opt { color: var(--muted); }
+.photo-row { display: flex; align-items: center; gap: 12px; }
+.photo-row img { flex: 0 0 auto; width: 96px; height: 72px; border: 1px solid var(--cell); border-radius: 3px; object-fit: cover; }
+.photo-row .main { min-width: 0; }
 .lc-play { width: 100%; min-height: 60px; margin: 2px 0; font-size: 17px; }
 .lc-play.playing { background: var(--band); }
 .tri { width: 0; height: 0; border: solid transparent; border-width: 7px 0 7px 12px; border-left-color: currentColor; }
@@ -650,6 +661,7 @@ body.has-bar .lc-script { padding-bottom: 150px; border-top: 1px solid var(--rul
 /* ---------- 결과 ---------- */
 body.studying .hero.done { padding-top: calc(var(--safe-top) + 28px); }
 .hero.done .hero-title { font-size: 26px; }
+.hero.done .hint + .btn { margin-top: 14px; }
 .result-marks { margin: 16px 0 4px; }
 .result-marks .marks { flex-wrap: wrap; gap: 8px; }
 .result-marks .marks i { flex: 0 0 17px; height: 25px; }
