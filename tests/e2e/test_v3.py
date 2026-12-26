@@ -7,7 +7,7 @@ from test_v24 import seed
 
 PICK = """async()=>{const bank=await (await fetch('data/grammar-questions.json')).json();
   const btns=[...document.querySelectorAll('[data-choice]')];
-  const texts=btns.map(b=>b.innerText.replace(/^\\d+\\s*/,'').trim());
+  const texts=btns.map(b=>b.innerText.replace(/^[A-D]\\s*/,'').trim());
   const stem=document.querySelector('.cloze')?.innerText||'';
   const q=bank.find(x=>x.choices.every(c=>texts.includes(c))&&stem.startsWith(x.stem.split('____')[0].trim()));
   return q?btns[texts.indexOf(q.choices[q.answer])].dataset.choice:'0'}"""

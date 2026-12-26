@@ -1,5 +1,5 @@
 // 앱 파일을 바꾸면 이 버전을 올려야 휴대폰에서 새 버전으로 바뀐다.
-const CACHE = 'toeic-trainer-v22';
+const CACHE = 'toeic-trainer-v23';
 
 const ASSETS = [
   './',
@@ -15,6 +15,8 @@ const ASSETS = [
   './js/stats.js',
   './js/charts.js',
   './js/engine.js',
+  './js/omr.js',
+  './fonts/exam-serif.woff2',
   './data/words-basic.json',
   './data/words-mid.json',
   './data/words-adv.json',

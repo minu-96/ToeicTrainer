@@ -7,7 +7,7 @@ from test_v24 import seed
 
 PICK = """async()=>{const d=await (await fetch('data/part6.json')).json();
   const btns=[...document.querySelectorAll('[data-choice]')];
-  const texts=btns.map(b=>b.innerText.replace(/^\\d+\\s*/,'').trim());
+  const texts=btns.map(b=>b.innerText.replace(/^[A-D]\\s*/,'').trim());
   const cur=document.querySelector('.p6-blank.cur')?.innerText||'';
   const n=Number(cur.replace(/\\D/g,''));
   const q=d.questions.find(x=>x.n===n&&x.choices.every(c=>texts.includes(c)));

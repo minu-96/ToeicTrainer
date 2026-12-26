@@ -65,7 +65,7 @@ async def main():
         c(await pg.input_value("#bk-part") == "2", "파트 기억")
         bl = await pg.inner_text(".book-list")
         c("Part 2 · 15번" in bl and "함정에 걸려서" in bl and "Where 질문에" in bl, "교재 오답 목록 (최근 것이 위)")
-        c("교재 2" in await pg.inner_text(".notes-seg"), "탭에 교재 오답 개수")
+        c("교재 2" in " ".join((await pg.inner_text(".notes-seg")).split()), "탭에 교재 오답 개수")
         await pg.click("[data-bdone]")
         await pg.wait_for_function("document.querySelectorAll('.book-list .book-item').length === 1 || document.querySelector('details.more-charts')")
         c("해결한 교재 오답 1개" in await pg.inner_text("#view"), "해결 → 접힌 목록으로")

@@ -6,7 +6,7 @@ from idb import GET, PUT
 
 PICK = """async()=>{const bank=await (await fetch('data/vocab-questions.json')).json();
   const btns=[...document.querySelectorAll('[data-choice]')];
-  const texts=btns.map(b=>b.innerText.replace(/^\\d+\\s*/,'').trim());
+  const texts=btns.map(b=>b.innerText.replace(/^[A-D]\\s*/,'').trim());
   const q=bank.find(x=>x.choices.length===texts.length&&x.choices.every(c=>texts.includes(c)));
   return q?btns[texts.indexOf(q.choices[q.answer])].dataset.choice:'0'}"""
 

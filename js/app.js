@@ -11,6 +11,7 @@ import * as LC from './listening.js';
 import * as Plan from './plan.js';
 import * as Ana from './analysis.js';
 import * as Report from './report.js';
+import * as Omr from './omr.js';
 
 let state = store.emptyState(); // init()에서 저장된 기록을 불러옴
 let view = 'home';
@@ -172,6 +173,7 @@ function render() {
     const tab = b.dataset.tab;
     b.classList.toggle('active', tab === view || (tab === 'words' && view === 'study') || (tab === 'quiz' && ((view === 'vq' && vqs?.mode !== 'wrong') || view === 'concept' || view === 'lc')) || (tab === 'notes' && view === 'vq' && vqs?.mode === 'wrong') || (tab === 'stats' && (view === 'scores' || view === 'me')));
   });
+  document.body.dataset.view = view;
   document.body.classList.toggle('studying', ['study', 'filter', 'welcome', 'vq', 'lc'].includes(view));
 
   const titles = { home: '토익 트레이너', words: '단어', settings: '설정', filter: '아는 단어 거르기', welcome: '토익 트레이너', quiz: '문제', stats: '성장 기록', scores: '성적 기록', me: '내 목표·리포트', notes: '오답노트', vq: vqs?.mode === 'test' ? '수준 진단' : vqs?.mode === 'wrong' ? '오답 다시 풀기' : vqs?.mode === 'speed' ? '스피드 모드' : vqs?.mode === 'gdaily' || Vocab.GRAMMAR_TYPES[vqs?.type] ? '문법 문제' : vqs?.mode === 'p6' || vqs?.items?.[vqs.i]?.part === 6 ? '장문 빈칸' : vqs?.mode === 'p7' || vqs?.items?.[vqs.i]?.module === 'part7' ? '독해' : '어휘 문제', concept: '문법 개념', lc: '듣기' };
@@ -192,6 +194,16 @@ function render() {
   else if (view === 'concept') renderConcept();
   else if (view === 'lc') renderLC();
   else renderSoon(view);
+}
+
+// 풀이 화면 윗줄: 문제가 적으면 답안지 칸으로, 많으면 막대로
+function studyTop({ total, i, results = null, ratio = i / total, label = `${i + 1}/${total}`, cls = 'progress-text' }) {
+  const strip = results && total <= 18 ? Omr.marks(total, results, i) : `<div class="progress"><i style="width:${ratio * 100}%"></i></div>`;
+  return `<div class="study-top">
+      <button class="icon-btn" id="quit" aria-label="그만하기">${ICON.close}</button>
+      ${strip}
+      <span class="${cls}">${label}</span>
+    </div>`;
 }
 
 function boxCounts() {
@@ -238,12 +250,12 @@ function todayCard(t, { todo, streak, learnedToday, goal, cutNote }) {
   return `<section class="hero today">
       <div class="today-head">
         <p class="hero-title">${left.length ? '오늘 할 일' : '오늘 할 일 끝!'}</p>
-        <span class="today-meta">${left.length ? `약 ${mins}분 남음` : ''}${streak ? `${left.length ? ' · ' : ''}연속 ${streak}일` : ''}</span>
+        <span class="today-meta">${left.length ? `<span>약 ${mins}분 남음</span>` : ''}${streak ? `<span>연속 ${streak}일</span>` : ''}</span>
       </div>
       <ul class="todo-list">${tasks
         .map(
-          (x) => `<li class="${x.done ? 'done' : ''}"><button ${x.attr}>
-            <span class="check">${x.done ? '✓' : ''}</span>
+          (x) => `<li class="${x.done ? 'done' : x === next ? 'next' : ''}"><button ${x.attr}>
+            <span class="check" aria-hidden="true"></span>
             <span class="todo-main"><b>${x.name}</b><small>${x.sub}</small></span>
             <span class="todo-min">${x.done ? '완료' : `${x.min}분`}</span>
           </button></li>`,
@@ -251,13 +263,13 @@ function todayCard(t, { todo, streak, learnedToday, goal, cutNote }) {
         .join('')}</ul>
       ${
         next
-          ? `<button class="btn primary big" ${next.attr}>${next.label}${next.min ? ` · 약 ${next.min}분` : ''}</button>`
+          ? `<button class="btn primary big" ${next.attr}>${next.label}</button>`
           : `<p class="hint left">더 하고 싶다면 추가로 할 수 있어요.</p>${extraButtons()}`
       }
       ${todo && learnedToday ? `<p class="hint">오늘 새 단어 ${learnedToday}/${goal}개 외웠어요</p>` : ''}${cutNote}
       ${(() => {
         const ph = Plan.phaseOf(t, state.settings.examDate);
-        return ph && ph.key !== 'after' ? `<p class="phase-line"><b>시험 D-${ph.days || 'DAY'} · ${ph.name}</b> ${ph.tip}</p>` : '';
+        return ph && ph.key !== 'after' ? `<p class="phase-line"><b>시험 D-${ph.days || 'DAY'}, ${ph.name} 단계</b> ${ph.tip}</p>` : '';
       })()}
     </section>`;
 }
@@ -273,7 +285,7 @@ function examPicker(id = 'examPick') {
   const cur = state.settings.examDate || '';
   const up = examDates.filter((e) => e.date >= t).slice(0, 14);
   const custom = cur && !examOf(cur);
-  return `<label class="field">시험 날짜 <small class="quiet">토익 정기시험</small>
+  return `<label class="field">시험 날짜
       <select id="${id}">
         <option value="" ${!cur ? 'selected' : ''}>정하지 않음</option>
         ${up.map((e) => `<option value="${e.date}" ${e.date === cur ? 'selected' : ''}>${fmtDate(e.date)} 제${e.round}회${e.deadline >= t ? ` · 접수 마감 ${Number(e.deadline.slice(5, 7))}/${Number(e.deadline.slice(8, 10))}` : ' · 정기접수 끝남'}</option>`).join('')}
@@ -330,8 +342,8 @@ function examNotice(t) {
   const ph = Plan.phaseOf(t, exam);
   if (e && state.settings.examRegistered !== exam && e.deadline >= t && srs.diffDays(t, e.deadline) <= 7) {
     const left = srs.diffDays(t, e.deadline);
-    return `<section class="card notice exam-notice"><b>제${e.round}회 정기접수 마감 ${left ? 'D-' + left : '오늘'} · ${fmtDate(e.deadline)} 오전 10시</b>
-      <small>아직 접수 전이면 YBM 어학시험 앱이나 홈페이지에서 접수하세요. 마감 뒤에는 응시료가 더 비싼 특별추가접수만 남아요.</small>
+    return `<section class="card notice exam-notice"><b>제${e.round}회 정기접수 마감 ${left ? 'D-' + left : '오늘'}</b>
+      <small>${fmtDate(e.deadline)} 오전 10시까지예요. 아직 접수 전이면 YBM 어학시험 앱이나 홈페이지에서 접수하세요. 마감 뒤에는 응시료가 더 비싼 특별추가접수만 남아요.</small>
       <button class="btn ghost small" id="exam-registered">접수했어요</button></section>`;
   }
   if (ph && ph.key === 'after' && ph.days >= -14) {
@@ -372,7 +384,7 @@ function renderHome() {
 
     ${
       ['mid', 'high'].includes(levelGroup(state.settings.level)) && !state.settings.filterUsed && filterCandidates().length
-        ? `<button class="card link" data-go="filter"><b>아는 단어 빠르게 거르기 →</b><small>${
+        ? `<button class="card link" data-go="filter"><b>아는 단어 빠르게 거르기</b><small>${
             state.settings.startLevel === 'adv' ? '기초·중급' : '기초'
           } 단어 중 이미 아는 건 건너뛰고 모르는 단어만 학습해요</small></button>`
         : ''
@@ -404,7 +416,7 @@ function reportLink(t) {
   if (state.settings.reportSeen === last.start) return '';
   if (srs.diffDays(Report.weekRange(t, 0).start, t) > 2) return '';
   if (!state.attempts.some((a) => a.date >= last.start && a.date <= last.end)) return '';
-  return `<button class="card link" data-go="me" data-report="last"><b>지난주 리포트가 나왔어요 →</b><small>공부한 날·푼 문제·예상 점수 변화와 이번 주 집중할 유형</small></button>`;
+  return `<button class="card link" data-go="me" data-report="last"><b>지난주 리포트가 나왔어요</b><small>공부한 날, 푼 문제, 예상 점수 변화를 확인해 보세요</small></button>`;
 }
 
 function renderMe() {
@@ -445,8 +457,7 @@ function renderMe() {
         return adv ? `<p class="pace ${adv.level}">${adv.text}</p>` : '';
       })()}
       <p class="hint">${pace || (g.exam ? '' : '시험 날짜를 고르면 남은 기간에 맞춰 오늘 할 일이 바뀌고, 주마다 얼마나 올려야 하는지 알려 줘요.')}</p>
-      <p class="hint">수준 ${srs.LEVEL_NAMES[state.settings.startLevel] || '-'} · 하루 ${state.settings.dailyMinutes ? state.settings.dailyMinutes + '분' : '직접 정한 분량'}</p>
-      <button class="link-btn" data-go="settings">목표 점수·학습 시간 바꾸기 →</button>
+      <button class="link-btn" data-go="settings">목표 점수와 학습 시간 바꾸기</button>
     </section>
 
     <section class="card report-card">
@@ -459,7 +470,7 @@ function renderMe() {
               <div><span>공부한 날</span><b>${r.days}<small>/7</small></b></div>
               <div><span>푼 문제</span><b>${r.questions}</b></div>
               <div><span>단어 학습</span><b>${r.words}</b></div>
-              <div><span>약</span><b>${r.minutes}<small>분</small></b></div>
+              <div><span>공부 시간</span><b>${r.minutes}<small>분</small></b></div>
             </div>
             <ul class="report-list">
               ${r.acc != null ? `<li><span>문제 정답률</span><b>${pct(r.acc)}%</b>${r.prevAcc != null ? `<small>전 주 ${pct(r.prevAcc)}%</small>` : ''}</li>` : ''}
@@ -476,7 +487,7 @@ function renderMe() {
       <ul class="badge-grid">${bs
         .map(
           (b) => `<li class="${b.got ? 'got' : ''}"><b>${esc(b.name)}</b><small>${esc(b.desc)}</small>${
-            b.got ? '<span class="badge-ok">달성</span>' : `<div class="pbar"><i style="width:${Math.round(b.prog * 100)}%"></i></div><small>${b.n}/${b.goal}</small>`
+            b.got ? '<span class="sr">달성</span>' : `<div class="pbar"><i style="width:${Math.round(b.prog * 100)}%"></i></div><small>${b.n}/${b.goal}</small>`
           }</li>`,
         )
         .join('')}</ul>
@@ -499,7 +510,7 @@ const actionAttr = (a) => (a.lc ? `data-lc="${a.lc}"` : `data-vq="${a.vq}"${a.ty
 function focusLink(t) {
   const f = Ana.focus(state, t);
   if (!f || f.kind !== 'weak') return '';
-  return `<button class="card link focus-link" ${actionAttr(f.action)}><b>약점 집중: ${esc(f.name)} →</b><small>${Ana.AREA_NAMES[f.area]} · ${esc(f.why)} · 최근 30일</small></button>`;
+  return `<button class="card link focus-link" ${actionAttr(f.action)}><b>약점 집중: ${esc(f.name)}</b><small>최근 30일 ${Ana.AREA_NAMES[f.area]} ${esc(f.why)}</small></button>`;
 }
 
 function weaknessCard(t) {
@@ -529,8 +540,8 @@ function weaknessCard(t) {
           ? `<p class="sec-label">약한 유형 순서</p>
              <ul class="weak-list">${weak
                .map(
-                 (r) => `<li><div><b>${esc(r.name)}</b><small>${Ana.AREA_NAMES[r.area]} · ${r.n}문제 · 평균 ${sec(r.avgMs)}초${r.slowRate >= 0.3 ? ` · <em>느림 ${pct(r.slowRate)}%</em>` : ''}</small></div>
-                   <div class="pbar ${r.acc < 0.6 ? 'low' : r.acc < 0.8 ? 'mid' : 'high'}"><i style="width:${pct(r.acc)}%"></i></div><b class="rate">${pct(r.acc)}%</b></li>`,
+                 (r) => `<li><div><b>${esc(r.name)}</b><small><span>${Ana.AREA_NAMES[r.area]}</span><span>${r.n}문제</span><span>평균 ${sec(r.avgMs)}초</span>${r.slowRate >= 0.3 ? `<em>느림 ${pct(r.slowRate)}%</em>` : ''}</small></div>
+                   <div class="pbar"><i style="width:${pct(r.acc)}%"></i></div><b class="rate ${r.acc < 0.6 ? 'low' : r.acc < 0.8 ? 'mid' : 'high'}">${pct(r.acc)}%</b></li>`,
                )
                .join('')}</ul>`
           : ''
@@ -538,8 +549,8 @@ function weaknessCard(t) {
       ${few ? `<p class="hint">5문제 미만으로 푼 유형 ${few}개는 아직 판단하지 않아요.</p>` : ''}
       ${
         reasons.top.length
-          ? `<p class="sec-label">틀린 이유 TOP ${reasons.top.length} <small>앱 기록 + 교재 오답</small></p>
-             <ol class="reason-top">${reasons.top.map((r) => `<li><b>${r.name}</b> <small>${r.n}번 · ${pct(r.share)}%</small><span>${r.tip}</span></li>`).join('')}</ol>
+          ? `<p class="sec-label">많이 틀린 이유 <small>앱 기록과 교재 오답</small></p>
+             <ol class="reason-top">${reasons.top.map((r) => `<li><b>${r.name}</b> <small>${r.n}번 (${pct(r.share)}%)</small><span>${r.tip}</span></li>`).join('')}</ol>
              ${reasons.untagged >= 5 ? `<p class="hint">이유를 안 고른 오답이 ${reasons.untagged}개예요. 틀렸을 때 이유를 고르면 분석이 정확해져요.</p>` : ''}`
           : ''
       }
@@ -547,7 +558,7 @@ function weaknessCard(t) {
         parts.length && (state.books || []).length
           ? `<p class="sec-label">파트별 정답률</p>
              <ul class="part-acc">${parts
-               .map((r) => `<li><span>Part ${r.part}</span><b>${r.acc === null ? '—' : pct(r.acc) + '%'}</b><small>${r.n ? r.n + '문제' : ''}${r.book ? `${r.n ? ' · ' : ''}교재 오답 ${r.book}` : ''}</small></li>`)
+               .map((r) => `<li><span>Part ${r.part}</span><b>${r.acc === null ? '—' : pct(r.acc) + '%'}</b>${r.n ? `<small>${r.n}문제</small>` : ''}${r.book ? `<small>교재 오답 ${r.book}</small>` : ''}</li>`)
                .join('')}</ul>`
           : ''
       }
@@ -558,7 +569,7 @@ function weaknessCard(t) {
 const PART_NAME = { 1: 'Part 1 사진', 2: 'Part 2 응답', 3: 'Part 3 대화', 4: 'Part 4 담화', 5: 'Part 5 단문', 6: 'Part 6 장문', 7: 'Part 7 독해' };
 
 function reasonsText(reasons) {
-  return reasons.map((r) => `Part ${r.p} ${r.pts > 0 ? '+' : '−'}${Math.abs(r.pts)}`).join(' · ');
+  return '지난주와 비교하면 ' + reasons.map((r) => `Part ${r.p} ${r.pts > 0 ? '+' : '−'}${Math.abs(r.pts)}`).join(', ');
 }
 
 function scoreCard(ddayText) {
@@ -573,30 +584,29 @@ function scoreCard(ddayText) {
   const delta = before && beforeHas ? est.total - before.total : null;
   const reasons = before && beforeHas ? Engine.changeReasons(est, before) : [];
   const pos = (v) => ((v - 10) / 980) * 100;
-  const secTag = (x) => (x.measured ? '' : '<small class="unmeasured">미측정</small>');
+  const sec = (name, x) => `<span>${name}${x.measured ? '' : '<small class="unmeasured">미측정</small>'}<b>${x.score}</b></span>`;
   return `
-    <button class="score-card" data-go="stats">
-      <div class="score-top"><span class="score-label">예상 점수 <small>${hasData ? '추정치' : '시작 수준 기준'}</small></span>${dday}</div>
-      <div class="score-main">
-        <b>${est.total}</b><span class="score-range">${est.low}~${est.high}</span>
-        ${
-          delta === null || delta === 0
-            ? ''
-            : `<em class="delta ${delta > 0 ? 'up' : 'down'}">${delta > 0 ? '▲' : '▼'} ${Math.abs(delta)}<small>지난주보다</small></em>`
-        }
-      </div>
-      <div class="score-secs">
-        <span>LC <b>${est.lc.score}</b>${secTag(est.lc)}</span>
-        <span>RC <b>${est.rc.score}</b>${secTag(est.rc)}</span>
-      </div>
-      <div class="score-track" aria-hidden="true">
+    <button class="score-card band" data-go="stats">
+      <span class="score-top"><span class="score-label">예상 점수 <small>${hasData ? '추정치' : '시작 수준 기준'}</small></span>${dday}</span>
+      <span class="score-main">
+        <span><b class="sr">${est.total}점</b>${Omr.number(est.total)}</span>
+        <span class="score-side">
+          ${sec('LC', est.lc)}
+          ${sec('RC', est.rc)}
+          <span>범위<b class="plain">${est.low}~${est.high}</b></span>
+          ${delta ? `<span>지난주보다<em class="delta ${delta > 0 ? 'up' : 'down'}">${delta > 0 ? '▲' : '▼'} ${Math.abs(delta)}</em></span>` : `<span>목표<b class="plain">${target}</b></span>`}
+        </span>
+      </span>
+      <span class="score-track" aria-hidden="true">
+        ${[200, 400, 600, 800].map((v) => `<i class="tick" style="left:${pos(v)}%"></i><em style="left:${pos(v)}%">${v}</em>`).join('')}
+        <em style="left:0">10</em><em style="left:100%">990</em>
         <i class="range" style="left:${pos(est.low)}%;width:${pos(est.high) - pos(est.low)}%"></i>
-        <i class="now" style="left:${pos(est.total)}%"></i>
         <i class="goal" style="left:${pos(target)}%"></i>
-      </div>
-      ${reasons.length ? `<p class="score-why">지난주 대비 ${reasonsText(reasons)}</p>` : ''}
-      ${!hasData ? `<p class="score-why">문제를 풀거나 교재 모의고사 점수를 넣으면 실력에 맞게 바뀌어요</p>` : ''}
-      <p class="score-foot">${est.total >= target ? `목표 ${target}점을 넘었어요!` : `목표 ${target}점까지 <b>${target - est.total}점</b>`}<span>성장 기록 보기 →</span></p>
+        <i class="now" style="left:${pos(est.total)}%"></i>
+      </span>
+      <span class="score-foot"><span>${est.total >= target ? `목표 ${target}점을 넘었어요!` : `목표 ${target}점까지 <b>${target - est.total}점</b>`}</span></span>
+      ${reasons.length ? `<span class="score-why"><span>${reasonsText(reasons)}</span></span>` : ''}
+      ${!hasData ? `<span class="score-why">문제를 풀거나 교재 모의고사 점수를 넣으면 실력에 맞게 바뀌어요</span>` : ''}
     </button>`;
 }
 
@@ -611,7 +621,7 @@ function measureCard() {
   // 앱에서 바로 채울 수 있는 것부터 안내 (독해 → 지문 풀기, LC → Part 2)
   const attr = readW < 10 && p7sets.length ? 'data-vq="p7"' : !est.lc.measured && lcP2.length ? 'data-lc="lc2"' : 'data-go="scores"';
   const how = readW < 10 && p7sets.length ? '독해 지문 3~4개를 풀면 측정돼요' : !est.lc.measured ? '듣기 문제를 풀면 측정돼요' : '교재 모의고사 점수를 넣으면 정확해져요';
-  return `<button class="card link notice" ${attr}><b>아직 측정 전: ${missing.join(' · ')}</b><small>이 부분은 시작 수준으로 추정 중 · ${how} →</small></button>`;
+  return `<button class="card link notice" ${attr}><b>아직 측정 전: ${missing.join(', ')}</b><small>지금은 시작 수준으로 추정해요. ${how}.</small></button>`;
 }
 
 // 마지막 백업이 7일 넘었으면 알림
@@ -621,7 +631,7 @@ function backupCard(t) {
   const first = state.studyDays.length ? [...state.studyDays].sort()[0] : t;
   const days = last ? srs.diffDays(last, t) : srs.diffDays(first, t);
   if (days < 7) return '';
-  return `<button class="card link notice" id="backup-now"><b>${last ? `마지막 백업이 ${days}일 전이에요` : '아직 백업한 적이 없어요'}</b><small>기록은 이 휴대폰에만 있어요. 기기를 바꾸거나 Safari 기록을 지우면 사라져요. 눌러서 백업 파일 저장 →</small></button>`;
+  return `<button class="card link notice" id="backup-now"><b>${last ? `마지막 백업이 ${days}일 전이에요` : '아직 백업한 적이 없어요'}</b><small>기록은 이 휴대폰에만 있어요. 기기를 바꾸거나 Safari 기록을 지우면 사라져요. 누르면 백업 파일을 저장해요.</small></button>`;
 }
 
 // ---------- 성적 기록 (공식 시험 · 교재 모의고사) ----------
@@ -664,7 +674,7 @@ function renderScores() {
                 const tot = (secs) => secs.reduce((acc, p) => acc + (m.parts?.[p]?.n || 0), 0);
                 const body =
                   m.source === 'official'
-                    ? `LC ${m.lc} · RC ${m.rc} · 총점 ${m.lc + m.rc}`
+                    ? `LC ${m.lc}, RC ${m.rc}, 총점 ${m.lc + m.rc}`
                     : [tot([1, 2, 3, 4]) ? `LC ${sum([1, 2, 3, 4])}/${tot([1, 2, 3, 4])}` : '', tot([5, 6, 7]) ? `RC ${sum([5, 6, 7])}/${tot([5, 6, 7])}` : '']
                         .filter(Boolean)
                         .join(' · ');
@@ -753,7 +763,7 @@ function renderStats() {
         <h2>아직 기록이 없어요</h2>
         <p>단어나 어휘 문제를 풀면 여기에 일·주·월별로 얼마나 성장했는지 쌓여요.</p>
         <button class="btn primary wide" data-go="home">학습하러 가기</button>
-        <button class="btn ghost wide" data-go="scores" style="margin-top:8px">교재 모의고사·공식 성적 넣기</button>
+        <button class="btn ghost wide" data-go="scores">교재 모의고사·공식 성적 넣기</button>
       </section>`;
     return bindGoButtons();
   }
@@ -784,7 +794,7 @@ function renderStats() {
   const hasMastered = data.some((p) => p.mastered !== null);
 
   $view.innerHTML = `
-    <button class="card link" data-go="me"><b>내 목표 · 주간 리포트 · 배지 →</b><small>목표까지 남은 점수, 지난주 공부 요약, 모은 배지</small></button>
+    <button class="card link" data-go="me"><b>내 목표와 주간 리포트</b><small>시험 일정, 목표까지 남은 점수, 지난주 요약, 배지</small></button>
     ${weaknessCard(t)}
 
     <div class="seg" role="tablist">
@@ -792,7 +802,7 @@ function renderStats() {
     </div>
 
     <section class="card">
-      <h2>${M.curLabel} <small>${M.prevLabel}와 비교${mode === 'day' ? '' : ` · ${M.curLabel}는 아직 진행 중`}</small></h2>
+      <h2>${M.curLabel} <small>${M.prevLabel}와 비교</small></h2>
       <div class="tiles">
         ${tiles.map(([l, v, u, d]) => `<div class="tile"><span>${l}</span><b>${v}<small>${u}</small></b>${d}</div>`).join('')}
       </div>
@@ -816,10 +826,10 @@ function renderStats() {
 
     ${partsCard()}
 
-    <button class="card link" data-go="scores"><b>성적 기록 →</b><small>교재 모의고사 ${(state.mocks || []).filter((m) => m.source === 'book').length}회 · 공식 시험 ${(state.mocks || []).filter((m) => m.source === 'official').length}회 · 넣을수록 예상 점수가 정확해져요</small></button>
+    <button class="card link" data-go="scores"><b>성적 기록</b><small>교재 모의고사 ${(state.mocks || []).filter((m) => m.source === 'book').length}회, 공식 시험 ${(state.mocks || []).filter((m) => m.source === 'official').length}회. 넣을수록 예상 점수가 정확해져요</small></button>
 
     <details class="more-charts">
-      <summary>그래프 더 보기 <small>학습량 · 정답률 · 단어 · 달력 · 기록</small></summary>
+      <summary>그래프 더 보기 <small>학습량, 정답률, 단어, 달력, 기록</small></summary>
     <section class="card">
       <h2>학습량 <small>답한 수</small></h2>
       ${Charts.bars({ points: volPts, series: [{ key: 'w', name: '단어', cls: 'c1' }, { key: 'q', name: '문제', cls: 'c2' }], fmt: (v) => Math.round(v), aria: '기간별 학습량' })}
@@ -888,10 +898,10 @@ function partsCard() {
   };
   return `
     <section class="card">
-      <h2>파트별 예상 정답 <small>LC ${est.lc.low}~${est.lc.high} · RC ${est.rc.low}~${est.rc.high}</small></h2>
-      <p class="sec-label">LC ${est.lc.score}점${est.lc.measured ? '' : ' · 아직 측정 안 됨'}</p>
+      <h2>파트별 예상 정답</h2>
+      <p class="sec-label">LC ${est.lc.score}점 <small>${est.lc.low}~${est.lc.high}${est.lc.measured ? '' : ', 아직 측정 안 됨'}</small></p>
       <ul class="parts">${est.parts.filter((x) => x.sec === 'lc').map(row).join('')}</ul>
-      <p class="sec-label">RC ${est.rc.score}점${est.unanswered > 0.5 ? ` · 시간 안에 약 ${Math.round(est.unanswered)}문항 못 풂` : ''}</p>
+      <p class="sec-label">RC ${est.rc.score}점 <small>${est.rc.low}~${est.rc.high}${est.unanswered > 0.5 ? `, 시간 안에 약 ${Math.round(est.unanswered)}문항 못 풂` : ''}</small></p>
       <ul class="parts">${est.parts.filter((x) => x.sec === 'rc').map(row).join('')}</ul>
       <p class="hint">오른쪽은 측정 신뢰도예요. 강조된 파트는 정답률을 10%p 올렸을 때 점수가 가장 많이 오르는 곳이에요 (${lev
         .slice(0, 2)
@@ -959,17 +969,13 @@ function renderStudy() {
   const tags = [
     task.phase === 'new' && task.step === 'intro' ? '<span class="tag new">새 단어</span>' : '',
     Session.isHard(w) ? '<span class="tag warn">어려운 단어</span>' : '',
-    task.phase === 'review' && w.srs ? `<span class="tag stage s${w.srs.box}">${srs.stageName(w.srs.box)}</span>` : '',
+    task.phase === 'review' && w.srs ? `<span class="tag">${Omr.meter(w.srs.box)}${srs.stageName(w.srs.box)}</span>` : '',
     task.phase === 'practice' ? '<span class="tag">연습</span>' : '',
     task.retry ? '<span class="tag warn">다시</span>' : '',
   ].join('');
 
   $view.innerHTML = `
-    <div class="study-top">
-      <button class="icon-btn" id="quit" aria-label="그만하기">${ICON.close}</button>
-      <div class="progress"><i style="width:${progress * 100}%"></i></div>
-      <span class="progress-text">${session.done.size}/${session.total}</span>
-    </div>
+    ${studyTop({ ratio: progress, label: `${session.done.size}/${session.total}` })}
     <article class="qcard ${a ? (a.ok ? 'is-ok' : 'is-wrong') : ''}">
       <div class="flash-tags">${tags}</div>
       <button class="icon-btn speak" id="speak" aria-label="발음 듣기">${ICON.speaker}</button>
@@ -1033,7 +1039,7 @@ function cardBody(task, w, q, a) {
               : `<button class="link-btn small" data-act="hint">해석 보기</button>`
             : ''
         }
-        ${a ? `<p class="meaning small">${esc(w.word)} · ${esc(w.meaning)}</p>` : ''}`;
+        ${a ? `<p class="meaning small">${esc(w.word)} ${esc(w.meaning)}</p>` : ''}`;
     case 'recall':
       return `
         <p class="q-label">뜻을 떠올려 보세요</p>
@@ -1072,11 +1078,11 @@ function answerArea(task, w, q, a) {
     .map((c, idx) => {
       let cls = '';
       if (a) {
-        if (idx === q.answer) cls = 'correct';
+        if (idx === q.answer) cls = idx === a.choice ? 'correct picked' : 'correct';
         else if (idx === a.choice) cls = 'wrong';
         else cls = 'dim';
       }
-      return `<button class="option ${cls}" data-choice="${idx}" ${a ? 'disabled' : ''}><span class="num">${idx + 1}</span>${esc(c)}</button>`;
+      return `<button class="option ${cls}" data-choice="${idx}" ${a ? 'disabled' : ''}><span class="num">${'ABCD'[idx]}</span>${esc(c)}</button>`;
     })
     .join('');
   return `
@@ -1267,36 +1273,35 @@ function nextTask(t, after) {
 
 function todayLeftText(t) {
   const left = todayTasks(t).filter((x) => !x.done);
-  return left.length ? `오늘 남은 것: ${left.map((x) => x.name).join(' · ')} (약 ${left.reduce((a, x) => a + x.min, 0)}분)` : '';
+  return left.length ? `오늘 남은 것: ${left.map((x) => x.name).join(', ')} (약 ${left.reduce((a, x) => a + x.min, 0)}분)` : '';
 }
 
 function nextTaskButton(t, after) {
   const n = nextTask(t, after);
-  return n ? `<button class="btn primary big" ${n.attr}>다음: ${n.label}</button>` : `<p class="hint">오늘 할 일을 모두 끝냈어요. 🎉</p>`;
+  return n ? `<button class="btn primary big" ${n.attr}>다음: ${n.label}</button>` : `<p class="hint">오늘 할 일을 모두 끝냈어요.</p>`;
 }
 
 // 이번 학습에서 단어들이 어느 단계로 갔는지
 function stageMoves(s) {
   const rows = [
-    [s.newPerfect, '새 단어 → 익히는 중', '한 번도 안 틀림 · 3일 뒤 복습', 's2'],
-    [s.newShaky, '새 단어 → 외우는 중', '틀린 적 있음 · 내일 복습', 's1'],
-    [s.reviewUp, '복습 → 한 단계 위', '빠르고 정확하게 맞힘', 's4'],
-    [s.reviewKeep, '복습 → 단계 유지·한 단계 아래', '느렸거나 헷갈림', 's3'],
-    [s.reviewDown, '복습 → 외우는 중', '틀림 · 내일 다시', 's1'],
+    [s.newPerfect, '새 단어 → 익히는 중', '한 번도 안 틀려서 3일 뒤 복습'],
+    [s.newShaky, '새 단어 → 외우는 중', '틀린 적이 있어서 내일 복습'],
+    [s.reviewUp, '복습 → 한 단계 위', '빠르고 정확하게 맞힘'],
+    [s.reviewKeep, '복습 → 단계 유지·한 단계 아래', '느렸거나 헷갈림'],
+    [s.reviewDown, '복습 → 외우는 중', '틀려서 내일 다시'],
   ].filter(([n]) => n);
   if (!rows.length) return '';
   return `<ul class="moves">${rows
-    .map(([n, label, sub, c]) => `<li><span class="tag stage ${c}">${n}개</span><div><b>${label}</b><small>${sub}</small></div></li>`)
+    .map(([n, label, sub]) => `<li><div><b>${label}</b><small>${sub}</small></div><span class="n">${n}개</span></li>`)
     .join('')}</ul>`;
 }
 
 // ---------- 단어장 ----------
 function statusOf(w, t) {
-  if (!w.srs) return { label: w.flagged ? '새 단어 · 먼저 학습' : '새 단어', cls: 'seg0' };
-  const name = (Session.isHard(w) ? '어려운 단어 · ' : '') + srs.stageName(w.srs.box);
-  if (w.srs.due <= t) return { label: `${name} · 오늘 복습`, cls: `seg${w.srs.box}` };
-  return { label: `${name} · ${w.srs.due.slice(5).replace('-', '/')}`, cls: `seg${w.srs.box}` };
+  if (!w.srs) return { box: 0, stage: '새 단어', when: w.flagged ? '먼저 학습' : '새 단어' };
+  return { box: w.srs.box, stage: srs.stageName(w.srs.box), when: w.srs.due <= t ? '오늘 복습' : `${w.srs.due.slice(5).replace('-', '/')} 복습` };
 }
+const statusTag = (st, note = '') => `<span class="status">${st.box ? Omr.meter(st.box) : ''}<span class="sr">${st.stage}</span><span>${note || st.when}</span></span>`;
 
 function filteredWords() {
   const t = srs.today();
@@ -1356,17 +1361,13 @@ function renderWords() {
         ? `<button class="btn primary big" data-start="daily">오늘 학습 시작 (${todo}개)</button>`
         : extraButtons()
     }
+    <div class="word-tools">
+      ${filterCandidates().length ? `<button class="btn ghost filter-btn" data-go="filter">아는 단어 거르기</button>` : ''}
+      <button class="btn ghost" id="add-toggle">${ui.addOpen ? '닫기' : '단어 직접 추가'}</button>
+    </div>
     ${
-      filterCandidates().length
-        ? `<button class="btn ghost wide filter-btn" data-go="filter">아는 단어 빠르게 거르기 (${filterCandidates().length}개)</button>`
-        : ''
-    }
-
-    <section class="card add ${ui.addOpen ? 'open' : ''}">
-      <button class="add-toggle" id="add-toggle">${ui.addOpen ? '닫기' : '+ 단어 직접 추가'}</button>
-      ${
         ui.addOpen
-          ? `<form id="add-form" autocomplete="off">
+          ? `<section class="card add open"><form id="add-form" class="add-form" autocomplete="off">
               <label>단어<input name="word" required placeholder="예: negotiate" autocapitalize="off"></label>
               <label>뜻<input name="meaning" required placeholder="예: 협상하다"></label>
               <label>품사
@@ -1375,16 +1376,15 @@ function renderWords() {
                   ${['명', '동', '형', '부', '전', '접', '명·동'].map((p) => `<option value="${p}">${posLabel(p)}</option>`).join('')}
                 </select>
               </label>
-              <label>예문 (선택 · 넣으면 빈칸 문제로도 나와요)<input name="example" placeholder="영어 예문" autocapitalize="off"></label>
+              <label>예문 (선택, 넣으면 빈칸 문제로도 나와요)<input name="example" placeholder="영어 예문" autocapitalize="off"></label>
               <button class="btn primary wide" type="submit">추가하기</button>
-            </form>`
+            </form></section>`
           : ''
-      }
-    </section>
+    }
 
     <div class="search-row">
-      <input type="search" id="search" placeholder="단어나 뜻 검색" value="${esc(ui.search)}" autocapitalize="off">
-      <select id="filter">
+      <input type="search" id="search" placeholder="단어나 뜻 검색" aria-label="단어나 뜻 검색" value="${esc(ui.search)}" autocapitalize="off">
+      <select id="filter" aria-label="단어 골라 보기">
         ${[
           ['all', '전체'],
           ['due', '오늘 복습'],
@@ -1447,12 +1447,12 @@ function renderWordList() {
       <li class="${open ? 'open' : ''}" data-id="${esc(w.id)}">
         <div class="row" data-act="toggle">
           <div class="main"><b>${esc(w.word)}</b><span>${esc(w.meaning)}</span></div>
-          <span class="status"><i class="${st.cls}"></i>${st.label}</span>
+          ${statusTag(st)}
         </div>
         ${
           open
             ? `<div class="detail">
-                ${w.pos ? `<p class="pos">${esc(posLabel(w.pos))}</p>` : ''}
+                <p class="pos">${[posLabel(w.pos), st.stage, Session.isHard(w) ? '자주 틀리는 단어' : ''].filter(Boolean).map(esc).join(', ')}</p>
                 ${synLine(w)}
                 ${exampleBlock(w)}
                 <div class="detail-actions">
@@ -1538,51 +1538,52 @@ function renderSettings() {
   $view.innerHTML = `
     <section class="card">
       <h2>학습</h2>
-      <label class="field">하루 학습 시간
-        <select id="dailyMinutes">
-          ${MINUTE_OPTIONS.map(([v, l]) => `<option value="${v}" ${Number(s.dailyMinutes) === v ? 'selected' : ''}>${l}</option>`).join('')}
-          <option value="" ${!s.dailyMinutes ? 'selected' : ''}>직접 정하기 (아래 숫자대로)</option>
-        </select>
-      </label>
-      ${s.dailyMinutes ? `<p class="hint">복습 시간을 먼저 빼고 남은 시간을 새 단어 · 듣기 · 어휘 · 문법에 나눠요. 오늘: 새 단어 ${goals().newWords} · 듣기 ${goals().lc} · 어휘 ${goals().vocab} · 문법 ${goals().grammar}</p>` : ''}
-      <div class="field-grid">
-      <label class="field">목표 점수
-        <input type="number" id="targetScore" min="10" max="990" step="5" value="${esc(s.targetScore)}" inputmode="numeric">
-      </label>
-      <div class="field">${examPicker('examDate')}</div>
-      <label class="field">하루 새 단어${s.dailyMinutes ? ' <small class="quiet">최대</small>' : ''}
-        <input type="number" id="dailyNewWords" min="0" max="200" value="${esc(s.dailyNewWords)}" inputmode="numeric">
-      </label>
-      <label class="field">하루 복습 상한
-        <input type="number" id="dailyReviewMax" min="10" max="500" value="${esc(s.dailyReviewMax ?? 60)}" inputmode="numeric">
-      </label>
-      <label class="field">오늘의 문제 수 <small class="quiet">어휘·문법 각각</small>
-        <input type="number" id="dailyQuestions" min="1" max="50" value="${esc(s.dailyQuestions)}" inputmode="numeric">
-      </label>
+      <div class="set-rows">
+        <label class="field">하루 학습 시간
+          <select id="dailyMinutes">
+            ${MINUTE_OPTIONS.map(([v, l]) => `<option value="${v}" ${Number(s.dailyMinutes) === v ? 'selected' : ''}>${l}</option>`).join('')}
+            <option value="" ${!s.dailyMinutes ? 'selected' : ''}>직접 정하기 (아래 숫자대로)</option>
+          </select>
+        </label>
+        <label class="field">목표 점수
+          <input type="number" id="targetScore" min="10" max="990" step="5" value="${esc(s.targetScore)}" inputmode="numeric">
+        </label>
+        ${examPicker('examDate')}
+        <label class="field">새 단어 시작 수준
+          <select id="startLevel">
+            <option value="basic" ${s.startLevel === 'basic' ? 'selected' : ''}>기초 단어부터</option>
+            <option value="mid" ${s.startLevel === 'mid' ? 'selected' : ''}>중급 단어부터</option>
+            <option value="adv" ${s.startLevel === 'adv' ? 'selected' : ''}>고급 단어부터</option>
+          </select>
+        </label>
+        <label class="field">하루 새 단어${s.dailyMinutes ? ' <small class="quiet">최대</small>' : ''}
+          <input type="number" id="dailyNewWords" min="0" max="200" value="${esc(s.dailyNewWords)}" inputmode="numeric">
+        </label>
+        <label class="field">하루 복습 상한
+          <input type="number" id="dailyReviewMax" min="10" max="500" value="${esc(s.dailyReviewMax ?? 60)}" inputmode="numeric">
+        </label>
+        <label class="field">오늘의 문제 수 <small class="quiet">어휘, 문법 각각</small>
+          <input type="number" id="dailyQuestions" min="1" max="50" value="${esc(s.dailyQuestions)}" inputmode="numeric">
+        </label>
+        <label class="switch"><span>빈칸 문제 해석 바로 보기</span><input type="checkbox" id="clozeHint" ${s.clozeHint ? 'checked' : ''}></label>
       </div>
-      <p class="hint">복습이 상한보다 밀리면 새 단어가 자동으로 줄어요. 목표를 채운 뒤에도 '새 단어 ${EXTRA_NEW}개 더'로 추가 학습할 수 있어요.</p>
-      <label class="field">새 단어 시작 수준
-        <select id="startLevel">
-          <option value="basic" ${s.startLevel === 'basic' ? 'selected' : ''}>기초 단어부터</option>
-          <option value="mid" ${s.startLevel === 'mid' ? 'selected' : ''}>중급 단어부터</option>
-          <option value="adv" ${s.startLevel === 'adv' ? 'selected' : ''}>고급 단어부터</option>
-        </select>
-      </label>
-      <label class="switch"><span>빈칸 문제 해석 바로 보기</span><input type="checkbox" id="clozeHint" ${s.clozeHint ? 'checked' : ''}></label>
+      <p class="hint">${s.dailyMinutes ? `복습 시간을 먼저 빼고 남은 시간을 나눠요. 오늘: 새 단어 ${goals().newWords}, 듣기 ${goals().lc}, 어휘 ${goals().vocab}, 문법 ${goals().grammar}. ` : ''}복습이 상한보다 밀리면 새 단어가 자동으로 줄어요.</p>
     </section>
 
     <section class="card">
       <h2>수준</h2>
-      <p class="hint">지금 설정: ${esc(srs.LEVEL_NAMES[s.startLevel] || '기초')} 단어부터 · 하루 새 단어 ${esc(s.dailyNewWords)}개</p>
-      <button class="btn ghost wide" id="retest" style="margin-top:10px">3분 수준 진단 다시 받기</button>
-      <button class="btn ghost wide" data-go="scores" style="margin-top:8px">성적 기록 (교재 모의고사 · 공식 시험)</button>
+      <p class="hint">진단을 다시 받으면 단어 수준과 하루 분량을 맞춰 드려요. 교재나 공식 시험 점수를 넣으면 예상 점수가 정확해져요.</p>
+      <div class="extra-row">
+        <button class="btn ghost" id="retest"><b>수준 진단</b><small>3분, 18문제</small></button>
+        <button class="btn ghost" data-go="scores"><b>성적 기록</b><small>교재, 공식 시험</small></button>
+      </div>
     </section>
 
     <section class="card">
       <h2>발음</h2>
       ${
         tts.supported
-          ? `<label class="switch"><span>단어 발음 자동 재생</span><input type="checkbox" id="autoSpeak" ${s.autoSpeak ? 'checked' : ''}></label>
+          ? `<div class="set-rows"><label class="switch"><span>단어 발음 자동 재생</span><input type="checkbox" id="autoSpeak" ${s.autoSpeak ? 'checked' : ''}></label>
             <label class="field">음성
               <select id="voice">
                 <option value="">기본 (영어)</option>
@@ -1591,10 +1592,10 @@ function renderSettings() {
             </label>
             <label class="field">속도 <span id="rateLabel">${Number(s.speechRate).toFixed(1)}x</span>
               <input type="range" id="speechRate" min="0.5" max="1.3" step="0.1" value="${esc(s.speechRate)}">
-            </label>
+            </label></div>
             <button class="btn ghost small" id="testVoice">들어보기</button>
             <h3 class="sub-h">듣기 문제</h3>
-            <label class="switch"><span>억양 섞기 <small class="quiet">미국·영국·호주 음성 (기기에 있을 때)</small></span><input type="checkbox" id="lcAccentMix" ${s.lcAccentMix !== false ? 'checked' : ''}></label>
+            <div class="set-rows"><label class="switch"><span>억양 섞기 <small class="quiet">미국, 영국, 호주 음성 (기기에 있을 때)</small></span><input type="checkbox" id="lcAccentMix" ${s.lcAccentMix !== false ? 'checked' : ''}></label>
             <label class="field">듣기 속도
               <select id="lcRate">${[
                 [0.85, '느리게'],
@@ -1603,7 +1604,7 @@ function renderSettings() {
               ]
                 .map(([v, l]) => `<option value="${v}" ${Number(s.lcRate ?? 1) === v ? 'selected' : ''}>${l}</option>`)
                 .join('')}</select>
-            </label>`
+            </label></div>`
           : '<p class="hint">이 브라우저는 음성 읽기를 지원하지 않아요. 듣기 문제는 대본을 보고 풀 수 있지만 점수에는 들어가지 않아요.</p>'
       }
     </section>
@@ -1624,7 +1625,7 @@ function renderSettings() {
       <button class="btn ghost danger-text" id="reset">모든 학습 기록 지우기</button>
     </section>
 
-    <p class="version">토익 트레이너 v7.1 · 단어 · 어휘 · 문법 · 장문 빈칸 · 독해 · 듣기 · 약점 분석</p>
+    <p class="version">토익 트레이너 v7.2</p>
   `;
 
   const num = (id, min, max) => {
@@ -1731,11 +1732,11 @@ function reportsCard() {
     return q ? q.stem : r.targetId;
   };
   return `<section class="card">
-    <h2>신고한 문제·단어 <small>${rs.length}개 · 점수와 출제에서 빠짐</small></h2>
+    <h2>신고한 문제·단어 <small>${rs.length}개, 점수와 출제에서 빠짐</small></h2>
     <ul class="score-list">${rs
       .map((r) => `<li><div><b>${esc(label(r))}</b><small>${r.date} · ${esc((REPORT_REASONS.find(([k]) => k === r.reason) || [, '기타'])[1])}${r.memo ? ' · ' + esc(r.memo) : ''}</small></div><button class="link-btn small" data-unreport="${esc(r.targetId)}">취소</button></li>`)
       .join('')}</ul>
-    <button class="btn ghost small" id="copy-reports" style="margin-top:10px">신고 목록 복사</button>
+    <button class="btn ghost small" id="copy-reports">신고 목록 복사</button>
   </section>`;
 }
 
@@ -1798,33 +1799,37 @@ function freshNote(n, total) {
   return '';
 }
 
+// 오늘 목표 칸: 목표가 많으면 막대로
+const goalStrip = (goal, done) => (goal <= 15 ? Omr.count(goal, done) : `<div class="progress"><i style="width:${Math.min(1, done / goal) * 100}%"></i></div>`);
+// 정답률 표시: 60% 미만 낮음, 80% 미만 보통
+const rateCls = (v) => (v === null ? '' : v < 0.6 ? 'low' : v < 0.8 ? 'mid' : 'high');
+
 function vocabTodayCard() {
   if (!bank.length) return '';
   const goal = goals().vocab;
   const done = questionsToday();
   const due = Vocab.dueList(state, bank.filter((q) => Vocab.areaOf(q) === 'vocab'), srs.today()).length;
-  const pct = Math.min(1, done / goal);
   return `
     <section class="card vcard">
       <div class="vcard-top">
-        <h2>오늘의 어휘 문제 <small>Part 5</small></h2>
+        <h2>오늘의 어휘 문제</h2>
         <span class="count">${Math.min(done, goal)}/${goal}</span>
       </div>
-      <div class="progress"><i style="width:${pct * 100}%"></i></div>
+      ${goalStrip(goal, done)}
       <p class="hint">${
-        done >= goal ? '오늘 목표를 채웠어요. 더 풀고 싶으면 이어서 풀 수 있어요.' : due ? `틀렸던 문제 ${due}개가 다시 나와요.` : '품사 자리 · 어울리는 단어 · 헷갈리는 단어 · 바꿔 쓰는 표현을 섞어서 내요.'
+        done >= goal ? '오늘 목표를 채웠어요. 더 풀고 싶으면 이어서 풀 수 있어요.' : due ? `틀렸던 문제 ${due}개가 다시 나와요.` : '네 가지 유형을 섞어서 내요.'
       }</p>
       ${(() => {
         const pool = bank.filter((q) => Vocab.areaOf(q) === 'vocab');
         return freshNote(freshLeft(pool), pool.filter((q) => !q.test).length);
       })()}
-      <button class="btn ${done >= goal ? 'ghost' : 'primary'} wide" data-vq="daily">${done >= goal ? `${goal}문제 더 풀기` : `풀기 · 약 ${Math.max(1, Math.round(((goal - done) * 30) / 60))}분`}</button>
+      <button class="btn ${done >= goal ? 'ghost' : 'primary'} wide" data-vq="daily">${done >= goal ? `${goal}문제 더 풀기` : `풀기 (약 ${Math.max(1, Math.round(((goal - done) * 30) / 60))}분)`}</button>
     </section>`;
 }
 
 function speedBest() {
   const best = state.settings.speedBest;
-  return best ? `${best.correct}/${best.n} · ${Math.round(best.ms / 1000)}초` : '';
+  return best ? `${best.correct}/${best.n}, ${Math.round(best.ms / 1000)}초` : '';
 }
 
 function p6Card() {
@@ -1833,13 +1838,13 @@ function p6Card() {
   const st = Vocab.typeStats(state, 'part6');
   const rated = Object.entries(Vocab.PART6_TYPES).map(([k, v]) => {
     const r = st[k];
-    return `<li><span>${v.name}</span><b class="rate ${r.rate === null ? '' : r.rate < 0.6 ? 'low' : r.rate < 0.8 ? 'mid' : 'high'}">${r.rate === null ? '-' : Math.round(r.rate * 100) + '%'}</b></li>`;
+    return `<li><span>${v.name}</span><b class="rate ${rateCls(r.rate)}">${r.rate === null ? '–' : Math.round(r.rate * 100) + '%'}</b></li>`;
   });
   return `<section class="card">
-      <h2>장문 빈칸 <small>Part 6 · 지문 ${doneSets}/${p6sets.length}</small></h2>
-      <p class="hint">지문 하나에 빈칸 4개 · 어휘·문법·연결어·문장 넣기 · 문제당 30초</p>
+      <h2>장문 빈칸 <small>지문 ${doneSets}/${p6sets.length}</small></h2>
+      <p class="hint">지문 하나에 빈칸 4개, 문제당 30초가 목표예요.</p>
       <ul class="p6-rates">${rated.join('')}</ul>
-      <button class="btn primary wide" data-vq="p6">지문 1개 풀기 · 4문제 약 2분</button>
+      <button class="btn primary wide" data-vq="p6">지문 1개 풀기 (약 2분)</button>
       <p class="hint">틀린 빈칸이 있는 지문은 다음 날 다시 나와요.</p>
     </section>`;
 }
@@ -1851,15 +1856,15 @@ function p7Card() {
   const tiles = Object.entries(Vocab.PART7_TYPES)
     .map(([k, v]) => {
       const r = st[k];
-      return `<li><span>${v.name}</span><b class="rate ${r.rate === null ? '' : r.rate < 0.6 ? 'low' : r.rate < 0.8 ? 'mid' : 'high'}">${r.rate === null ? '-' : Math.round(r.rate * 100) + '%'}</b></li>`;
+      return `<li><span>${v.name}</span><b class="rate ${rateCls(r.rate)}">${r.rate === null ? '–' : Math.round(r.rate * 100) + '%'}</b></li>`;
     })
     .join('');
   const singles = p7sets.filter((x) => !x.double).length;
   return `<section class="card">
-      <h2>독해 <small>Part 7 · 지문 ${doneSets}/${p7sets.length}</small></h2>
-      <p class="hint">단일 지문 ${singles}개 · 여러 지문 ${p7sets.length - singles}개 · 문제당 1분. 답을 고르면 근거 문장을 지문에 표시해 줘요.</p>
+      <h2>독해 <small>Part 7 지문 ${doneSets}/${p7sets.length}</small></h2>
+      <p class="hint">단일 지문 ${singles}개, 여러 지문 ${p7sets.length - singles}개. 답을 고르면 근거 문장을 지문에 표시해 줘요.</p>
       <ul class="p6-rates">${tiles}</ul>
-      <button class="btn primary wide" data-vq="p7">지문 1개 풀기 · 2~5문제</button>
+      <button class="btn primary wide" data-vq="p7">지문 1개 풀기 (2~5문제)</button>
       <p class="hint">문제를 먼저 읽고, 지문에서 핵심어를 찾아가는 순서로 풀어 보세요. 틀린 문제가 있는 지문은 다음 날 다시 나와요.</p>
     </section>`;
 }
@@ -1874,22 +1879,22 @@ function lcCard() {
   const st = {};
   for (const k of ['lc2', 'lc3', 'lc4']) {
     const l = state.attempts.filter((a) => a.type === k && !a.scripted);
-    st[k] = l.length ? Math.round((l.filter((a) => a.correct).length / l.length) * 100) + '%' : '-';
+    st[k] = l.length ? Math.round((l.filter((a) => a.correct).length / l.length) * 100) + '%' : '–';
   }
   return `<section class="card vcard">
       <div class="vcard-top"><h2>오늘의 듣기 <small>Part 2 응답</small></h2><span class="count">${Math.min(done, goal)}/${goal}</span></div>
-      <div class="progress"><i style="width:${Math.min(1, done / goal) * 100}%"></i></div>
+      ${goalStrip(goal, done)}
       <p class="hint">질문을 듣고 응답 A·B·C 중 고르기. 비슷한 발음·같은 단어 반복 함정을 알려 줘요.</p>
       ${freshNote(freshLeft(lcP2), lcP2.length)}
-      <button class="btn ${done >= goal ? 'ghost' : 'primary'} wide" data-lc="lc2">${done >= goal ? '10문제 더 듣기' : `듣기 시작 · 약 ${Math.max(1, Math.round(((goal - done) * COST.lc) / 60))}분`}</button>
+      <button class="btn ${done >= goal ? 'ghost' : 'primary'} wide" data-lc="lc2">${done >= goal ? '10문제 더 듣기' : `듣기 시작 (약 ${Math.max(1, Math.round(((goal - done) * COST.lc) / 60))}분)`}</button>
     </section>
     <section class="card">
       <h2>세트 듣기 <small>문제를 먼저 읽고 듣기</small></h2>
       <div class="type-grid">
-        <button class="type-tile" data-lc="lc3"><b>Part 3 대화</b><span class="rate">세트 ${p3.done}/${p3.total} · 정답 ${st.lc3}</span></button>
-        <button class="type-tile" data-lc="lc4"><b>Part 4 담화</b><span class="rate">세트 ${p4.done}/${p4.total} · 정답 ${st.lc4}</span></button>
-        <button class="type-tile" data-lc="dict"><b>받아쓰기</b><span class="rate">5문장</span></button>
-        <div class="type-tile muted-tile"><b>Part 2 정답률</b><span class="rate">${st.lc2}</span></div>
+        <button class="type-tile" data-lc="lc3"><b>Part 3 대화</b><span class="rate"><b>${st.lc3}</b><small>${p3.done}/${p3.total}세트</small></span></button>
+        <button class="type-tile" data-lc="lc4"><b>Part 4 담화</b><span class="rate"><b>${st.lc4}</b><small>${p4.done}/${p4.total}세트</small></span></button>
+        <button class="type-tile" data-lc="dict"><b>받아쓰기</b><span class="rate"><small>5문장</small></span></button>
+        <div class="type-tile muted-tile"><b>Part 2 정답률</b><span class="rate"><b>${st.lc2}</b></span></div>
       </div>
       <p class="hint">브라우저 음성이라 실제 시험보다 쉬워요. 점수에는 낮은 무게로 반영하고, 교재 음원 모의고사 점수를 넣으면 LC가 더 정확해져요. Part 1(사진 묘사)은 교재로 연습하세요.</p>
     </section>`;
@@ -1901,24 +1906,23 @@ function grammarTodayCard() {
   const goal = goals().grammar;
   const done = questionsToday(srs.today(), 'grammar');
   const due = Vocab.dueList(state, gbank, srs.today()).length;
-  const pct = Math.min(1, done / goal);
   const fresh = !state.attempts.some((a) => a.module === 'grammar');
   return `
     <section class="card vcard">
       <div class="vcard-top">
-        <h2>오늘의 문법 문제 <small>Part 5</small></h2>
+        <h2>오늘의 문법 문제</h2>
         <span class="count">${Math.min(done, goal)}/${goal}</span>
       </div>
-      <div class="progress"><i style="width:${pct * 100}%"></i></div>
+      ${goalStrip(goal, done)}
       <p class="hint">${
-        fresh ? '처음이면 문법 기초 3장을 먼저 읽어 보세요. 2분이면 돼요.' : done >= goal ? '오늘 목표를 채웠어요.' : due ? `틀렸던 문제 ${due}개가 다시 나와요.` : '시제 · 수일치 · 능동·수동 등 10개 유형을 섞어서 내요.'
+        fresh ? '처음이면 문법 기초 3장을 먼저 읽어 보세요. 2분이면 돼요.' : done >= goal ? '오늘 목표를 채웠어요.' : due ? `틀렸던 문제 ${due}개가 다시 나와요.` : '시제, 수일치 등 10개 유형을 섞어서 내요.'
       }</p>
       ${fresh ? `<button class="btn ghost wide home-btn" data-concept="basic-structure">문법 기초 보기</button>` : ''}
       ${(() => {
         const pool = bank.filter((q) => Vocab.areaOf(q) === 'grammar');
         return freshNote(freshLeft(pool), pool.filter((q) => !q.test).length);
       })()}
-      <button class="btn ${done >= goal ? 'ghost' : 'primary'} wide" data-vq="gdaily">${done >= goal ? `${goal}문제 더 풀기` : `풀기 · 약 ${Math.max(1, Math.round(((goal - done) * 30) / 60))}분`}</button>
+      <button class="btn ${done >= goal ? 'ghost' : 'primary'} wide" data-vq="gdaily">${done >= goal ? `${goal}문제 더 풀기` : `풀기 (약 ${Math.max(1, Math.round(((goal - done) * 30) / 60))}분)`}</button>
     </section>`;
 }
 
@@ -1952,12 +1956,12 @@ function renderConcept() {
   const st = c.type ? Vocab.typeStats(state, 'grammar')[c.type] : null;
   $view.innerHTML = `
     <section class="card concept">
-      <p class="eyebrow">${c.basic ? `문법 기초 ${bi + 1}/${basics.length}` : '문법 개념'}${st && st.n ? ` · 정답률 ${Math.round(st.rate * 100)}% (${st.n}문제)` : ''}</p>
+      <p class="eyebrow">${c.basic ? `문법 기초 ${bi + 1}/${basics.length}` : '문법 개념'}${st && st.n ? `, 정답률 ${Math.round(st.rate * 100)}% (${st.n}문제)` : ''}</p>
       <h2 class="concept-title">${esc(c.title)}</h2>
       <p class="concept-sum">${esc(c.summary)}</p>
       <ul class="concept-points">${c.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
       ${c.examples.map((x) => `<div class="concept-ex"><p class="ex">${esc(x.en)}</p><p class="ex-ko">${esc(x.ko)}</p></div>`).join('')}
-      <p class="clue"><b>빠른 단서</b>${esc(c.clue)}</p>
+      <p class="clue"><b>빠른 단서</b><span>${esc(c.clue)}</span></p>
     </section>
     ${
       c.basic
@@ -2057,11 +2061,13 @@ function lcPlay() {
   });
 }
 
+const playLabel = (plays) => `<i class="tri"></i>${plays ? '다시 듣기' : '듣기'}`;
+
 function lcRenderStatus() {
   const b = $view.querySelector('#lc-play');
   if (!b || !lcs) return;
   b.classList.toggle('playing', !!lcs.playing);
-  b.innerHTML = lcs.playing ? '<span class="eq"><i></i><i></i><i></i></span> 재생 중' : lcs.plays ? `▶ 다시 듣기` : '▶ 듣기';
+  b.innerHTML = lcs.playing ? '<span class="eq"><i></i><i></i><i></i></span> 재생 중' : playLabel(lcs.plays);
   // 음성이 안 나온 것 같으면 안내 (설정·무음 모드·대본 보기)
   let n = $view.querySelector('.novoice');
   if (lcs.noVoice && !lcs.playing && !lcs.scripted && !lcs.answered && lcs.phase !== 'review') {
@@ -2086,14 +2092,6 @@ function renderLC() {
   return renderLCSet();
 }
 
-function lcTop(progress, label) {
-  return `<div class="study-top">
-      <button class="icon-btn" id="quit" aria-label="그만하기">${ICON.close}</button>
-      <div class="progress"><i style="width:${progress * 100}%"></i></div>
-      <span class="count">${label}</span>
-    </div>`;
-}
-
 function bindLcQuit() {
   $view.querySelector('#quit').addEventListener('click', () => {
     const back = ['home', 'quiz', 'notes'].includes(lcs?.origin) ? lcs.origin : 'quiz';
@@ -2112,18 +2110,19 @@ function renderLC2() {
   const a = lcs.answered;
   const show = a || lcs.scripted;
   $view.innerHTML = `
-    ${lcTop(lcs.i / lcs.items.length, `${lcs.i + 1}/${lcs.items.length}`)}
+    ${studyTop({ total: lcs.items.length, i: lcs.i, results: lcs.results.map((x) => x.ok), cls: 'count' })}
     <article class="qcard lc ${a ? (a.ok ? 'is-ok' : 'is-wrong') : ''}">
       <div class="flash-tags"><span class="tag">Part 2 응답</span><span class="tag">${srs.LEVEL_NAMES[q.level]}</span></div>
       <p class="q-label">질문을 듣고 가장 알맞은 응답을 고르세요</p>
       <button class="btn ghost lc-play" id="lc-play"></button>
       ${show ? `<p class="lc-q">${esc(q.q)}</p>` : '<p class="lc-q muted">질문과 응답은 음성으로만 나와요</p>'}
     </article>
-    <div class="options lc-options">
+    <div class="answer-area">
+    <div class="options lc-options ${show ? '' : 'blind'}">
       ${lcs.order
         .map((k, idx) => {
-          const cls = a ? (k === q.answer ? 'correct' : idx === a.idx ? 'wrong' : 'dim') : '';
-          return `<button class="option ${cls}" data-lchoice="${idx}" ${a ? 'disabled' : ''}><span class="num">${'ABC'[idx]}</span><span class="lc-opt">${show ? esc(q.choices[k]) : ''}${a && k !== q.answer && q.traps[k] ? ` <em class="trap">${esc(q.traps[k])}</em>` : ''}</span></button>`;
+          const cls = a ? (k === q.answer ? (idx === a.idx ? 'correct picked' : 'correct') : idx === a.idx ? 'wrong' : 'dim') : '';
+          return `<button class="option ${cls}" data-lchoice="${idx}" ${a ? 'disabled' : ''} ${show ? '' : `aria-label="응답 ${'ABC'[idx]}"`}><span class="num">${'ABC'[idx]}</span><span class="lc-opt">${show ? esc(q.choices[k]) : ''}${a && k !== q.answer && q.traps[k] ? ` <em class="trap">${esc(q.traps[k])}</em>` : ''}</span></button>`;
         })
         .join('')}
     </div>
@@ -2134,7 +2133,7 @@ function renderLC2() {
             <p class="exp">${esc(q.explanation)}</p>
             <details class="more" ${a.ok ? '' : 'open'}><summary>해석</summary><p class="ko">Q. ${esc(q.qko)}<br>A. ${esc(q.ako)}</p></details>
             ${reportBox('question', q.id)}
-          </section>
+          </section></div>
           <div class="vq-bar">${
             a.ok
               ? `<button class="btn primary big" id="lc-next">${lcs.i + 1 >= lcs.items.length ? '결과 보기' : '다음 문제'}</button>`
@@ -2142,7 +2141,7 @@ function renderLC2() {
                  <div class="bar-reasons">${LC.REASONS.map(([k, l]) => `<button class="chip-btn" data-lreason="${k}">${l}</button>`).join('')}</div>
                  <button class="link-btn small" id="lc-next">이유 없이 넘기기</button>`
           }</div>`
-        : `<button class="link-btn" id="lc-script">${lcs.scripted ? '' : '음성이 안 나오면 대본 보기'}</button>`
+        : `${lcs.scripted ? '' : '<button class="link-btn" id="lc-script">음성이 안 나오면 대본 보기</button>'}</div>`
     }`;
   document.body.classList.toggle('has-bar', !!a);
   lcRenderStatus();
@@ -2201,7 +2200,7 @@ function renderLCSet() {
   const qs = set.questions;
   const review = phase === 'review';
   $view.innerHTML = `
-    ${lcTop(review ? 1 : phase === 'listen' ? 0.5 : 0.1, label)}
+    ${studyTop({ total: qs.length, i: -1, results: review ? qs.map((q) => !!lcs.results.find((x) => x.q.id === q.id)?.ok) : [], label, cls: 'count' })}
     <article class="qcard lc compact">
       <div class="flash-tags"><span class="tag">${label}</span><span class="tag">${srs.LEVEL_NAMES[set.level]}</span></div>
       ${
@@ -2209,12 +2208,12 @@ function renderLCSet() {
           ? `<p class="q-label">듣기 전에 문제와 보기를 먼저 읽어 두세요</p>
              <p class="hint">실제 시험에서도 음성이 나오기 전에 문제를 미리 읽는 게 핵심이에요. 핵심어(누가·왜·언제·무엇을)에 집중하세요.</p>`
           : review
-          ? `<p class="q-label">채점 결과 · ${lcs.results.filter((x) => x.ok).length}/${qs.length}</p>`
+          ? `<p class="q-label">${qs.length}문제 중 ${lcs.results.filter((x) => x.ok).length}개 맞혔어요</p>`
           : `<p class="q-label">들으면서 답을 고르세요</p><button class="btn ghost lc-play" id="lc-play"></button>`
       }
     </article>
     ${set.graphic ? lcGraphic(set.graphic) : ''}
-    <ol class="lc-qs">
+    <ol class="lc-qs ${review || lcs.scripted ? 'graded' : ''}">
       ${qs
         .map((q) => {
           const pick = lcs.picks[q.n];
@@ -2223,7 +2222,7 @@ function renderLCSet() {
             <p class="lc-qtext">${q.n}. ${esc(q.stem)}</p>
             <div class="lc-choices">${q.choices
               .map((c, i) => {
-                const cls = review ? (i === q.answer ? 'correct' : i === pick ? 'wrong' : 'dim') : pick === i ? 'picked' : '';
+                const cls = review ? (i === q.answer ? (i === pick ? 'correct picked' : 'correct') : i === pick ? 'wrong' : 'dim') : pick === i ? 'picked' : '';
                 return `<button class="option small ${cls}" data-lq="${q.n}" data-c="${i}" ${review ? 'disabled' : ''}><span class="num">${'ABCD'[i]}</span>${esc(c)}</button>`;
               })
               .join('')}</div>
@@ -2234,7 +2233,7 @@ function renderLCSet() {
     </ol>
     ${
       review
-        ? `<section class="card">
+        ? `<section class="card lc-script">
             <h2>대본</h2>
             <div class="script">${set.lines.map((l) => `<p><b>${{ W: '여', M: '남', M2: '남2', N: '' }[l.who]}</b>${esc(l.text)}</p>`).join('')}</div>
             <details class="more"><summary>해석</summary><p class="ko">${esc(set.ko)}</p></details>
@@ -2246,7 +2245,7 @@ function renderLCSet() {
         ? `<div class="vq-bar"><button class="btn primary big" id="lc-grade" ${Object.keys(lcs.picks).length < qs.length ? 'disabled' : ''}>채점하기</button><button class="link-btn small" id="lc-script">음성이 안 나오면 대본 보고 풀기</button></div>`
         : ''
     }
-    ${lcs.scripted && !review ? `<section class="card"><h2>대본</h2><div class="script">${set.lines.map((l) => `<p><b>${{ W: '여', M: '남', M2: '남2', N: '' }[l.who]}</b>${esc(l.text)}</p>`).join('')}</div></section>` : ''}`;
+    ${lcs.scripted && !review ? `<section class="card lc-script"><h2>대본</h2><div class="script">${set.lines.map((l) => `<p><b>${{ W: '여', M: '남', M2: '남2', N: '' }[l.who]}</b>${esc(l.text)}</p>`).join('')}</div></section>` : ''}`;
   document.body.classList.add('has-bar');
   lcRenderStatus();
   bindLcQuit();
@@ -2310,7 +2309,7 @@ function renderDict() {
   const q = lcs.items[lcs.i];
   const res = lcs.answered;
   $view.innerHTML = `
-    ${lcTop(lcs.i / lcs.items.length, `${lcs.i + 1}/${lcs.items.length}`)}
+    ${studyTop({ total: lcs.items.length, i: lcs.i, results: lcs.scores.map((x) => x >= 0.8), cls: 'count' })}
     <article class="qcard lc">
       <div class="flash-tags"><span class="tag">받아쓰기</span><span class="tag">${srs.LEVEL_NAMES[q.level]}</span></div>
       <p class="q-label">들리는 대로 영어 문장을 쓰세요</p>
@@ -2318,7 +2317,7 @@ function renderDict() {
       ${
         res
           ? `<p class="dict-res">${res.marks.map((m) => `<span class="${m.ok ? 'ok' : 'ng'}">${esc(m.w)}</span>`).join(' ')}</p>
-             <p class="hint">빨간 낱말을 놓쳤어요 · ${Math.round(res.score * 100)}%</p>
+             <p class="hint">${Math.round(res.score * 100)}% 맞혔어요. 밑줄 친 낱말을 놓쳤어요.</p>
              <p class="ko">${esc(q.qko)}</p>`
           : `<textarea id="dict-input" rows="3" placeholder="예: Where is the nearest bank?" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>`
       }
@@ -2359,6 +2358,7 @@ function renderLCSummary() {
   $view.innerHTML = `
     <section class="hero done">
       <p class="hero-title">듣기 완료!</p>
+      ${counted ? `<div class="result-marks">${Omr.marks(counted, r.map((x) => x.ok))}</div>` : ''}
       <div class="today-grid two"><div><strong>${correct}/${counted}</strong><span>정답</span></div><div><strong>${LC.todayCount(state, t)}</strong><span>오늘 들은 문제</span></div></div>
       ${nextTaskButton(t, 'listening')}
       <p class="hint">${todayLeftText(t)}</p>
@@ -2382,10 +2382,9 @@ function typeGrid(types, stats, area) {
   return `<div class="type-grid">${Object.entries(types)
     .map(([k, v]) => {
       const r = stats[k];
-      const rate = r.rate === null ? null : Math.round(r.rate * 100);
       return `<button class="type-tile" data-vq="type" data-type="${k}">
         <b>${v.name}</b>
-        <span class="rate ${rate === null ? '' : rate < 60 ? 'low' : rate < 80 ? 'mid' : 'high'}">${rate === null ? '시작 전' : `${rate}% · ${r.n}문제`}</span>
+        <span class="rate ${rateCls(r.rate)}">${r.rate === null ? '<small>시작 전</small>' : `<b>${Math.round(r.rate * 100)}%</b><small>${r.n}문제</small>`}</span>
       </button>`;
     })
     .join('')}</div>`;
@@ -2395,11 +2394,11 @@ function typeGrid(types, stats, area) {
 function renderQuizHome() {
   const tab = ui.quizTab || 'vocab';
   const seg = [
-    ['vocab', '어휘'],
-    ['grammar', '문법'],
-    ['part6', '장문 빈칸'],
-    ['part7', '독해'],
-    ['lc', '듣기'],
+    ['vocab', '어휘', 'Part 5'],
+    ['grammar', '문법', 'Part 5'],
+    ['part6', '장문 빈칸', 'Part 6'],
+    ['part7', '독해', 'Part 7'],
+    ['lc', '듣기', 'Part 2~4'],
   ];
   let body = '';
   if (tab === 'vocab') {
@@ -2413,7 +2412,7 @@ function renderQuizHome() {
     body = `${grammarTodayCard()}
       <section class="card">
         <h2>유형별 연습</h2>
-        ${state.attempts.some((a) => a.module === 'grammar') ? `<button class="link-row" data-concept="basic-structure">문법 기초 3장 <small>문장 뼈대 · 품사 자리 · 동사 결정 순서</small></button>` : ''}
+        ${state.attempts.some((a) => a.module === 'grammar') ? `<button class="link-row" data-concept="basic-structure">문법 기초 3장 <small>문장 뼈대, 품사 자리, 동사 결정 순서</small></button>` : ''}
         ${typeGrid(Vocab.GRAMMAR_TYPES, Vocab.typeStats(state, 'grammar'), 'grammar')}
         <p class="hint">처음 푸는 유형은 개념 카드를 먼저 보여 줘요.</p>
         <div class="concept-chips"><span>개념 카드</span>${Object.entries(Vocab.GRAMMAR_TYPES)
@@ -2428,11 +2427,11 @@ function renderQuizHome() {
     body = lcCard();
   }
   $view.innerHTML = `
-    <div class="seg quiz-seg" role="tablist">${seg.map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-qtab="${k}">${l}</button>`).join('')}</div>
+    <div class="seg quiz-seg" role="tablist">${seg.map(([k, l, part]) => `<button class="${tab === k ? 'on' : ''}" data-qtab="${k}">${l}<small>${part}</small></button>`).join('')}</div>
     ${body}
     <div class="tool-row">
-      <button class="tool" data-vq="speed"><b>스피드 모드</b><small>${Vocab.SPEED.n}문제 · ${Vocab.SPEED.ms / 60000}분${speedBest() ? ` · 최고 ${speedBest()}` : ''}</small></button>
-      <button class="tool" data-vq="test"><b>3분 수준 진단</b><small>어휘 9 · 문법 6 · 듣기 3</small></button>
+      <button class="tool" data-vq="speed"><b>스피드 모드</b><small>${speedBest() ? `최고 ${speedBest()}` : `${Vocab.SPEED.n}문제, ${Vocab.SPEED.ms / 60000}분`}</small></button>
+      <button class="tool" data-vq="test"><b>3분 수준 진단</b><small>어휘 9, 문법 6, 듣기 3</small></button>
     </div>`;
   $view.querySelectorAll('[data-qtab]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -2503,7 +2502,7 @@ function vqPlay() {
     vqAudio = null;
     vqs.shownAt = performance.now(); // 다 들은 뒤부터 시간 재기
     const b = $view.querySelector('#vq-play');
-    if (b) b.textContent = '▶ 다시 듣기';
+    if (b) b.innerHTML = playLabel(1);
   });
 }
 
@@ -2526,18 +2525,14 @@ function renderVQ() {
   const options = v.choices
     .map((c, idx) => {
       let cls = '';
-      if (a) cls = idx === v.answer ? 'correct' : idx === a.choice ? 'wrong' : 'dim';
-      if (isLC) return `<button class="option ${cls}" data-choice="${idx}" ${a ? 'disabled' : ''}><span class="num">${'ABC'[idx]}</span>${a ? esc(c) : ''}</button>`;
-      return `<button class="option ${cls}" data-choice="${idx}" ${a ? 'disabled' : ''}><span class="num">${isP7 ? 'ABCD'[idx] : idx + 1}</span>${esc(c)}</button>`;
+      if (a) cls = idx === v.answer ? (idx === a.choice ? 'correct picked' : 'correct') : idx === a.choice ? 'wrong' : 'dim';
+      if (isLC) return `<button class="option ${cls}" data-choice="${idx}" ${a ? 'disabled' : `aria-label="응답 ${'ABC'[idx]}"`}><span class="num">${'ABC'[idx]}</span>${a ? esc(c) : ''}</button>`;
+      return `<button class="option ${cls}" data-choice="${idx}" ${a ? 'disabled' : ''}><span class="num">${'ABCD'[idx]}</span>${esc(c)}</button>`;
     })
     .join('');
 
   $view.innerHTML = `
-    <div class="study-top">
-      <button class="icon-btn" id="quit" aria-label="그만하기">${ICON.close}</button>
-      <div class="progress"><i style="width:${(vqs.i / vqs.items.length) * 100}%"></i></div>
-      <span class="progress-text">${vqs.i + 1}/${vqs.items.length}</span>
-    </div>
+    ${studyTop({ total: vqs.items.length, i: vqs.i, results: vqs.results.map((x) => x.ok) })}
     <article class="qcard vq ${a ? (a.ok ? 'is-ok' : 'is-wrong') : ''}">
       <div class="flash-tags">
         <span class="tag">${Vocab.ALL_TYPES[q.type].name}</span>
@@ -2556,7 +2551,7 @@ function renderVQ() {
           : isLC
           ? `<p class="q-label">질문을 듣고 가장 알맞은 응답을 고르세요</p>
              <p class="hint">소리를 켜고 듣기를 누르세요. 질문과 응답 A·B·C가 음성으로만 나와요.</p>
-             <button class="btn ghost lc-play" id="vq-play">${vqs.plays ? '▶ 다시 듣기' : '▶ 듣기'}</button>
+             <button class="btn ghost lc-play" id="vq-play">${playLabel(vqs.plays)}</button>
              ${a ? `<p class="lc-q">${esc(q.q)}</p>` : ''}`
           : isPara
           ? `<p class="q-label">밑줄 친 단어와 뜻이 가장 가까운 것을 고르세요</p>
@@ -2566,7 +2561,7 @@ function renderVQ() {
       }
     </article>
     <div class="answer-area">
-      <div class="options">${options}</div>
+      <div class="options ${isLC && !a ? 'blind' : ''}">${options}</div>
       ${!a ? `<button class="link-btn" data-act="dontknow">${isLC && isTest ? '소리가 안 나면 건너뛰기' : '모르겠어요'}</button>` : isTest || isSpeed ? '' : explainBlock(q, v, a)}
     </div>
     ${a && !isTest && !isSpeed ? vqBar(a) : ''}`;
@@ -2574,7 +2569,7 @@ function renderVQ() {
   // 답한 뒤에는 고른 보기와 해설이 보이도록 살짝 내림
   if (a && !isTest && !isSpeed) {
     const opt = $view.querySelector('.options');
-    if (opt) window.scrollTo({ top: Math.max(0, opt.getBoundingClientRect().top + window.scrollY - 140), behavior: 'smooth' });
+    if (opt) window.scrollTo({ top: Math.max(0, opt.getBoundingClientRect().top + window.scrollY - 64), behavior: 'smooth' });
   }
   // 장문 빈칸: 지문 상자 안에서 지금 빈칸이 보이게
   const curBlank = $view.querySelector('.p6-blank.cur, mark.p6-cur, .p7-ev, .p7-hl');
@@ -2655,7 +2650,7 @@ function p6Passage(q, a) {
       return `<span class="p6-blank">(${n})</span>`;
     })
     .replace(/\n/g, '<br>');
-  return `<p class="q-label">${esc(set.kind)} · 빈칸 (${q.n})에 ${q.type === 'p6sent' ? '들어갈 문장을' : '알맞은 것을'} 고르세요</p>
+  return `<p class="q-label">${esc(set.kind)}, 빈칸 (${q.n})에 ${q.type === 'p6sent' ? '들어갈 문장을' : '알맞은 것을'} 고르세요</p>
     <div class="p6-passage">${html}</div>`;
 }
 
@@ -2697,7 +2692,7 @@ function p7Passage(q, a) {
   // 해석은 이 지문의 문제를 다 푼 뒤에만 (먼저 보면 다음 문제 답이 드러남)
   const setDone = a && set.questions.every((id) => vqs.results.some((x) => x.q.id === id));
   const ko = setDone && doc.ko ? `<details class="more p7-ko"><summary>지문 해석 보기</summary><p>${esc(doc.ko)}</p></details>` : a ? '<p class="hint">지문 해석은 이 지문의 마지막 문제를 푼 뒤에 볼 수 있어요.</p>' : '';
-  return `<p class="q-label">${esc(doc.kind)}${set.docs.length > 1 ? ` · ${set.docs.length === 3 ? '세' : '두'} 지문` : ''} · ${set.questions.indexOf(q.id) + 1}/${set.questions.length}번</p>
+  return `<p class="q-label">${esc(doc.kind)}${set.docs.length > 1 ? `, ${set.docs.length === 3 ? '세' : '두'} 지문` : ''}. 이 지문의 ${set.questions.length}문제 중 ${set.questions.indexOf(q.id) + 1}번째</p>
     ${tabs}
     <div class="p7-passage"><p class="p7-title">${esc(doc.title)}</p>${html}</div>
     ${evOther ? `<p class="hint">다른 지문에도 근거가 있어요. 위 탭을 눌러 보세요.</p>` : ''}
@@ -2811,20 +2806,20 @@ function explainBlock(q, v, a) {
     return `
     <section class="explain ${a.ok ? 'ok' : 'ng'}">
       <p class="explain-head">${a.ok ? '정답!' : a.choice < 0 ? '정답을 확인하세요' : '아쉬워요'}
-        <small>${sec}초${a.timeMs > target ? ` · 목표 ${Math.round(target / 1000)}초 넘음` : ''}</small></p>
-      <p class="clue"><b>근거</b>지문에 노란색으로 표시한 문장${q.qtype === 'link' ? ' (두 지문 모두 확인)' : ''}</p>
+        <small>${sec}초${a.timeMs > target ? `, 목표 ${Math.round(target / 1000)}초 넘음` : ''}</small></p>
+      <p class="clue"><b>근거</b><span>지문에 형광펜으로 표시한 문장</span>${q.qtype === 'link' ? ' (두 지문 모두 확인)' : ''}</p>
       <p class="exp">${esc(q.explanation)}</p>
       ${reportBox('question', q.id)}
     </section>`;
   return `
     <section class="explain ${a.ok ? 'ok' : 'ng'}">
       <p class="explain-head">${a.ok ? '정답!' : a.choice < 0 ? '정답을 확인하세요' : '아쉬워요'}
-        <small>${sec}초${a.timeMs > target ? ` · 목표 ${Math.round(target / 1000)}초 넘음` : ''}</small></p>
-      <p class="clue"><b>단서</b>${esc(q.clue)}</p>
+        <small>${sec}초${a.timeMs > target ? `, 목표 ${Math.round(target / 1000)}초 넘음` : ''}</small></p>
+      <p class="clue"><b>단서</b><span>${esc(q.clue)}</span></p>
       <p class="exp">${esc(q.explanation)}</p>
-      ${Vocab.GRAMMAR_TYPES[q.type] && concepts.some((c) => c.id === q.type) ? `<button class="link-btn small concept-link" data-concept="${q.type}">${Vocab.GRAMMAR_TYPES[q.type].name} 개념 다시 보기 →</button>` : ''}
+      ${Vocab.GRAMMAR_TYPES[q.type] && concepts.some((c) => c.id === q.type) ? `<button class="link-btn small concept-link" data-concept="${q.type}">${Vocab.GRAMMAR_TYPES[q.type].name} 개념 다시 보기</button>` : ''}
       <details class="more" ${a.ok ? '' : 'open'}>
-        <summary>${q.ko ? '해석 · ' : ''}보기별 뜻</summary>
+        <summary>${q.ko ? '해석과 ' : ''}보기별 뜻</summary>
         ${q.ko ? `<p class="ko">${esc(q.ko)}</p>` : ''}
         <ul class="choice-means">
           ${v.choices
@@ -2872,7 +2867,6 @@ function vqChoose(idx) {
   persist();
   renderVQ();
   if (vqs.mode === 'test' || vqs.mode === 'speed') setTimeout(vqNext, vqs.mode === 'speed' ? 350 : 600);
-  else $view.querySelector('.explain')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function vqNext() {
@@ -2882,6 +2876,11 @@ function vqNext() {
   vqPrepare();
   renderVQ();
   window.scrollTo(0, 0);
+}
+
+// 빈칸에 정답을 채운 문장 (정답은 형광펜)
+function filled(q) {
+  return esc(q.stem).replace('____', `<mark>${esc(q.choices[q.answer])}</mark>`);
 }
 
 function renderVQSummary() {
@@ -2903,7 +2902,8 @@ function renderVQSummary() {
 
   $view.innerHTML = `
     <section class="hero done">
-      <p class="hero-title">${speed ? (speed.left ? `시간 종료 · ${speed.left}문제 못 풀었어요` : speed.record ? '최고 기록이에요!' : '스피드 모드 완료!') : correct === r.length ? '전부 맞혔어요!' : '풀이 완료!'}</p>
+      <p class="hero-title">${speed ? (speed.left ? `시간 종료, ${speed.left}문제 못 풀었어요` : speed.record && !speed.first ? '최고 기록이에요!' : '스피드 모드 완료!') : correct === r.length ? '전부 맞혔어요!' : '풀이 완료!'}</p>
+      ${r.length <= 30 ? `<div class="result-marks">${Omr.marks(speed ? speed.n : r.length, r.map((x) => x.ok))}</div>` : ''}
       <div class="today-grid">
         <div><strong>${correct}/${speed ? speed.n : r.length}</strong><span>정답</span></div>
         <div><strong>${speed ? speed.sec + '초' : avg + '초'}</strong><span>${speed ? '걸린 시간' : '평균 시간'}</span></div>
@@ -2916,7 +2916,7 @@ function renderVQSummary() {
         ${byType
           .map(([k, l]) => {
             const c = l.filter((x) => x.ok).length;
-            return `<li><span class="tag stage ${c === l.length ? 's4' : c / l.length >= 0.5 ? 's2' : 's1'}">${c}/${l.length}</span><div><b>${Vocab.ALL_TYPES[k].name}</b><small>${Vocab.ALL_TYPES[k].desc}</small></div></li>`;
+            return `<li><div><b>${Vocab.ALL_TYPES[k].name}</b><small>${Vocab.ALL_TYPES[k].desc}</small></div><span class="n ${c === l.length ? 'high' : c / l.length >= 0.5 ? '' : 'low'}">${c}/${l.length}</span></li>`;
           })
           .join('')}
       </ul>
@@ -2927,12 +2927,12 @@ function renderVQSummary() {
     ${
       wrong.length
         ? `<section class="card"><h2>틀린 문제</h2><ul class="wrong-list">
-            ${wrong.map((x) => `<li><p>${esc(x.q.stem.replace('____', '[' + x.q.choices[x.q.answer] + ']'))}</p><small>${esc(x.q.clue || x.q.explanation)}</small></li>`).join('')}
+            ${wrong.map((x) => `<li><p>${filled(x.q)}</p><small>${esc(x.q.clue || x.q.explanation)}</small></li>`).join('')}
           </ul><p class="hint">틀린 문제는 내일 오늘의 어휘 문제에 다시 나와요.</p></section>`
         : ''
     }${
       doneSets.length
-        ? `<section class="card"><h2>지문 해석</h2>${doneSets.map((set) => `<p class="p6-title"><b>${esc(set.title)}</b> <small>${esc(set.kind)} · ${srs.LEVEL_NAMES[set.level]}</small></p><p class="p6-ko">${esc(set.ko)}</p>`).join('')}</section>`
+        ? `<section class="card"><h2>지문 해석</h2>${doneSets.map((set) => `<p class="p6-title"><b>${esc(set.title)}</b> <small>${esc(set.kind)}, ${srs.LEVEL_NAMES[set.level]}</small></p><p class="p6-ko">${esc(set.ko)}</p>`).join('')}</section>`
         : ''
     }`;
   bindVqButtons();
@@ -2952,7 +2952,7 @@ function speedResult(v, correct, answered) {
     state.settings.speedBest = { correct, n, ms, date: srs.today() };
     persist();
   }
-  return { n, left: v.timedOut || 0, sec: Math.round(ms / 1000), record, prev: !record && prevBest ? `${prevBest.correct}/${prevBest.n} · ${Math.round(prevBest.ms / 1000)}초` : '' };
+  return { n, left: v.timedOut || 0, sec: Math.round(ms / 1000), record, first: !prevBest, prev: !record && prevBest ? `${prevBest.correct}/${prevBest.n}, ${Math.round(prevBest.ms / 1000)}초` : '' };
 }
 
 // 수준 자동 조정: 올리기는 바로 적용(되돌리기 가능), 내리기는 제안만
@@ -3004,7 +3004,7 @@ function renderTestResult() {
     return `${l.filter((x) => x.ok).length}/${l.length}`;
   };
   const hasLc = vqs.results.some((x) => Vocab.areaOf(x.q) === 'listening');
-  const areaLine = `어휘 ${byArea('vocab')} · 문법 ${byArea('grammar')}${hasLc ? ` · 듣기 ${byArea('listening')}` : ''}`;
+  const areaLine = `어휘 ${byArea('vocab')}, 문법 ${byArea('grammar')}${hasLc ? `, 듣기 ${byArea('listening')}` : ''}`;
   vqs = null;
   $view.innerHTML = `
     <section class="hero done">
@@ -3012,15 +3012,15 @@ function renderTestResult() {
       <ul class="level-bars">
         ${srs.LEVEL_ORDER.map((k) => {
           const pct = Math.round(rate[k] * 100);
-          return `<li><span>${srs.LEVEL_NAMES[k]}</span><div class="bar"><i class="${pct >= 60 ? 'seg4' : pct >= 40 ? 'seg2' : 'seg1'}" style="flex:${Math.max(pct, 2) / 100}"></i></div><b>${pct}%</b></li>`;
+          return `<li><span>${srs.LEVEL_NAMES[k]}</span><div class="pbar"><i style="width:${pct}%"></i></div><b>${pct}%</b></li>`;
         }).join('')}
       </ul>
       <p class="hint">${areaLine}</p>
-      <p class="rec">추천: <b>${esc(lv.label)}</b> 수준<br><small>${srs.LEVEL_NAMES[lv.start]} 단어부터 · 하루 새 단어 ${lv.daily}개</small></p>
+      <p class="rec">추천: <b>${esc(lv.label)}</b> 수준<br><small>${srs.LEVEL_NAMES[lv.start]} 단어부터, 하루 새 단어 ${lv.daily}개</small></p>
       <button class="btn primary big" id="apply">${fromWelcome ? '이 수준으로 시작하기' : '이 수준으로 설정 바꾸기'}</button>
       <button class="btn ghost wide home-btn" id="skip">${fromWelcome ? '직접 고를게요' : '그대로 둘게요'}</button>
     </section>
-    <p class="hint center">진단은 연습에 나오지 않는 전용 문제(어휘 9 · 문법 6 · 듣기 3)로 봐요. 다시 봐도 같은 기준으로 비교할 수 있어요.</p>`;
+    <p class="hint center">진단은 연습에 나오지 않는 전용 문제(어휘 9, 문법 6, 듣기 3)로 봐요. 다시 봐도 같은 기준으로 비교할 수 있어요.</p>`;
   $view.querySelector('#apply').addEventListener('click', () => {
     Object.assign(state.settings, {
       level: lv.id,
@@ -3044,28 +3044,23 @@ function renderTestResult() {
 function renderWelcome() {
   const sel = LEVELS.find((l) => l.id === ui.level);
   $view.innerHTML = `
-    <section class="welcome">
-      <p class="welcome-badge">처음 오셨네요</p>
-      <h2>매일 조금씩, 잊을 때쯤 다시</h2>
-      <ol class="how">
-        <li><b>새 단어를 5개씩</b> 외우고, 바로 문제로 확인해요.</li>
-        <li>맞힐수록 <b>외우는 중 → 완벽</b>으로 올라가고, 잊을 때쯤 다시 나와요.</li>
-        <li>오늘 목표를 끝낸 뒤 <b>더 하고 싶으면</b> 추가로 할 수 있어요.</li>
-      </ol>
+    <section class="welcome band">
+      ${Omr.number(ui.target || sel?.target || 990).replace('omr-num', `omr-num${ui.omrShown !== (sel?.id || '') ? ' live' : ''}`)}
+      <h2>${sel ? `목표 ${esc(ui.target || sel.target)}점, 한 칸씩 채워요` : '매일 조금씩, 잊을 때쯤 다시'}</h2>
+      <p>단어를 외우고 바로 문제로 확인해요. 틀린 것은 잊을 때쯤 다시 나와요.</p>
     </section>
     <section class="card">
       <h2>지금 토익 점수는 어느 정도인가요?</h2>
       <div class="level-list">
         ${LEVELS.map(
           (l) => `<button class="level ${ui.level === l.id ? 'on' : ''}" data-level="${l.id}">
-            <span class="level-top"><b>${esc(l.label)}</b><em>${srs.LEVEL_NAMES[l.start]}부터</em></span>
-            <small>${esc(l.who)}</small>
+            <i class="check" aria-hidden="true"></i><span><b>${esc(l.label)}</b><small>${esc(l.who)}</small></span><em>${srs.LEVEL_NAMES[l.start]}부터</em>
           </button>`,
         ).join('')}
       </div>
       <p class="hint">${
         sel
-          ? `하루 새 단어 ${sel.daily}개 · ${srs.LEVEL_NAMES[sel.start]} 단어부터 시작해요. 나중에 설정에서 바꿀 수 있어요.`
+          ? `하루 새 단어 ${sel.daily}개, ${srs.LEVEL_NAMES[sel.start]} 단어부터 시작해요. 나중에 설정에서 바꿀 수 있어요.`
           : '점수대에 맞춰 하루 학습량과 단어 수준을 정해 드려요.'
       }</p>
       ${
@@ -3080,6 +3075,7 @@ function renderWelcome() {
       <button class="btn primary big" id="begin" ${sel ? '' : 'disabled'}>시작하기</button>
       <button class="link-btn" id="w-test">잘 모르겠다면 3분 진단으로 정하기</button>
     </section>`;
+  ui.omrShown = sel?.id || '';
   $view.querySelector('#w-test').addEventListener('click', () => startVQ('test', null, { fromWelcome: true }));
   $view.querySelectorAll('[data-level]').forEach((b) =>
     b.addEventListener('click', () => {
@@ -3135,11 +3131,7 @@ function renderFilter() {
     return renderFilter();
   }
   $view.innerHTML = `
-    <div class="study-top">
-      <button class="icon-btn" id="quit" aria-label="그만하기">${ICON.close}</button>
-      <div class="progress"><i style="width:${(filter.i / filter.ids.length) * 100}%"></i></div>
-      <span class="progress-text">${filter.i}/${filter.ids.length}</span>
-    </div>
+    ${studyTop({ total: filter.ids.length, i: filter.i, label: `${filter.i}/${filter.ids.length}` })}
     <article class="qcard">
       <div class="flash-tags"><span class="tag">${srs.LEVEL_NAMES[w.level] || '기초'}</span></div>
       <button class="icon-btn speak" id="speak" aria-label="발음 듣기">${ICON.speaker}</button>
@@ -3156,7 +3148,7 @@ function renderFilter() {
         <button class="btn ghost" id="unknown">몰라요</button>
         <button class="btn success" id="known">알아요</button>
       </div>
-      <p class="hint center">알아요 → '익숙함'으로 올리고 일주일 뒤 빈칸 문제로 확인해요<br>몰라요 → 다음 학습에 먼저 나와요
+      <p class="hint center">아는 단어는 일주일 뒤 빈칸 문제로 확인하고,<br>모르는 단어는 다음 학습에 먼저 나와요.
       ${filter.history.length ? `<br><button class="link-btn small inline" id="undo">방금 선택 되돌리기</button>` : ''}</p>
     </div>`;
   $view.querySelector('#quit').addEventListener('click', () => renderFilterDone());
@@ -3243,49 +3235,37 @@ function renderNotes() {
   const lcList = Vocab.wrongQuestions(state, lcAll);
   const lcOpen = lcList.filter((x) => !x.resolved);
   const reasons = Vocab.reasonStats(state, t);
-  const totalR = Object.values(reasons).reduce((a, b) => a + b, 0);
   const topReason = Object.entries(reasons).filter(([k]) => k !== 'none').sort((a, b) => b[1] - a[1])[0];
   const tab = ui.notesTab || 'questions';
   const bk = Ana.bookSummary(state);
+  const total = open.length + lcOpen.length + words.length + bk.open;
 
   const qItem = (x) => {
     const q = x.q;
     const opened = ui.noteOpen === q.id;
     return `<li data-note="${esc(q.id)}" class="${opened ? 'open' : ''}">
       <div class="row">
-        <div class="main"><p class="stem">${esc(q.stem.replace('____', '[' + q.choices[q.answer] + ']'))}</p>
-          <small>${Vocab.ALL_TYPES[q.type].name} · ${srs.LEVEL_NAMES[q.level]} · ${x.wrong}번 틀림${x.reason ? ' · ' + REASON_TIP[x.reason][0] : ''} · ${x.lastWrongDate.slice(5).replace('-', '/')}</small></div>
+        <div class="main"><p class="stem">${filled(q)}</p>
+          <p class="note-meta"><span>${Vocab.ALL_TYPES[q.type].name}</span><span>${x.wrong}번 틀림</span><span>${x.lastWrongDate.slice(5).replace('-', '/')}</span>${x.reason ? `<span>${REASON_TIP[x.reason][0]}</span>` : ''}</p></div>
       </div>
-      ${opened ? `<div class="detail"><p class="clue"><b>단서</b>${esc(q.clue)}</p><p class="exp">${esc(q.explanation)}</p><p class="ko">${esc(q.ko)}</p>${reportBox('question', q.id)}</div>` : ''}
+      ${opened ? `<div class="detail"><p class="clue"><b>단서</b><span>${esc(q.clue)}</span></p><p class="exp">${esc(q.explanation)}</p><p class="ko">${esc(q.ko)}</p>${reportBox('question', q.id)}</div>` : ''}
     </li>`;
   };
 
   $view.innerHTML = `
-    <section class="hero">
-      <p class="hero-title">${open.length + lcOpen.length + words.length + bk.open ? `해결 안 된 오답 ${open.length + lcOpen.length + words.length + bk.open}개` : '해결 안 된 오답이 없어요'}</p>
-      <div class="today-grid four">
-        <div><strong>${open.length}</strong><span>문제</span></div>
-        <div><strong>${lcOpen.length}</strong><span>듣기</span></div>
-        <div><strong>${words.length}</strong><span>단어</span></div>
-        <div><strong>${bk.open}</strong><span>교재</span></div>
-      </div>
-      <button class="btn primary big" data-vq="wrong" ${open.length ? '' : 'disabled'}>오답만 다시 풀기${open.length ? ` (${Math.min(10, open.length)}문제)` : ''}</button>
+    <section class="band notes-head">
+      <p class="hero-title">${total ? `해결 안 된 오답 ${total}개` : '해결 안 된 오답이 없어요'}</p>
+      <p class="hint">두 번 연속 맞히면 '해결'로 옮겨져요.${topReason && topReason[1] ? ` 가장 많이 틀린 이유는 '${REASON_TIP[topReason[0]][0]}'예요.` : ''}</p>
+      <button class="btn primary big" data-vq="wrong" ${open.length ? '' : 'disabled'}>오답 다시 풀기${open.length ? ` (${Math.min(10, open.length)}문제)` : ''}</button>
       ${words.length ? `<button class="btn ghost wide home-btn" data-start="practice">자주 틀린 단어 연습</button>` : ''}
-      <p class="hint">틀린 문제는 두 번 연속 맞히면 '해결'로 옮겨져요.</p>
     </section>
 
-    ${
-      topReason && topReason[1]
-        ? `<button class="card link" data-go="stats"><b>가장 많이 틀린 이유: ${REASON_TIP[topReason[0]][0]} →</b><small>최근 30일 ${totalR}문제 · ${REASON_TIP[topReason[0]][1]} · 분석 탭에서 약점 자세히 보기</small></button>`
-        : ''
-    }
-
     <div class="seg notes-seg five" role="tablist">
-      <button class="${tab === 'questions' ? 'on' : ''}" data-ntab="questions">문제 ${open.length}</button>
-      <button class="${tab === 'lc' ? 'on' : ''}" data-ntab="lc">듣기 ${lcOpen.length}</button>
-      <button class="${tab === 'words' ? 'on' : ''}" data-ntab="words">단어 ${words.length}</button>
-      <button class="${tab === 'book' ? 'on' : ''}" data-ntab="book">교재 ${bk.open}</button>
-      <button class="${tab === 'done' ? 'on' : ''}" data-ntab="done">해결 ${done.length + lcList.length - lcOpen.length}</button>
+      <button class="${tab === 'questions' ? 'on' : ''}" data-ntab="questions">문제 <small>${open.length}</small></button>
+      <button class="${tab === 'lc' ? 'on' : ''}" data-ntab="lc">듣기 <small>${lcOpen.length}</small></button>
+      <button class="${tab === 'words' ? 'on' : ''}" data-ntab="words">단어 <small>${words.length}</small></button>
+      <button class="${tab === 'book' ? 'on' : ''}" data-ntab="book">교재 <small>${bk.open}</small></button>
+      <button class="${tab === 'done' ? 'on' : ''}" data-ntab="done">해결 <small>${done.length + lcList.length - lcOpen.length}</small></button>
     </div>
     ${
       tab === 'book'
@@ -3298,16 +3278,15 @@ function renderNotes() {
                  const q = x.q;
                  const set = q.set ? lcSets.find((z) => z.id === q.set) : null;
                  return `<li><div class="row"><div class="main"><p class="stem">${esc(q.type === 'lc2' ? q.q : q.stem)}</p>
-                   <small>${LC.TYPE_NAMES[q.type]}${set ? ` · ${esc(set.title)}` : ''} · 정답: ${esc(q.choices[q.answer])} · ${x.wrong}번 틀림</small>
+                   <p class="note-meta"><span>${LC.TYPE_NAMES[q.type]}</span>${set ? `<span>${esc(set.title)}</span>` : ''}<span>${x.wrong}번 틀림</span></p><p class="note-meta">정답: ${esc(q.choices[q.answer])}</p>
                    ${set ? `<button class="link-btn small" data-lc="set:${esc(set.id)}">이 세트 다시 듣기</button>` : ''}</div></div></li>`;
                })
-               .join('')}</ul>
-             <p class="hint">두 번 연속 맞히면 '해결'로 옮겨져요.</p>`
+               .join('')}</ul>`
           : '<section class="card soon"><p>틀린 듣기 문제가 없어요.</p></section>'
         : tab === 'words'
         ? words.length
           ? `<ul class="word-list">${words
-              .map((w) => `<li><div class="row"><div class="main"><b>${esc(w.word)}</b><span>${esc(w.meaning)}</span></div><span class="status"><i class="seg${w.srs.box}"></i>${Session.isHard(w) ? '어려운 단어 · ' : ''}${srs.stageName(w.srs.box)}${w.lapses ? ` · ${w.lapses}번 떨어짐` : ''}</span></div></li>`)
+              .map((w) => `<li><div class="row"><div class="main"><b>${esc(w.word)}</b><span>${esc(w.meaning)}</span></div>${statusTag(statusOf(w, t), w.lapses ? `${w.lapses}번 떨어짐` : srs.stageName(w.srs.box))}</div></li>`)
               .join('')}</ul><p class="hint">'익숙함'까지 올라가면 오답에서 빠져요.</p>`
           : '<section class="card soon"><p>자주 틀린 단어가 없어요.</p></section>'
         : (tab === 'done' ? done : open).length
@@ -3353,7 +3332,7 @@ function bookTab(bk) {
   const part = ui.bookPart || 5;
   const item = (b) => `<li class="book-item">
       <div class="row"><div class="main"><p class="stem">${esc(b.book)} · Part ${b.part}${b.no ? ` · ${esc(b.no)}번` : ''}</p>
-        <small>${b.reason ? Ana.REASON_NAMES[b.reason] + ' · ' : ''}${b.date.slice(5).replace('-', '/')}</small>
+        <p class="note-meta">${b.reason ? `<span>${Ana.REASON_NAMES[b.reason]}</span>` : ''}<span>${b.date.slice(5).replace('-', '/')}</span></p>
         ${b.memo ? `<p class="memo">${esc(b.memo)}</p>` : ''}</div></div>
       <div class="book-acts">${b.resolved ? `<button class="link-btn small" data-bundo="${b.id}">다시 오답으로</button>` : `<button class="btn ghost small" data-bdone="${b.id}">해결</button>`}<button class="link-btn small danger" data-bdel="${b.id}">삭제</button></div>
     </li>`;

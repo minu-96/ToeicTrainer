@@ -11,10 +11,13 @@ const escText = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;'
 
 // 눈금 4칸으로 나눴을 때 깔끔한 숫자가 되는 최댓값
 function niceMax(v) {
-  if (v <= 0) return 4;
+  if (v <= 4) return 4;
   const p = 10 ** Math.floor(Math.log10(v));
-  for (const m of [1, 2, 4, 8, 10]) if (v <= m * p) return m * p;
-  return 10 * p;
+  for (const m of [1.2, 2, 4, 6, 8, 10]) {
+    const top = Math.round(m * p);
+    if (v <= top && top % 4 === 0) return top;
+  }
+  return 12 * p;
 }
 
 // x축 라벨: 5개 안팎만, 마지막(지금 기간)은 항상 표시
