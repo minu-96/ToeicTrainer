@@ -15,7 +15,7 @@ async def main():
         b, pg, errs = await open_app(p, "v4")
         await seed(pg, lambda st: None)
         home = await pg.inner_text(".todo-list")
-        c("듣기" in home and "Part 2 응답 0/10" in home, "오늘 할 일에 듣기")
+        c("듣기" in home and "응답 0/10" in home and "사진 0/2" in home, "오늘 할 일에 듣기")
         c(await pg.locator(".todo-list li").count() == 5, "할 일 5개")
 
         # Part 2: 문제 탭 → 듣기
@@ -26,10 +26,11 @@ async def main():
         await pg.wait_for_selector("[data-lchoice]")
         c("듣기" in await pg.inner_text("header"), "제목 '듣기'")
         c(await pg.locator(".lc-play").count() == 1, "재생 버튼")
-        c((await pg.inner_text(".lc-opt >> nth=0")).strip() == "", "답하기 전에는 응답 글자 숨김")
+        c(await pg.locator(".lc-photo").count() == 1, "사진(Part 1)부터 시작")
+        c((await pg.inner_text(".lc-opt >> nth=0")).strip() == "", "답하기 전에는 보기 글자 숨김")
         d = await pg.evaluate("fetch('data/listening.json').then(r=>r.json())")
         wrong_seen = False
-        for i in range(10):
+        for i in range(12):  # 사진 2 + 응답 10
             await pg.wait_for_selector("[data-lchoice]:not([disabled])")
             await pg.click("[data-lchoice='0']")
             await pg.wait_for_selector(".explain")

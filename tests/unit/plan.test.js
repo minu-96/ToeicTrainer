@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 const base = { newWords: 10, lc: 10, vocab: 10, grammar: 10 };
 
 test('하루 학습 시간을 안 정하면 기존 숫자 그대로 + 세트·지문 1개씩', () => {
-  assert.deepEqual(Plan.quotas({ minutes: null, base }), { ...base, lcSet: 1, passage: 1 });
+  assert.deepEqual(Plan.quotas({ minutes: null, base }), { photo: 2, ...base, lcSet: 1, passage: 1 });
 });
 
 test('25분 이상이면 Part 3·4 세트와 지문을 매일 1개, 15분은 빼고', () => {

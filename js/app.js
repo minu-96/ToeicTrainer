@@ -23,6 +23,7 @@ let concepts = []; // 문법 개념 카드
 let p6sets = []; // 장문 빈칸 지문
 let p7sets = []; // 독해 지문
 let examDates = []; // 토익 정기시험 일정 (data/exam-dates.json)
+let lcP1 = []; // 듣기 Part 1 (사진)
 let lcP2 = []; // 듣기 Part 2
 let lcSets = []; // 듣기 Part 3·4
 let lcs = null; // 듣기 진행 상태
@@ -112,7 +113,7 @@ function reviewedToday(t = srs.today()) {
 const { COST, MINUTE_OPTIONS } = Plan;
 function goals(t = srs.today()) {
   const s = state.settings;
-  const base = { newWords: Number(s.dailyNewWords) || 0, lc: LC.DAILY_P2, vocab: Number(s.dailyQuestions) || 10, grammar: Number(s.dailyQuestions) || 10 };
+  const base = { newWords: Number(s.dailyNewWords) || 0, lc: LC.DAILY_P2, photo: 2, vocab: Number(s.dailyQuestions) || 10, grammar: Number(s.dailyQuestions) || 10 };
   const phase = Plan.phaseOf(t, s.examDate);
   if (!Number(s.dailyMinutes)) return Plan.applyPhase(Plan.quotas({ base }), phase);
   const rt = reviewedToday(t);
@@ -1227,16 +1228,19 @@ function todayTasks(t = srs.today()) {
   const gFresh = !state.attempts.some((a) => a.module === 'grammar');
   const wordTodo = reviews.length + fresh.length;
   const lcDone = LC.todayCount(state, t);
+  const pgoal = lcP1.length ? G.photo || 0 : 0;
+  const pDone = Math.min(pgoal, LC.todayCount(state, t, 'lc1'));
+  const lcLeft = Math.max(0, lgoal - lcDone) + pgoal - pDone;
   return [
     { key: 'words', name: '단어', done: !wordTodo, min: wordTodo ? estimateMinutes(reviews.length, fresh.length) : 0, sub: wordTodo ? `복습 ${reviews.length} · 새 단어 ${fresh.length}` : '완료', attr: 'data-start="daily"', label: '단어 학습 시작' },
     {
       key: 'listening',
       name: '듣기',
-      done: lcDone >= lgoal && lcSetDone,
-      min: Math.max(lcDone >= lgoal ? 0 : 1, Math.round(((Math.max(0, lgoal - lcDone)) * COST.lc + (lcSetDone ? 0 : COST.set)) / 60)),
-      sub: `Part 2 응답 ${Math.min(lcDone, lgoal)}/${lgoal}${G.lcSet ? ` · Part ${rot.lcPart} 세트 ${lcSetDone ? '1/1' : '0/1'}` : ''}`,
-      attr: lcDone < lgoal ? 'data-lc="lc2"' : `data-lc="lc${rot.lcPart}"`,
-      label: lcDone < lgoal ? '듣기 시작' : `Part ${rot.lcPart} ${rot.lcPart === 3 ? '대화' : '담화'} 듣기`,
+      done: !lcLeft && lcSetDone,
+      min: Math.max(lcLeft ? 1 : 0, Math.round((lcLeft * COST.lc + (lcSetDone ? 0 : COST.set)) / 60)),
+      sub: [pgoal ? `사진 ${pDone}/${pgoal}` : '', `응답 ${Math.min(lcDone, lgoal)}/${lgoal}`, G.lcSet ? `${rot.lcPart === 3 ? '대화' : '담화'} 세트 ${lcSetDone ? 1 : 0}/1` : ''].filter(Boolean).join(', '),
+      attr: lcLeft ? 'data-lc="lc2"' : `data-lc="lc${rot.lcPart}"`,
+      label: lcLeft ? '듣기 시작' : `Part ${rot.lcPart} ${rot.lcPart === 3 ? '대화' : '담화'} 듣기`,
       hidden: !lcP2.length,
     },
     { key: 'vocab', name: '어휘 문제', done: vDone >= goal, min: vDone >= goal ? 0 : Math.max(1, Math.round(((goal - vDone) * 30) / 60)), sub: `${Math.min(vDone, goal)}/${goal}`, attr: 'data-vq="daily"', label: '어휘 문제 풀기' },
@@ -1567,7 +1571,7 @@ function renderSettings() {
         </label>
         <label class="switch"><span>빈칸 문제 해석 바로 보기</span><input type="checkbox" id="clozeHint" ${s.clozeHint ? 'checked' : ''}></label>
       </div>
-      <p class="hint">${s.dailyMinutes ? `복습 시간을 먼저 빼고 남은 시간을 나눠요. 오늘: 새 단어 ${goals().newWords}, 듣기 ${goals().lc}, 어휘 ${goals().vocab}, 문법 ${goals().grammar}. ` : ''}복습이 상한보다 밀리면 새 단어가 자동으로 줄어요.</p>
+      <p class="hint">${s.dailyMinutes ? `복습 시간을 먼저 빼고 남은 시간을 나눠요. 오늘: 새 단어 ${goals().newWords}, 듣기 ${goals().lc + (goals().photo || 0)}, 어휘 ${goals().vocab}, 문법 ${goals().grammar}. ` : ''}복습이 상한보다 밀리면 새 단어가 자동으로 줄어요.</p>
     </section>
 
     <section class="card">
@@ -1625,7 +1629,7 @@ function renderSettings() {
       <button class="btn ghost danger-text" id="reset">모든 학습 기록 지우기</button>
     </section>
 
-    <p class="version">토익 트레이너 v7.2</p>
+    <p class="version">토익 트레이너 v8</p>
   `;
 
   const num = (id, min, max) => {
@@ -1872,31 +1876,32 @@ function p7Card() {
 function lcCard() {
   if (!lcP2.length) return '';
   const t = srs.today();
-  const done = LC.todayCount(state, t);
-  const goal = goals(t).lc;
+  const G = goals(t);
+  const goal = G.lc + (lcP1.length ? G.photo || 0 : 0);
+  const done = Math.min(G.lc, LC.todayCount(state, t)) + Math.min(goal - G.lc, LC.todayCount(state, t, 'lc1'));
   const p3 = LC.setProgress(state, lcSets, 3);
   const p4 = LC.setProgress(state, lcSets, 4);
   const st = {};
-  for (const k of ['lc2', 'lc3', 'lc4']) {
+  for (const k of ['lc1', 'lc2', 'lc3', 'lc4']) {
     const l = state.attempts.filter((a) => a.type === k && !a.scripted);
     st[k] = l.length ? Math.round((l.filter((a) => a.correct).length / l.length) * 100) + '%' : '–';
   }
   return `<section class="card vcard">
-      <div class="vcard-top"><h2>오늘의 듣기 <small>Part 2 응답</small></h2><span class="count">${Math.min(done, goal)}/${goal}</span></div>
+      <div class="vcard-top"><h2>오늘의 듣기 <small>Part 1, Part 2</small></h2><span class="count">${Math.min(done, goal)}/${goal}</span></div>
       ${goalStrip(goal, done)}
-      <p class="hint">질문을 듣고 응답 A·B·C 중 고르기. 비슷한 발음·같은 단어 반복 함정을 알려 줘요.</p>
+      <p class="hint">사진 묘사부터 응답 고르기까지 시험 순서대로 나와요.${st.lc2 !== '–' ? ` Part 2 정답률은 ${st.lc2}예요.` : ''}</p>
       ${freshNote(freshLeft(lcP2), lcP2.length)}
       <button class="btn ${done >= goal ? 'ghost' : 'primary'} wide" data-lc="lc2">${done >= goal ? '10문제 더 듣기' : `듣기 시작 (약 ${Math.max(1, Math.round(((goal - done) * COST.lc) / 60))}분)`}</button>
     </section>
     <section class="card">
-      <h2>세트 듣기 <small>문제를 먼저 읽고 듣기</small></h2>
+      <h2>파트별 연습</h2>
       <div class="type-grid">
+        ${lcP1.length ? `<button class="type-tile" data-lc="lc1"><b>Part 1 사진</b><span class="rate"><b>${st.lc1}</b><small>${lcP1.filter((q) => state.qprog[q.id]).length}/${lcP1.length}문제</small></span></button>` : ''}
         <button class="type-tile" data-lc="lc3"><b>Part 3 대화</b><span class="rate"><b>${st.lc3}</b><small>${p3.done}/${p3.total}세트</small></span></button>
         <button class="type-tile" data-lc="lc4"><b>Part 4 담화</b><span class="rate"><b>${st.lc4}</b><small>${p4.done}/${p4.total}세트</small></span></button>
         <button class="type-tile" data-lc="dict"><b>받아쓰기</b><span class="rate"><small>5문장</small></span></button>
-        <div class="type-tile muted-tile"><b>Part 2 정답률</b><span class="rate"><b>${st.lc2}</b></span></div>
       </div>
-      <p class="hint">브라우저 음성이라 실제 시험보다 쉬워요. 점수에는 낮은 무게로 반영하고, 교재 음원 모의고사 점수를 넣으면 LC가 더 정확해져요. Part 1(사진 묘사)은 교재로 연습하세요.</p>
+      <p class="hint">휴대폰 음성이라 실제 시험보다 쉬워요. 그래서 점수에는 적게 반영하고, 교재 모의고사 점수를 넣으면 LC가 더 정확해져요.</p>
     </section>`;
 }
 
@@ -1985,19 +1990,28 @@ function bindVqButtons(root = $view) {
 function lcStop() {
   lcAudio?.stop();
   lcAudio = null;
+  if (lcs) lcs.playing = false;
 }
 
 function startLC(mode) {
   const t = srs.today();
   lcStop();
   if (mode === 'lc2') {
-    const left = goals(t).lc - LC.todayCount(state, t);
-    const items = LC.buildPart2(state, lcP2, state.settings, t, left >= 5 ? left : LC.DAILY_P2);
+    // 실제 시험처럼 사진(Part 1) 몇 장 → 응답(Part 2)
+    const G = goals(t);
+    const left = G.lc - LC.todayCount(state, t);
+    const photos = Math.max(0, (G.photo || 0) - LC.todayCount(state, t, 'lc1'));
+    const p2 = left <= 0 && photos ? [] : LC.buildPart2(state, lcP2, state.settings, t, left >= 5 ? left : LC.DAILY_P2);
+    const items = [...LC.buildPhotos(state, lcP1, state.settings, t, photos), ...p2];
     if (!items.length) return toast('들을 문제가 없어요');
     lcs = { mode, items, i: 0, results: [], origin: view === 'lc' ? 'quiz' : view };
+  } else if (mode === 'lc1') {
+    const items = LC.buildPhotos(state, lcP1, state.settings, t, LC.EXAM_P1);
+    if (!items.length) return toast('들을 문제가 없어요');
+    lcs = { mode: 'lc2', items, i: 0, results: [], origin: view === 'lc' ? 'quiz' : view, only: 'lc1' };
   } else if (mode === 'lcwrong') {
-    const items = Vocab.wrongQuestions(state, lcP2).filter((x) => !x.resolved).map((x) => x.q).slice(0, 10);
-    if (!items.length) return toast('틀린 Part 2 문제가 없어요');
+    const items = Vocab.wrongQuestions(state, [...lcP1, ...lcP2]).filter((x) => !x.resolved).map((x) => x.q).slice(0, 10);
+    if (!items.length) return toast('다시 들을 문제가 없어요');
     lcs = { mode: 'lc2', items, i: 0, results: [], origin: view === 'lc' ? 'notes' : view };
   } else if (mode.startsWith('set:')) {
     const set = lcSets.find((x) => x.id === mode.slice(4));
@@ -2021,7 +2035,7 @@ function lcPrepare() {
   lcs.plays = 0;
   lcs.scripted = false;
   lcs.shownAt = performance.now();
-  if (lcs.mode === 'lc2') lcs.order = shuffleIdx(3);
+  if (lcs.mode === 'lc2' && lcs.items[lcs.i]) lcs.order = shuffleIdx(lcs.items[lcs.i].choices.length);
 }
 
 function shuffleIdx(n) {
@@ -2039,6 +2053,7 @@ function lcLines() {
     const q = lcs.items[lcs.i];
     const asker = q.id.charCodeAt(q.id.length - 1) % 2 ? 'W' : 'M';
     const other = asker === 'W' ? 'M' : 'W';
+    if (q.type === 'lc1') return lcs.order.map((k, idx) => ({ who: asker, text: `${'ABCD'[idx]}. ${q.choices[k]}` }));
     return [{ who: asker, text: q.q }, ...lcs.order.map((k, idx) => ({ who: other, text: `${'ABC'[idx]}. ${q.choices[k]}` }))];
   }
   if (lcs.mode === 'dict') return [{ who: 'N', text: lcs.items[lcs.i].q }];
@@ -2103,26 +2118,31 @@ function bindLcQuit() {
   $view.querySelector('#lc-play')?.addEventListener('click', lcPlay);
 }
 
-// Part 2: 질문 + 응답 A·B·C를 듣고 고르기
+// Part 1 사진
+const photoSrc = (q) => `./photos/${q.photo}.webp`;
+
+// Part 1: 사진을 보며 문장 A~D, Part 2: 질문 + 응답 A·B·C를 듣고 고르기
 function renderLC2() {
   if (lcs.i >= lcs.items.length) return renderLCSummary();
   const q = lcs.items[lcs.i];
   const a = lcs.answered;
   const show = a || lcs.scripted;
+  const isPhoto = q.type === 'lc1';
+  const what = isPhoto ? '문장' : '응답';
   $view.innerHTML = `
     ${studyTop({ total: lcs.items.length, i: lcs.i, results: lcs.results.map((x) => x.ok), cls: 'count' })}
-    <article class="qcard lc ${a ? (a.ok ? 'is-ok' : 'is-wrong') : ''}">
-      <div class="flash-tags"><span class="tag">Part 2 응답</span><span class="tag">${srs.LEVEL_NAMES[q.level]}</span></div>
-      <p class="q-label">질문을 듣고 가장 알맞은 응답을 고르세요</p>
+    <article class="qcard lc ${isPhoto ? 'photo' : ''} ${a ? (a.ok ? 'is-ok' : 'is-wrong') : ''}">
+      <div class="flash-tags"><span class="tag">${LC.TYPE_NAMES[q.type]}</span><span class="tag">${srs.LEVEL_NAMES[q.level]}</span></div>
+      ${isPhoto ? `<img class="lc-photo" src="${photoSrc(q)}" width="800" height="600" alt="Part 1 문제 사진">` : '<p class="q-label">질문을 듣고 가장 알맞은 응답을 고르세요</p>'}
       <button class="btn ghost lc-play" id="lc-play"></button>
-      ${show ? `<p class="lc-q">${esc(q.q)}</p>` : '<p class="lc-q muted">질문과 응답은 음성으로만 나와요</p>'}
+      ${isPhoto ? (show ? '' : '<p class="lc-q muted">사진을 가장 잘 설명한 문장을 고르세요. 문장은 음성으로만 나와요</p>') : show ? `<p class="lc-q">${esc(q.q)}</p>` : '<p class="lc-q muted">질문과 응답은 음성으로만 나와요</p>'}
     </article>
     <div class="answer-area">
-    <div class="options lc-options ${show ? '' : 'blind'}">
+    <div class="options lc-options ${show ? '' : 'blind'} ${isPhoto ? 'four' : ''}">
       ${lcs.order
         .map((k, idx) => {
           const cls = a ? (k === q.answer ? (idx === a.idx ? 'correct picked' : 'correct') : idx === a.idx ? 'wrong' : 'dim') : '';
-          return `<button class="option ${cls}" data-lchoice="${idx}" ${a ? 'disabled' : ''} ${show ? '' : `aria-label="응답 ${'ABC'[idx]}"`}><span class="num">${'ABC'[idx]}</span><span class="lc-opt">${show ? esc(q.choices[k]) : ''}${a && k !== q.answer && q.traps[k] ? ` <em class="trap">${esc(q.traps[k])}</em>` : ''}</span></button>`;
+          return `<button class="option ${cls}" data-lchoice="${idx}" ${a ? 'disabled' : ''} ${show ? '' : `aria-label="${what} ${'ABCD'[idx]}"`}><span class="num">${'ABCD'[idx]}</span><span class="lc-opt">${show ? esc(q.choices[k]) : ''}${a && k !== q.answer && q.traps[k] ? ` <em class="trap">${esc(q.traps[k])}</em>` : ''}</span></button>`;
         })
         .join('')}
     </div>
@@ -2131,7 +2151,9 @@ function renderLC2() {
         ? `<section class="explain ${a.ok ? 'ok' : 'ng'}">
             <p class="explain-head">${a.ok ? '정답!' : '아쉬워요'}${lcs.scripted ? ' <small>대본을 보고 풀어서 점수에는 안 들어가요</small>' : ''}</p>
             <p class="exp">${esc(q.explanation)}</p>
-            <details class="more" ${a.ok ? '' : 'open'}><summary>해석</summary><p class="ko">Q. ${esc(q.qko)}<br>A. ${esc(q.ako)}</p></details>
+            <details class="more" ${a.ok ? '' : 'open'}><summary>해석</summary>${
+              isPhoto ? `<ul class="choice-means">${lcs.order.map((k, idx) => `<li class="${k === q.answer ? 'ans' : ''}"><b>${'ABCD'[idx]}</b><span>${esc(q.ko[k])}</span></li>`).join('')}</ul>` : `<p class="ko">Q. ${esc(q.qko)}<br>A. ${esc(q.ako)}</p>`
+            }</details>
             ${reportBox('question', q.id)}
           </section></div>
           <div class="vq-bar">${
@@ -2157,7 +2179,7 @@ function renderLC2() {
       const idx = Number(b.dataset.lchoice);
       const ok = lcs.order[idx] === q.answer;
       const timeMs = Math.round(performance.now() - (lcs.heardAt || lcs.shownAt));
-      const attempt = Vocab.record(state, { ...q, targetMs: LC.LC_TARGET_MS }, ok, timeMs, srs.today(), 'lc2', { scripted: lcs.scripted });
+      const attempt = Vocab.record(state, { ...q, targetMs: LC.LC_TARGET_MS }, ok, timeMs, srs.today(), q.type, { scripted: lcs.scripted });
       attempt.replays = Math.max(0, lcs.plays - 1);
       lcs.attempt = attempt;
       lcs.answered = { idx, ok };
@@ -2346,12 +2368,15 @@ function renderDict() {
   });
 }
 
+// 틀린 사진 문제: 작은 사진과 정답 문장
+const photoItem = (q, meta = '') => `<li><div class="row photo-row"><img src="${photoSrc(q)}" width="96" height="72" alt="문제 사진" loading="lazy"><div class="main"><p class="stem">${esc(q.choices[q.answer])}</p>${meta || `<small>${esc(q.ko[q.answer])}</small>`}</div></div></li>`;
+
 function renderLCSummary() {
   const r = lcs.results;
   const counted = r.length;
   const correct = r.filter((x) => x.ok).length;
   const wrong = r.filter((x) => !x.ok);
-  const origin = lcs.origin;
+  const { origin, only } = lcs;
   lcs = null;
   document.body.classList.remove('has-bar');
   const t = srs.today();
@@ -2359,16 +2384,16 @@ function renderLCSummary() {
     <section class="hero done">
       <p class="hero-title">듣기 완료!</p>
       ${counted ? `<div class="result-marks">${Omr.marks(counted, r.map((x) => x.ok))}</div>` : ''}
-      <div class="today-grid two"><div><strong>${correct}/${counted}</strong><span>정답</span></div><div><strong>${LC.todayCount(state, t)}</strong><span>오늘 들은 문제</span></div></div>
+      <div class="today-grid two"><div><strong>${correct}/${counted}</strong><span>정답</span></div><div><strong>${LC.todayCount(state, t) + LC.todayCount(state, t, 'lc1')}</strong><span>오늘 들은 문제</span></div></div>
       ${nextTaskButton(t, 'listening')}
       <p class="hint">${todayLeftText(t)}</p>
-      <button class="btn ghost wide" data-lc="lc2">10문제 더 듣기</button>
+      <button class="btn ghost wide" data-lc="${only || 'lc2'}">${only ? '사진 6문제 더' : '10문제 더 듣기'}</button>
       <button class="btn ghost wide home-btn" data-go="${['home', 'notes'].includes(origin) ? origin : 'quiz'}">${origin === 'home' ? '홈으로' : origin === 'notes' ? '오답노트로' : '문제 홈으로'}</button>
     </section>
     ${
       wrong.length
         ? `<section class="card"><h2>틀린 문제</h2><ul class="wrong-list">${wrong
-            .map((x) => `<li><p class="stem">${esc(x.q.q)}</p><small>정답: ${esc(x.q.choices[x.q.answer])}</small></li>`)
+            .map((x) => (x.q.type === 'lc1' ? photoItem(x.q) : `<li><p class="stem">${esc(x.q.q)}</p><small>정답: ${esc(x.q.choices[x.q.answer])}</small></li>`))
             .join('')}</ul><p class="hint">틀린 문제는 내일 다시 나와요.</p></section>`
         : ''
     }`;
@@ -2398,7 +2423,7 @@ function renderQuizHome() {
     ['grammar', '문법', 'Part 5'],
     ['part6', '장문 빈칸', 'Part 6'],
     ['part7', '독해', 'Part 7'],
-    ['lc', '듣기', 'Part 2~4'],
+    ['lc', '듣기', 'Part 1~4'],
   ];
   let body = '';
   if (tab === 'vocab') {
@@ -3231,7 +3256,7 @@ function renderNotes() {
   const words = state.words
     .filter((w) => w.srs && w.srs.box < 3 && ((w.lapses || 0) > 0 || recentWrong.has(w.id)))
     .sort((a, b) => (b.lapses || 0) - (a.lapses || 0) || a.srs.box - b.srs.box);
-  const lcAll = [...lcP2, ...lcSets.flatMap((x) => x.questions)];
+  const lcAll = [...lcP1, ...lcP2, ...lcSets.flatMap((x) => x.questions)];
   const lcList = Vocab.wrongQuestions(state, lcAll);
   const lcOpen = lcList.filter((x) => !x.resolved);
   const reasons = Vocab.reasonStats(state, t);
@@ -3272,11 +3297,12 @@ function renderNotes() {
         ? bookTab(bk)
         : tab === 'lc'
         ? lcOpen.length
-          ? `${lcOpen.some((x) => x.q.type === 'lc2') ? `<button class="btn primary wide" data-lc="lcwrong">틀린 Part 2 다시 듣기 (${Math.min(10, lcOpen.filter((x) => x.q.type === 'lc2').length)}문제)</button>` : ''}
+          ? `${lcOpen.some((x) => ['lc1', 'lc2'].includes(x.q.type)) ? `<button class="btn primary wide" data-lc="lcwrong">틀린 Part 1·2 다시 듣기 (${Math.min(10, lcOpen.filter((x) => ['lc1', 'lc2'].includes(x.q.type)).length)}문제)</button>` : ''}
              <ul class="note-list lc-notes">${lcOpen
                .map((x) => {
                  const q = x.q;
                  const set = q.set ? lcSets.find((z) => z.id === q.set) : null;
+                 if (q.type === 'lc1') return photoItem(q, `<p class="note-meta"><span>${LC.TYPE_NAMES.lc1}</span><span>${x.wrong}번 틀림</span></p>`);
                  return `<li><div class="row"><div class="main"><p class="stem">${esc(q.type === 'lc2' ? q.q : q.stem)}</p>
                    <p class="note-meta"><span>${LC.TYPE_NAMES[q.type]}</span>${set ? `<span>${esc(set.title)}</span>` : ''}<span>${x.wrong}번 틀림</span></p><p class="note-meta">정답: ${esc(q.choices[q.answer])}</p>
                    ${set ? `<button class="link-btn small" data-lc="set:${esc(set.id)}">이 세트 다시 듣기</button>` : ''}</div></div></li>`;
@@ -3454,6 +3480,8 @@ async function loadBuiltin() {
       bank = bank.concat(l.part2.filter((q) => q.test)); // 진단 전용 듣기
 
     }
+    const p1res = await fetch('./data/part1.json');
+    if (p1res.ok) lcP1 = await p1res.json();
     const p6res = await fetch('./data/part6.json');
     if (p6res.ok) {
       const p6 = await p6res.json();

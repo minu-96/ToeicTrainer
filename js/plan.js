@@ -15,11 +15,12 @@ const SHARE = {
 
 // totalReviews: 오늘 복습할(했던) 단어 수. 복습 시간을 먼저 빼되, 남은 시간이 40%보다 적어지지 않게
 // 실제 시험은 LC 100문항 중 Part 3·4가 69문항, RC 100문항 중 Part 6·7이 70문항이라
-// 25분 이상이면 대화·담화 1세트와 지문 1개를 매일 넣는다 (15분은 가볍게: Part 2·5만)
+// 25분 이상이면 대화·담화 1세트와 지문 1개를 매일 넣는다 (15분은 가볍게: Part 1·2·5만)
 export function quotas({ minutes, totalReviews = 0, group = 'mid', maxNew = 999, base }) {
-  if (!minutes) return { lcSet: 1, passage: 1, ...base };
+  if (!minutes) return { lcSet: 1, passage: 1, photo: 2, ...base };
   const sets = minutes >= 25 ? 1 : 0;
-  const left = Math.max(minutes * 60 * 0.4, minutes * 60 - totalReviews * COST.review - sets * (COST.set + COST.passage));
+  const photo = sets ? 2 : 1; // Part 1은 100문항 중 6문항이라 조금만
+  const left = Math.max(minutes * 60 * 0.4, minutes * 60 - totalReviews * COST.review - photo * COST.lc - sets * (COST.set + COST.passage));
   const W = SHARE[group] || SHARE.mid;
   const r5 = (x) => Math.max(5, Math.round(x / 5) * 5);
   return {
@@ -27,13 +28,14 @@ export function quotas({ minutes, totalReviews = 0, group = 'mid', maxNew = 999,
     lc: r5((left * W.lc) / COST.lc),
     vocab: r5((left * W.vocab) / COST.q),
     grammar: r5((left * W.grammar) / COST.q),
+    photo,
     lcSet: sets,
     passage: sets,
   };
 }
 
 export const totalSeconds = (q, reviews = 0) =>
-  reviews * COST.review + q.newWords * COST.fresh + q.lc * COST.lc + (q.vocab + q.grammar) * COST.q + (q.lcSet || 0) * COST.set + (q.passage || 0) * COST.passage;
+  reviews * COST.review + q.newWords * COST.fresh + (q.lc + (q.photo || 0)) * COST.lc + (q.vocab + q.grammar) * COST.q + (q.lcSet || 0) * COST.set + (q.passage || 0) * COST.passage;
 
 // 오늘 풀 세트 종류: 날짜마다 돌아가며 (Part 3 ↔ 4, Part 7 두 번에 Part 6 한 번 — 시험 비중대로)
 export function rotation(t) {

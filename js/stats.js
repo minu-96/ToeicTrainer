@@ -76,7 +76,7 @@ export const AREAS = [
 ];
 export function areaOfAttempt(a) {
   if (a.module) return a.module;
-  if (['lc2', 'lc3', 'lc4'].includes(a.type)) return 'listening';
+  if (['lc1', 'lc2', 'lc3', 'lc4'].includes(a.type)) return 'listening';
   if (G_TYPES.has(a.type)) return 'grammar';
   if ((a.type || '').startsWith('p6')) return 'part6';
   if ((a.type || '').startsWith('p7')) return 'part7';
