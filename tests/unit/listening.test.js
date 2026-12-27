@@ -103,3 +103,8 @@ test('진단 듣기: 수준별 1문제, 연습에는 안 나옴', () => {
   assert.equal(v.choices[v.answer], testP2[0].choices[testP2[0].answer]);
   assert.ok(LC.buildPart2(st, part2, {}, T, 100).every((q) => !q.test));
 });
+
+test('Part 2 해설은 보기 기호(A·B·C)로 가리키지 않음: 보기 순서가 매번 섞이기 때문', () => {
+  const bad = allP2.filter((q) => /\([A-C]\)|(^|[\s·,])[A-C](는|은|가|이|를|로|·)/.test(q.explanation.replace('A or B', '')));
+  assert.deepEqual(bad.map((q) => q.id), []);
+});

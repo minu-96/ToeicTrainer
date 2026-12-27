@@ -24,7 +24,7 @@ async def main():
         todo = await pg.inner_text(".todo-list")
         c("응답 0/10" in todo and "0/5" in todo, "듣기 10 · 어휘/문법 5로 줄어듦")
         # 설정에서 60분으로
-        await pg.click("[data-go=settings]") if await pg.locator("[data-go=settings]").count() else await pg.click(".icon-btn")
+        await pg.click("[data-go=settings]") if await pg.locator("[data-go=settings]").count() else await pg.click("#btn-settings")
         await pg.wait_for_selector("#dailyMinutes")
         await pg.select_option("#dailyMinutes", "60")
         await pg.wait_for_timeout(200)
